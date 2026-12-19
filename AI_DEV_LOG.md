@@ -146,3 +146,35 @@
   * `AI_DEV_LOG.md` (Entries 10–14) and `.gitignore` (added `desktop.ini` to keep OS metadata untracked).
 * **Verification Check:** Confirmed `desktop.ini` and all private/env files remain excluded before committing and pushing to `origin/main`.
 
+---
+
+## Entry 15 — Sprint 1: Foundation & Fairness Math (`2026-12-19 20:25 IST`)
+* **User Prompt / Intent:** Start Sprint 1 using the Project Manager Assistant orchestration skillset, assigning tasks to specialist subagents (`mg4-frontend-engineer`, `mg4-ai-architect`, `mg4-qa-evidence-lead`).
+* **AI Output & Artifacts:**
+  * **Scaffold & Contracts (`mg4-frontend-engineer`):** Initialized Next.js 15.5.31 (App Router) + React 19 + TypeScript + Tailwind CSS v4 (`package.json`, `tsconfig.json`, `next.config.ts`, `postcss.config.mjs`, `src/app/layout.tsx`, `src/app/globals.css`, `src/app/page.tsx`) with `Inter` & `JetBrains Mono` fonts and `DESIGN.md` semantic tokens. Locked shared contracts in `src/types/workload.ts` (`TeamMember`, `TaskItem`, `RebalanceProposal`, `ChatMessage`, `RoomState`, `MemberUtilization`, `FairnessSummary`).
+  * **Fairness Engine & Demo Data (`mg4-ai-architect`):** Implemented `src/lib/fairness.ts` ($U_i$, Overload Flag, Fairness Score, immutable greedy bin-packing rebalancer with `weeklyFreeHours <= 0` and locked/done guards) and `src/lib/demo-data.ts` (`DEMO_ROOM_CODE = 'AT9X2K'`, 4 synthetic student members, 10 tasks: `66%` initial Fairness → `95%` after rebalance).
+  * **QA & Edge-Case Verification (`mg4-qa-evidence-lead`):** Created `tests/fairness.test.ts` covering demo baseline, `weeklyFreeHours = 0`, empty members/tasks, locked/done task invariants, and blocker swap immutability.
+* **Verification Check:** `npm test` (`7/7` passing), `npx tsc --noEmit` (`0` errors), and `npm run build` (`next build` succeeded, `4/4` static pages generated).
+
+---
+
+## Entry 16 — Sprint 2: AI Routes, Voice & Sync (`2026-12-19 20:36 IST`)
+* **User Prompt / Intent:** Start Sprint 2 using the Project Manager Assistant orchestration skillset, assigning parallel workstreams to `mg4-ai-architect`, `mg4-voice-state-specialist`, and `mg4-qa-evidence-lead`.
+* **AI Output & Artifacts:**
+  * **Server-Side Gemini & Fallbacks (`mg4-ai-architect`):** Created `src/lib/gemini.ts` (`gemini-2.5-flash` JSON mode with 12s timeout) and three validated API routes: `src/app/api/parse-voice/route.ts`, `src/app/api/decompose-plan/route.ts`, and `src/app/api/rebalance/route.ts`—each with deterministic fallbacks so the app never crashes without `GEMINI_API_KEY`.
+  * **Room Sync & Voice Onboarding (`mg4-voice-state-specialist`):** Created `src/lib/room-sync.ts` (6-char room code generator, `localStorage` + `BroadcastChannel` cross-tab sync, SSR guards) and `src/components/VoiceOnboarding.tsx` (Web Speech API + **"Try Sample Voice Script"** 1-click fallback + editable team/project form).
+  * **QA & Route Verification (`mg4-qa-evidence-lead`):** Added `tests/sprint2.test.ts` and `tests/register-alias.mjs` testing SSR safety, room code format, and all 3 API route handlers (400/200 contracts & rebalance improvement).
+* **Verification Check:** `npm test` (`14/14` passing across 2 suites), `npx tsc --noEmit` (`0` errors), and `npm run build` (`next build` succeeded, 7/7 static pages & `/api/*` routes compiled).
+
+---
+
+## Entry 17 — Sprint 1 & Sprint 2 GitHub Audit & Push (`2026-12-19 20:39 IST`)
+* **User Prompt / Intent:** Audited every modified and untracked file from Sprint 1 and Sprint 2, excluded generated build cache (`*.tsbuildinfo`), logged the audit, and pushed both sprints to `ahamviraj/EquiTask`.
+* **Files Audited & Committed (22 files):**
+  * **Config & Tooling:** `.gitignore` (added `*.tsbuildinfo` alongside `node_modules/`, `.next/`, `out/`, `next-env.d.ts`), `package.json`, `package-lock.json`, `next.config.ts`, `postcss.config.mjs`, `tsconfig.json`.
+  * **Contracts, Core Engine & Sync:** `src/types/workload.ts`, `src/lib/fairness.ts`, `src/lib/demo-data.ts`, `src/lib/gemini.ts`, `src/lib/room-sync.ts`.
+  * **API Routes & App Shell:** `src/app/api/parse-voice/route.ts`, `src/app/api/decompose-plan/route.ts`, `src/app/api/rebalance/route.ts`, `src/app/layout.tsx`, `src/app/globals.css`, `src/app/page.tsx`, `src/components/VoiceOnboarding.tsx`.
+  * **Tests & Dev Log:** `tests/fairness.test.ts`, `tests/sprint2.test.ts`, `tests/register-alias.mjs`, `AI_DEV_LOG.md` (Entries 15–17).
+* **Verification Check:** Re-ran `npm test` and `npx tsc --noEmit` before committing and pushing cleanly to `origin/main`.
+
+
