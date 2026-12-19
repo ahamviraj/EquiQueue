@@ -89,6 +89,13 @@
 * **User Prompt / Intent:** Selected the official project name (**EquiTask**) and subtitle (*"AI Workload Balancer & Focus Coach for Student Teams"*) and updated all project reference documents (`PROJECT_SPEC.md`, `RESEARCH.md`, `ROLE_&_SKILL.md`, `PLAN.md`, `AI_DEV_LOG.md`).
 * **Verification Check:** Confirmed naming adheres to blind-review rules (no personal names, schools, or cities).
 
+---
 
+## Entry 9 — GitHub Repository & Initial README Setup (`2026-12-19 19:10 IST`)
+* **User Prompt / Intent:** Initialized Git and created the public GitHub repository `ahamviraj/EquiTask`, then authored the initial `README.md` and logged the milestone.
+* **AI Output & Artifacts:**
+  * Initialized local `main` branch and pushed initial project specs/plans (`4a8fecf`) to `https://github.com/ahamviraj/EquiTask`.
+  * Created `README.md` summarizing the problem, core features, planned stack, repository docs, and current sprint status.
+* **Verification Check:** Confirmed `.gitignore` excludes `.env`, `.firecrawl/`, and `my-team/`, and verified `README.md` contains no personal names, schools, or cities per blind-review rules.
 
 
