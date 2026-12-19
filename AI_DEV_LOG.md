@@ -168,6 +168,17 @@
 
 ---
 
+## Entry 17 — Sprint 3: Core UI & Workflows (`2026-12-19 20:48 IST`)
+* **User Prompt / Intent:** Start Sprint 3 using the Project Manager Assistant orchestration skillset, assigning parallel UI/state workstreams to `mg4-frontend-engineer`, `mg4-voice-state-specialist`, and `mg4-qa-evidence-lead`.
+* **AI Output & Artifacts:**
+  * **Core Dashboard & Focus Components (`mg4-frontend-engineer`):** Created `src/components/RoleSwitcher.tsx` (segmented role pill bar), `src/components/FocusTaskCard.tsx` ("One Task at a Time" + Mark Done + Request Help / Swap Task), and `src/components/ProjectOverview.tsx` (`UtilizationPanel`, `RebalanceDiffCard` with Before/After diff & Leader gate, and `TaskMatrix`).
+  * **Room Chat & MVP Leaderboard (`mg4-voice-state-specialist`):** Created `src/components/RoomChat.tsx` (team messages + AI Alert / AI Coach cards) and `src/components/MvpLeaderboard.tsx` (Pending Leader Review Queue + ranked MVP standings).
+  * **Landing & Workspace Integration (`mg4-frontend-engineer`):** Replaced `src/app/page.tsx` with the complete `DESIGN.md`-aligned Landing View (1-Click Live Demo, Create/Join 6-char room, Voice Onboarding modal) and Workspace View (persistent Role Switcher, Focus/Project toggle, 12-column grid, `BroadcastChannel` + `localStorage` cross-tab sync).
+* **Verification Check (`mg4-qa-evidence-lead`):** `npm test` (`14/14` passing), `npx tsc --noEmit` (`0` errors), and `npm run build` (`next build` succeeded, `/` `20.5 kB`, 7/7 static pages generated).
+
+
+---
+
 ## Entry 17 — Sprint 1 & Sprint 2 GitHub Audit & Push (`2026-12-19 20:39 IST`)
 * **User Prompt / Intent:** Audited every modified and untracked file from Sprint 1 and Sprint 2, excluded generated build cache (`*.tsbuildinfo`), logged the audit, and pushed both sprints to `ahamviraj/EquiTask`.
 * **Files Audited & Committed (22 files):**
