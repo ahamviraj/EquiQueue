@@ -1,0 +1,6 @@
+# Keep private team profile and Firecrawl cache untracked
+my-team/
+.firecrawl/
+
+# API KEYS
+.env
