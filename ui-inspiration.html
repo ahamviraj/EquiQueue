@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EquiTask — AI Workload Balancer &amp; Focus Coach (UI Inspiration)</title>
+  <title>EquiTask — AI Workload Balancer &amp; Focus Coach</title>
   <link rel="icon" href="./assets/icon.ico" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,19 +16,6 @@
           fontFamily: {
             sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
             mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
-          },
-          colors: {
-            brand: {
-              indigo: '#4F46E5',
-              indigoHover: '#4338CA',
-              violet: '#7C3AED',
-              tint: '#EEF2FF',
-            },
-            semantic: {
-              balanced: '#10B981',
-              approaching: '#F59E0B',
-              overloaded: '#F43F5E',
-            }
           }
         }
       }
@@ -42,27 +29,17 @@
       -webkit-font-smoothing: antialiased;
     }
     .tabular-nums { font-variant-numeric: tabular-nums; }
-    .hero-grid {
-      background-color: #0B1120;
-      background-image:
-        radial-gradient(circle at 12% 15%, rgba(79, 70, 229, 0.28), transparent 45%),
-        radial-gradient(circle at 88% 85%, rgba(16, 185, 129, 0.18), transparent 45%),
-        linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
-    }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col bg-[#F8FAFC] text-slate-900">
 
-  <!-- Persistent Top Navigation + Role Switcher -->
+  <!-- Persistent Top Navigation Bar -->
   <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-      <!-- Brand + Room Code + Live Fairness -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- Left: Brand + Mode Toggle + Room/Fairness (when in workspace) -->
       <div class="flex items-center gap-3 flex-wrap">
-        <div class="flex items-center gap-2.5">
-          <!-- Inline SVG EquiTask Mark -->
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" class="w-9 h-9 shrink-0 shadow-sm rounded-xl" fill="none" aria-label="EquiTask Logo">
+        <button onclick="setAppMode('landing')" class="flex items-center gap-2.5 text-left group">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" class="w-8 h-8 shrink-0 rounded-xl shadow-sm" fill="none" aria-label="EquiTask Logo">
             <defs>
               <linearGradient id="navBg" x1="16" y1="16" x2="240" y2="240" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stop-color="#4F46E5" />
@@ -78,179 +55,269 @@
             <circle cx="128" cy="129" r="13" fill="#4338CA" stroke="#FFFFFF" stroke-width="4" />
             <circle cx="128" cy="129" r="5" fill="#10B981" />
           </svg>
-          <div>
-            <div class="flex items-center gap-2">
-              <span class="font-extrabold text-lg tracking-tight text-slate-900">EquiTask</span>
-              <span class="font-mono text-xs font-bold tracking-widest uppercase px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-800 border border-indigo-200">
-                ROOM AT9X2K
-              </span>
-            </div>
-            <p class="text-xs text-slate-500 hidden sm:block">AI Workload Balancer &amp; Focus Coach</p>
-          </div>
+          <span class="font-extrabold text-base sm:text-lg tracking-tight text-slate-900 group-hover:text-indigo-600 transition-colors">EquiTask</span>
+        </button>
+
+        <!-- Landing | Workspace Mode Pill -->
+        <div class="inline-flex items-center bg-slate-100 p-0.5 rounded-lg border border-slate-200">
+          <button id="mode-btn-landing" onclick="setAppMode('landing')" class="px-2.5 py-1 rounded-md text-xs font-semibold transition-all">Landing</button>
+          <button id="mode-btn-workspace" onclick="setAppMode('workspace')" class="px-2.5 py-1 rounded-md text-xs font-semibold transition-all">Workspace</button>
         </div>
 
-        <div id="top-fairness-pill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold tabular-nums border">
-          <!-- Populated by JS -->
+        <!-- Workspace-only Room & Fairness Badges -->
+        <div id="workspace-top-meta" class="hidden items-center gap-2 flex-wrap">
+          <span class="font-mono text-xs font-bold tracking-widest uppercase px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-800 border border-indigo-200">
+            ROOM AT9X2K
+          </span>
+          <div id="top-fairness-pill" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold tabular-nums border"></div>
         </div>
       </div>
 
-      <!-- Persistent Role Switcher Pill Bar -->
-      <nav aria-label="Role Switcher" class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200 overflow-x-auto max-w-full">
-        <button data-role="leader" onclick="switchRole('leader')" class="role-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap">
-          Leader (Admin)
+      <!-- Right: Landing Actions OR Persistent Role Switcher Pill Bar -->
+      <div id="landing-top-actions" class="flex items-center gap-2">
+        <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 text-[11px] font-semibold">
+          ATLAS 2026 · MG4
+        </span>
+        <button onclick="openVoiceModal()" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-100 transition-colors">
+          Voice Onboarding
         </button>
-        <button data-role="maya" onclick="switchRole('maya')" class="role-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap">
-          Member A · Maya
+        <button onclick="launchDemo()" class="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm transition-colors">
+          1-Click Live Demo
         </button>
-        <button data-role="leo" onclick="switchRole('leo')" class="role-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap">
-          Member B · Leo
+      </div>
+
+      <div id="workspace-role-bar" class="hidden items-center gap-2 flex-wrap max-w-full">
+        <nav aria-label="Role Switcher" class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200 overflow-x-auto max-w-full">
+          <button data-role="leader" onclick="switchRole('leader')" class="role-btn px-3 py-1 rounded-lg text-xs font-semibold transition-all whitespace-nowrap">Leader (Admin)</button>
+          <button data-role="maya" onclick="switchRole('maya')" class="role-btn px-3 py-1 rounded-lg text-xs font-semibold transition-all whitespace-nowrap">Member A · Maya</button>
+          <button data-role="leo" onclick="switchRole('leo')" class="role-btn px-3 py-1 rounded-lg text-xs font-semibold transition-all whitespace-nowrap">Member B · Leo</button>
+          <button data-role="sam" onclick="switchRole('sam')" class="role-btn px-3 py-1 rounded-lg text-xs font-semibold transition-all whitespace-nowrap">Member C · Sam</button>
+        </nav>
+        <button onclick="openVoiceModal()" title="Voice Onboarding" class="px-2.5 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-semibold transition-colors">
+          Voice
         </button>
-        <button data-role="sam" onclick="switchRole('sam')" class="role-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap">
-          Member C · Sam
+        <button onclick="resetDemo()" title="Reset 1-Click Demo" class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs font-semibold transition-colors">
+          Reset
         </button>
-      </nav>
+      </div>
     </div>
   </header>
 
-  <!-- Above-the-Fold Hero Strip (Dark #0B1120) -->
-  <section class="hero-grid text-slate-50 border-b border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
-      <div class="space-y-1.5">
-        <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-indigo-500/15 border border-indigo-400/30 text-indigo-200 text-[11px] font-bold tracking-wider uppercase">
-          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-          ATLAS Hackathon 2026 · MG4 Live Demo
+  <!-- ==================== LANDING VIEW (main.png + notion-landing-page.png) ==================== -->
+  <main id="landing-view" class="flex-1 bg-white">
+    <section class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-8 text-center">
+      <!-- Centered Hero -->
+      <h1 class="text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight text-slate-900 leading-[1.12] max-w-3xl mx-auto">
+        Balance student team workloads
+        <span class="inline-flex items-center gap-2 px-4 py-0.5 mx-1 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-200 align-middle">
+          <span class="w-3 h-3 rounded-full bg-emerald-500"></span>Fairly
+        </span>
+        — one task at a time.
+      </h1>
+
+      <p class="mt-4 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
+        AI turns a spoken project brief into capacity-weighted tasks, spots overload before deadlines slip, and rebalances in one click.
+      </p>
+
+      <!-- Primary Action Cluster -->
+      <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+        <button onclick="launchDemo()" class="px-6 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white text-sm font-bold shadow-md shadow-indigo-200 transition-all">
+          Launch 1-Click Live Demo &rarr;
+        </button>
+        <div class="inline-flex items-center bg-slate-50 border border-slate-200 rounded-xl p-1">
+          <input id="join-code-input" type="text" value="AT9X2K" maxlength="6" aria-label="Room Code" class="w-24 bg-transparent px-2.5 py-1.5 font-mono text-xs font-bold uppercase tracking-widest text-slate-800 focus:outline-none" />
+          <button onclick="launchDemo()" class="px-3.5 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-800 shadow-xs transition-colors">
+            Create / Join Room
+          </button>
         </div>
-        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
-          Fairer Workloads. Zero Overload. One Task at a Time.
-        </h1>
-        <p class="text-sm text-slate-300 max-w-2xl">
-          Switch roles above to test the 60-second flow: inspect Focus Mode, trigger a blocker swap, approve the AI Before &rarr; After Rebalance, and verify tasks on the MVP Leaderboard.
-        </p>
-      </div>
-      <div class="flex items-center gap-2.5 shrink-0 flex-wrap">
-        <button onclick="openVoiceModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white text-sm font-semibold shadow-lg shadow-indigo-950/50 transition-all">
+        <button onclick="openVoiceModal()" class="inline-flex items-center gap-1.5 px-4 py-3 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-sm font-semibold transition-colors">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z"/></svg>
           Try Voice Onboarding
         </button>
-        <button onclick="resetDemo()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 text-sm font-semibold transition-all">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182"/></svg>
-          Reset 1-Click Demo
-        </button>
       </div>
-    </div>
-  </section>
 
-  <!-- Main Workspace -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
-
-    <!-- LEFT COLUMN: Focus Mode + Before/After AI Rebalance Diff -->
-    <div class="lg:col-span-7 flex flex-col gap-6">
-
-      <!-- Focus Mode Card ("One Task at a Time") -->
-      <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
-        <div class="flex items-center justify-between gap-3 mb-4">
-          <div class="flex items-center gap-2">
-            <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-indigo-50 text-indigo-600">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
-            </span>
-            <div>
-              <h2 class="text-base font-bold text-slate-900">Focus Mode — One Task at a Time</h2>
-              <p id="focus-subtitle" class="text-xs text-slate-500">Surfacing only your single highest-priority active task</p>
-            </div>
+      <!-- Embedded Live Product Preview Frame (main.png inspired) -->
+      <div class="mt-9 rounded-2xl border border-slate-200 bg-slate-50/70 shadow-xl shadow-slate-200/60 overflow-hidden text-left max-w-4xl mx-auto">
+        <!-- Browser Chrome -->
+        <div class="bg-white border-b border-slate-200 px-4 py-2.5 flex items-center justify-between">
+          <div class="flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+            <span class="ml-3 font-mono text-[11px] text-slate-500">equitask.app/room/AT9X2K</span>
           </div>
-          <span id="focus-member-badge" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold"></span>
-        </div>
-
-        <div id="focus-card-body">
-          <!-- Populated dynamically by JS -->
-        </div>
-      </section>
-
-      <!-- Before -> After AI Rebalance Diff Card -->
-      <section id="rebalance-section" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
-        <!-- Populated dynamically by JS -->
-      </section>
-
-      <!-- Leader Project Overview (compact table of all tasks) -->
-      <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
-        <div class="flex items-center justify-between mb-4">
-          <div>
-            <h2 class="text-base font-bold text-slate-900">Project Task Matrix</h2>
-            <p class="text-xs text-slate-500">Science Fair Climate App · Begin Dec 19 &rarr; Deadline Dec 21</p>
-          </div>
-          <span class="text-xs font-semibold text-slate-500 tabular-nums" id="task-progress-summary"></span>
-        </div>
-        <div class="divide-y divide-slate-100" id="project-task-list">
-          <!-- Populated by JS -->
-        </div>
-      </section>
-
-    </div>
-
-    <!-- RIGHT COLUMN: Utilization Bars, Verification Gate + MVP Leaderboard, Room Chat -->
-    <div class="lg:col-span-5 flex flex-col gap-6">
-
-      <!-- Fairness Engine & Utilization Bars -->
-      <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
-        <div class="flex items-center justify-between mb-1">
-          <h2 class="text-base font-bold text-slate-900">Team Utilization &amp; Fairness Engine</h2>
-          <span id="engine-fairness-score" class="text-sm font-extrabold tabular-nums"></span>
-        </div>
-        <p class="text-xs text-slate-500 mb-4">
-          <code class="font-mono text-[11px] bg-slate-100 px-1.5 py-0.5 rounded">Uᵢ = Assigned / Free Hrs</code> &middot;
-          <code class="font-mono text-[11px] bg-slate-100 px-1.5 py-0.5 rounded">Fairness = Avg(U) / max(U)</code>
-        </p>
-        <div id="utilization-bars" class="space-y-4">
-          <!-- Populated by JS -->
-        </div>
-      </section>
-
-      <!-- Anti-Loafing Verification Gate & MVP Leaderboard -->
-      <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
-        <div class="flex items-center justify-between mb-3">
-          <div>
-            <h2 class="text-base font-bold text-slate-900">Verification Gate &amp; MVP Leaderboard</h2>
-            <p class="text-xs text-slate-500">Points unlock only after Leader verification (ERIC EJ816378)</p>
-          </div>
-          <span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold">Anti-Loafing</span>
-        </div>
-
-        <!-- Pending Leader Review Queue -->
-        <div id="verification-queue" class="mb-5 space-y-2.5">
-          <!-- Populated by JS -->
-        </div>
-
-        <!-- Live MVP Leaderboard -->
-        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">Verified MVP Standings</h3>
-        <div id="mvp-leaderboard" class="space-y-2">
-          <!-- Populated by JS -->
-        </div>
-      </section>
-
-      <!-- Room Chat & AI Blocker Alerts -->
-      <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 flex flex-col">
-        <div class="flex items-center justify-between mb-3">
-          <h2 class="text-base font-bold text-slate-900">Room Chat &amp; AI Alerts</h2>
-          <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700">
-            <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Live Sync
+          <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold tabular-nums">
+            73% &rarr; 94% Fairness
           </span>
         </div>
-        <div id="chat-feed" class="space-y-2.5 max-h-60 overflow-y-auto pr-1 mb-3 text-sm">
-          <!-- Populated by JS -->
-        </div>
-        <form onsubmit="sendChat(event)" class="flex gap-2">
-          <input id="chat-input" type="text" placeholder="Message team..." class="flex-1 px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition-colors">
-            Send
-          </button>
-        </form>
-      </section>
 
+        <!-- Preview Interior -->
+        <div class="p-5 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-5 items-center bg-[#F8FAFC]">
+          <div class="md:col-span-7 bg-white rounded-2xl border border-slate-200 p-4 shadow-xs space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-violet-600">AI Before &rarr; After Rebalance</span>
+              <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">1-Click Approve</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5 text-xs">
+              <div class="rounded-xl bg-rose-50/70 border border-rose-200 p-3">
+                <div class="font-bold text-rose-800">Before · Leo</div>
+                <div class="text-slate-700 mt-0.5 tabular-nums">5.5h / 5.0h (110%)</div>
+              </div>
+              <div class="rounded-xl bg-emerald-50/70 border border-emerald-200 p-3">
+                <div class="font-bold text-emerald-800">After · Balanced</div>
+                <div class="text-slate-700 mt-0.5 tabular-nums">Leo 70% · Sam 80%</div>
+              </div>
+            </div>
+            <div class="text-xs text-slate-600">
+              Swaps <strong>Deploy Web Hosting (2.0h)</strong> from Leo &rarr; Sam without touching completed work.
+            </div>
+          </div>
+
+          <div class="md:col-span-5 bg-white rounded-2xl border border-slate-200 p-4 shadow-xs space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-900">Focus Mode</span>
+              <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 text-[11px] font-bold">Priority #1</span>
+            </div>
+            <div class="text-sm font-extrabold text-slate-900">Implement Fairness Math API</div>
+            <div class="flex items-center gap-2 text-[11px]">
+              <span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-800 font-semibold">Backend</span>
+              <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-semibold tabular-nums">3.5h · High</span>
+            </div>
+            <div class="pt-1 flex gap-2">
+              <button onclick="launchDemo()" class="flex-1 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-semibold">Open Live Demo</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact 3-Step Strip (notion-landing-page.png hub-and-spoke synthesis) -->
+      <div class="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4 text-left max-w-4xl mx-auto">
+        <div class="rounded-2xl border border-slate-200 bg-white p-4">
+          <div class="text-xs font-bold text-indigo-600 mb-1">01 · Voice-to-Onboarding</div>
+          <div class="text-sm font-bold text-slate-900">Speak brief &amp; free hours</div>
+          <p class="text-xs text-slate-600 mt-1">AI extracts deadlines, skills, and exam constraints in seconds.</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-white p-4">
+          <div class="text-xs font-bold text-emerald-600 mb-1">02 · Fairness Engine</div>
+          <div class="text-sm font-bold text-slate-900">Spot &amp; fix overload</div>
+          <p class="text-xs text-slate-600 mt-1">Weights hours against weekly capacity and proposes 1-click swaps.</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-white p-4">
+          <div class="text-xs font-bold text-violet-600 mb-1">03 · Focus &amp; Verify</div>
+          <div class="text-sm font-bold text-slate-900">One task at a time</div>
+          <p class="text-xs text-slate-600 mt-1">Hides backlog noise; MVP points unlock after Leader verification.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== WORKSPACE VIEW (dashboard.png + notion.png + projects.png + tasks.png) ==================== -->
+  <main id="workspace-view" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 flex-col gap-5">
+
+    <!-- Warm Greeting + Inline Semantic Summary (dashboard.png pattern) -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div>
+        <h1 id="workspace-greeting" class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900"></h1>
+        <p id="workspace-summary" class="text-sm text-slate-600 mt-0.5"></p>
+      </div>
+      <!-- View Switcher Pills (notion.png pattern) -->
+      <div class="inline-flex items-center gap-1 bg-white p-1 rounded-xl border border-slate-200 shadow-xs self-start sm:self-auto">
+        <button id="subview-focus" onclick="setWorkspaceSubView('focus')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all">Focus Mode</button>
+        <button id="subview-project" onclick="setWorkspaceSubView('project')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all">Leader Project View</button>
+      </div>
+    </div>
+
+    <!-- Main 12-Column Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+      <!-- LEFT COLUMN (7 cols): Focus Mode OR Project View + Before/After AI Rebalance -->
+      <div class="lg:col-span-7 flex flex-col gap-5">
+
+        <!-- Focus Mode Card ("One Task at a Time") -->
+        <section id="focus-mode-panel" class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6">
+          <div class="flex items-center justify-between gap-3 mb-4">
+            <div class="flex items-center gap-2.5">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-indigo-50 text-indigo-600">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
+              </span>
+              <div>
+                <h2 class="text-base font-bold text-slate-900">Focus Mode — One Task at a Time</h2>
+                <p class="text-xs text-slate-500">Surfacing only your single highest-priority TODAY task</p>
+              </div>
+            </div>
+            <span id="focus-member-badge" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold"></span>
+          </div>
+          <div id="focus-card-body"></div>
+        </section>
+
+        <!-- Leader Project View Matrix (toggled or shown cleanly) -->
+        <section id="project-matrix-panel" class="hidden bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">Leader Project View — All Tasks</h2>
+              <p class="text-xs text-slate-500">Science Fair Climate App · Begin Dec 19 &rarr; Deadline Dec 21</p>
+            </div>
+            <span class="text-xs font-semibold text-slate-500 tabular-nums" id="task-progress-summary"></span>
+          </div>
+          <div class="divide-y divide-slate-100" id="project-task-list"></div>
+        </section>
+
+        <!-- Before -> After AI Rebalance Diff Card -->
+        <section id="rebalance-section" class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6"></section>
+
+      </div>
+
+      <!-- RIGHT COLUMN (5 cols): Utilization Bars, Verification Gate + MVP Leaderboard, Room Chat -->
+      <div class="lg:col-span-5 flex flex-col gap-5">
+
+        <!-- Team Utilization & Fairness Engine -->
+        <section class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6">
+          <div class="flex items-center justify-between mb-1">
+            <h2 class="text-base font-bold text-slate-900">Team Utilization &amp; Fairness</h2>
+            <span id="engine-fairness-score" class="text-sm font-extrabold tabular-nums"></span>
+          </div>
+          <p class="text-xs text-slate-500 mb-4">
+            <code class="font-mono text-[11px] bg-slate-100 px-1.5 py-0.5 rounded">Uᵢ = Assigned / Free Hrs</code> &middot;
+            <code class="font-mono text-[11px] bg-slate-100 px-1.5 py-0.5 rounded">Fairness = Avg(U) / max(U)</code>
+          </p>
+          <div id="utilization-bars" class="space-y-3.5"></div>
+        </section>
+
+        <!-- Anti-Loafing Verification Gate (notion.png Staff Review pattern) & MVP Leaderboard -->
+        <section class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">Verification Gate &amp; MVP</h2>
+              <p class="text-xs text-slate-500">Points unlock only after Leader review (ERIC EJ816378)</p>
+            </div>
+            <span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold">Anti-Loafing</span>
+          </div>
+          <div id="verification-queue" class="mb-4 space-y-2"></div>
+          <h3 class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">Verified MVP Standings</h3>
+          <div id="mvp-leaderboard" class="space-y-2"></div>
+        </section>
+
+        <!-- Room Chat & AI Blocker Alerts -->
+        <section class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 flex flex-col">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-base font-bold text-slate-900">Room Chat &amp; AI Alerts</h2>
+            <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Live Sync
+            </span>
+          </div>
+          <div id="chat-feed" class="space-y-2 max-h-48 overflow-y-auto pr-1 mb-3 text-xs"></div>
+          <form onsubmit="sendChat(event)" class="flex gap-2">
+            <input id="chat-input" type="text" placeholder="Message team..." class="flex-1 px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <button type="submit" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition-colors">Send</button>
+          </form>
+        </section>
+
+      </div>
     </div>
   </main>
 
-  <!-- Voice-to-Onboarding Modal (with Web Speech API + Sample Voice Script fallback) -->
-  <div id="voice-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+  <!-- Voice-to-Onboarding Modal (Web Speech API + Try Sample Voice Script fallback) -->
+  <div id="voice-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-lg w-full p-6 space-y-4">
       <div class="flex items-start justify-between">
         <div>
@@ -259,29 +326,18 @@
         </div>
         <button onclick="closeVoiceModal()" class="text-slate-400 hover:text-slate-700 text-xl leading-none">&times;</button>
       </div>
-
       <p class="text-xs text-slate-600">
         Speak aloud using your browser microphone, or click <strong>Try Sample Voice Script</strong> to simulate speech-to-JSON parsing without mic permissions.
       </p>
-
       <div class="flex flex-wrap gap-2">
-        <button onclick="startMicVoice()" id="mic-btn" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold">
-          Start Microphone
-        </button>
-        <button onclick="runSampleVoiceScript()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-semibold">
-          Try Sample Voice Script
-        </button>
+        <button onclick="startMicVoice()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold">Start Microphone</button>
+        <button onclick="runSampleVoiceScript()" class="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-semibold">Try Sample Voice Script</button>
       </div>
-
-      <textarea id="voice-transcript" rows="4" class="w-full rounded-xl border border-slate-200 p-3 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Voice transcript will appear here..."></textarea>
-
-      <div id="voice-parsed-preview" class="hidden rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-xs text-emerald-900 space-y-1">
-        <!-- Populated when parsed -->
-      </div>
-
-      <div class="flex justify-end gap-2 pt-2">
+      <textarea id="voice-transcript" rows="3" class="w-full rounded-xl border border-slate-200 p-3 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Voice transcript will appear here..."></textarea>
+      <div id="voice-parsed-preview" class="hidden rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-xs text-emerald-900 space-y-1"></div>
+      <div class="flex justify-end gap-2 pt-1">
         <button onclick="closeVoiceModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-slate-700 text-xs font-semibold hover:bg-slate-50">Close</button>
-        <button onclick="applyVoiceOnboarding()" id="apply-voice-btn" class="hidden px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">Apply to Room</button>
+        <button onclick="applyVoiceOnboarding()" id="apply-voice-btn" class="hidden px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">Apply &amp; Open Room</button>
       </div>
     </div>
   </div>
@@ -289,6 +345,8 @@
   <script>
     function getInitialState() {
       return {
+        appMode: 'landing',       // 'landing' | 'workspace'
+        workspaceSubView: 'focus', // 'focus' | 'project'
         currentRole: 'leader',
         rebalanceStatus: 'proposed',
         members: {
@@ -302,7 +360,7 @@
           { id: 't2', title: 'Design System & Wireframes', assignee: 'maya', hours: 2.5, complexity: 'Medium', skill: 'Design / UI', due: 'Dec 19', status: 'pending_review', priority: 1, points: 25 },
           { id: 't3', title: 'Build Fairness Score UI Cards', assignee: 'maya', hours: 6.0, complexity: 'High', skill: 'Design / UI', due: 'Dec 20', status: 'active', priority: 2, points: 30 },
           { id: 't4', title: 'Implement Fairness Math API', assignee: 'leo', hours: 3.5, complexity: 'High', skill: 'Backend', due: 'Dec 20', status: 'active', priority: 1, points: 30 },
-          { id: 't5', title: 'Deploy Web Hosting & Env', assignee: 'leo', hours: 2.0, complexity: 'Medium', skill: 'Backend', due: 'Dec 21', status: 'active', priority: 2, points: 25, rebalanceTarget: 'sam' },
+          { id: 't5', title: 'Deploy Web Hosting & Env', assignee: 'leo', hours: 2.0, complexity: 'Medium', skill: 'Backend', due: 'Dec 21', status: 'active', priority: 2, points: 25 },
           { id: 't6', title: 'Synthesize Climate Dataset & Pitch', assignee: 'sam', hours: 6.0, complexity: 'Medium', skill: 'Research / Ops', due: 'Dec 21', status: 'active', priority: 1, points: 25 },
         ],
         chat: [
@@ -314,6 +372,33 @@
     }
 
     let state = getInitialState();
+
+    function setAppMode(mode) {
+      state.appMode = mode;
+      renderAll();
+    }
+
+    function launchDemo() {
+      state.appMode = 'workspace';
+      renderAll();
+    }
+
+    function setWorkspaceSubView(view) {
+      state.workspaceSubView = view;
+      renderAll();
+    }
+
+    function switchRole(roleId) {
+      state.currentRole = roleId;
+      renderAll();
+    }
+
+    function resetDemo() {
+      const mode = state.appMode;
+      state = getInitialState();
+      state.appMode = mode;
+      renderAll();
+    }
 
     function computeMetrics(tasksOverride) {
       const tasks = tasksOverride || state.tasks;
@@ -339,23 +424,9 @@
     }
 
     function getStatusStyle(pct) {
-      if (pct > 100) {
-        return { label: 'OVERLOADED', text: 'text-rose-700', bar: 'bg-rose-500', badge: 'bg-rose-50 text-rose-800 border-rose-200' };
-      }
-      if (pct >= 80) {
-        return { label: 'Near Cap', text: 'text-amber-700', bar: 'bg-amber-500', badge: 'bg-amber-50 text-amber-800 border-amber-200' };
-      }
-      return { label: 'Balanced', text: 'text-emerald-700', bar: 'bg-emerald-500', badge: 'bg-emerald-50 text-emerald-800 border-emerald-200' };
-    }
-
-    function switchRole(roleId) {
-      state.currentRole = roleId;
-      renderAll();
-    }
-
-    function resetDemo() {
-      state = getInitialState();
-      renderAll();
+      if (pct > 100) return { label: 'OVERLOADED', bar: 'bg-rose-500', badge: 'bg-rose-50 text-rose-800 border-rose-200' };
+      if (pct >= 80) return { label: 'Near Cap', bar: 'bg-amber-500', badge: 'bg-amber-50 text-amber-800 border-amber-200' };
+      return { label: 'Balanced', bar: 'bg-emerald-500', badge: 'bg-emerald-50 text-emerald-800 border-emerald-200' };
     }
 
     function markTaskDone(taskId) {
@@ -382,7 +453,7 @@
       state.chat.push({
         sender: 'AI Coach',
         type: 'alert',
-        text: `Blocker Alert: ${m.name} requested help/swap on "${task.title}" (${task.hours}h). AI Rebalance updated for Leader approval.`
+        text: `Blocker Alert: ${m.name} requested help/swap on "${task.title}" (${task.hours}h). AI Rebalance updated.`
       });
       renderAll();
     }
@@ -437,20 +508,64 @@
     }
 
     function renderAll() {
-      const { utils, fairness } = computeMetrics();
+      const isLanding = state.appMode === 'landing';
 
+      // Mode Toggle Buttons
+      document.getElementById('mode-btn-landing').className = isLanding
+        ? 'px-2.5 py-1 rounded-md text-xs font-bold bg-white text-slate-900 shadow-xs'
+        : 'px-2.5 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900';
+      document.getElementById('mode-btn-workspace').className = !isLanding
+        ? 'px-2.5 py-1 rounded-md text-xs font-bold bg-white text-slate-900 shadow-xs'
+        : 'px-2.5 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900';
+
+      // Toggle Views & Top Chrome
+      document.getElementById('landing-view').classList.toggle('hidden', !isLanding);
+      document.getElementById('workspace-view').classList.toggle('hidden', isLanding);
+      document.getElementById('workspace-view').classList.toggle('flex', !isLanding);
+
+      document.getElementById('landing-top-actions').classList.toggle('hidden', !isLanding);
+      document.getElementById('workspace-top-meta').classList.toggle('hidden', isLanding);
+      document.getElementById('workspace-top-meta').classList.toggle('flex', !isLanding);
+      document.getElementById('workspace-role-bar').classList.toggle('hidden', isLanding);
+      document.getElementById('workspace-role-bar').classList.toggle('flex', !isLanding);
+
+      if (isLanding) return;
+
+      const { utils, fairness } = computeMetrics();
+      const isFair = fairness >= 85;
+      const overloadedCount = Object.values(utils).filter(u => u.pct > 100).length;
+
+      // Greeting & Summary (dashboard.png pattern)
+      const activeMember = state.members[state.currentRole];
+      document.getElementById('workspace-greeting').textContent = `Hello, ${activeMember.name} (${activeMember.roleLabel})`;
+      document.getElementById('workspace-summary').innerHTML = overloadedCount > 0
+        ? `Team Fairness is <strong class="text-rose-600 tabular-nums">${fairness}%</strong> &middot; <span class="text-rose-700 font-semibold">${overloadedCount} member overloaded</span> &mdash; AI Rebalance ready.`
+        : `Team Fairness is <strong class="text-emerald-600 tabular-nums">${fairness}%</strong> &middot; All members are within healthy weekly capacity.`;
+
+      // Subview Pills (notion.png pattern)
+      const isFocus = state.workspaceSubView === 'focus';
+      document.getElementById('subview-focus').className = isFocus
+        ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow-xs'
+        : 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900';
+      document.getElementById('subview-project').className = !isFocus
+        ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow-xs'
+        : 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900';
+      document.getElementById('focus-mode-panel').classList.toggle('hidden', !isFocus);
+      document.getElementById('project-matrix-panel').classList.toggle('hidden', isFocus);
+
+      // Role Switcher Pills
       document.querySelectorAll('.role-btn').forEach(btn => {
         const active = btn.dataset.role === state.currentRole;
         btn.className = active
-          ? 'role-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow-sm transition-all whitespace-nowrap'
-          : 'role-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-white transition-all whitespace-nowrap';
+          ? 'role-btn px-3 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow-xs transition-all whitespace-nowrap'
+          : 'role-btn px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-white transition-all whitespace-nowrap';
       });
 
+      // Top Fairness Pill
       const topPill = document.getElementById('top-fairness-pill');
-      const isFair = fairness >= 85;
       topPill.className = isFair
-        ? 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold tabular-nums border bg-emerald-50 text-emerald-800 border-emerald-200'
-        : 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold tabular-nums border bg-rose-50 text-rose-800 border-rose-200';
+        ? 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold tabular-nums border bg-emerald-50 text-emerald-800 border-emerald-200'
+        : 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold tabular-nums border bg-rose-50 text-rose-800 border-rose-200';
       topPill.innerHTML = `<span class="w-2 h-2 rounded-full ${isFair ? 'bg-emerald-500' : 'bg-rose-500'}"></span> Fairness: ${fairness}%`;
 
       const engScore = document.getElementById('engine-fairness-score');
@@ -475,9 +590,9 @@
       const container = document.getElementById('focus-card-body');
       if (activeTasks.length === 0) {
         container.innerHTML = `
-          <div class="rounded-xl border border-emerald-200 bg-emerald-50/70 p-6 text-center space-y-2">
+          <div class="rounded-xl border border-emerald-200 bg-emerald-50/70 p-6 text-center space-y-1.5">
             <div class="text-sm font-bold text-emerald-900">All caught up, ${m.name}!</div>
-            <p class="text-xs text-emerald-800">No active tasks remaining in your Focus queue. Check the MVP Leaderboard or Room Chat.</p>
+            <p class="text-xs text-emerald-800">No active tasks remaining in your Focus queue.</p>
           </div>`;
         return;
       }
@@ -488,7 +603,7 @@
         : `<span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold">Priority #1</span>`;
 
       container.innerHTML = `
-        <div class="rounded-xl border border-slate-200 bg-slate-50/60 p-5 space-y-4">
+        <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-2">
               ${blockedBadge}
@@ -497,14 +612,12 @@
             </div>
             <span class="text-xs font-semibold text-slate-500">Due ${task.due}</span>
           </div>
-
           <div>
             <h3 class="text-xl font-extrabold text-slate-900 tracking-tight">${task.title}</h3>
             <p class="text-xs text-slate-600 mt-1">Reward: <strong class="text-emerald-700">+${task.points} MVP pts</strong> upon Leader verification. ${activeTasks.length > 1 ? `(${activeTasks.length - 1} more queued — hidden to keep focus)` : ''}</p>
           </div>
-
           <div class="flex flex-wrap items-center gap-3 pt-1">
-            <button onclick="markTaskDone('${task.id}')" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition-colors">
+            <button onclick="markTaskDone('${task.id}')" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-xs transition-colors">
               Mark Done (Verify)
             </button>
             <button onclick="requestSwap('${task.id}')" class="px-4 py-2.5 rounded-xl bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 text-sm font-semibold transition-colors">
@@ -549,7 +662,7 @@
       const isLeader = state.currentRole === 'leader';
 
       sec.innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
           <div>
             <span class="text-[11px] font-bold uppercase tracking-wider text-violet-600">AI Rebalance Proposal</span>
             <h2 class="text-base font-bold text-slate-900">Before &rarr; After Rebalance Diff</h2>
@@ -560,27 +673,24 @@
             <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">${after.fairness}% Fairness</span>
           </div>
         </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
-          <div class="rounded-xl border border-rose-200 bg-rose-50/50 p-3.5 space-y-1">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3.5">
+          <div class="rounded-xl border border-rose-200 bg-rose-50/50 p-3 space-y-1">
             <div class="text-[11px] font-bold uppercase text-rose-700">Before (Overloaded)</div>
             <div class="text-xs font-semibold text-slate-800">Leo: 5.5h / 5.0h (110% OVERLOADED)</div>
             <div class="text-xs text-slate-600">Sam: 6.0h / 10.0h (60% Underused)</div>
           </div>
-          <div class="rounded-xl border border-emerald-200 bg-emerald-50/50 p-3.5 space-y-1">
+          <div class="rounded-xl border border-emerald-200 bg-emerald-50/50 p-3 space-y-1">
             <div class="text-[11px] font-bold uppercase text-emerald-700">After AI Swap</div>
             <div class="text-xs font-semibold text-slate-800">Leo: 3.5h / 5.0h (70% Balanced)</div>
             <div class="text-xs text-slate-600">Sam: 8.0h / 10.0h (80% Balanced)</div>
           </div>
         </div>
-
-        <p class="text-xs text-slate-700 mb-4">
-          <strong>Proposed Change:</strong> Move uncompleted task <em>"${swapTask.title}" (${swapTask.hours.toFixed(1)}h)</em> from <strong>Leo</strong> &rarr; <strong>Sam</strong>. Completed/locked work is untouched.
+        <p class="text-xs text-slate-700 mb-3.5">
+          <strong>Proposed Change:</strong> Move uncompleted task <em>"${swapTask.title}" (${swapTask.hours.toFixed(1)}h)</em> from <strong>Leo</strong> &rarr; <strong>Sam</strong>.
         </p>
-
         <div class="flex flex-wrap items-center gap-2.5">
           ${isLeader ? `
-            <button onclick="approveRebalance()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition-colors">
+            <button onclick="approveRebalance()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition-colors">
               Approve &amp; Rebalance Team
             </button>
             <button onclick="rejectRebalance()" class="px-4 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs font-semibold">
@@ -596,8 +706,7 @@
     }
 
     function renderUtilizationBars(utils) {
-      const container = document.getElementById('utilization-bars');
-      container.innerHTML = Object.keys(state.members).map(id => {
+      document.getElementById('utilization-bars').innerHTML = Object.keys(state.members).map(id => {
         const m = state.members[id];
         const u = utils[id];
         const st = getStatusStyle(u.pct);
@@ -682,23 +791,15 @@
     function renderChat() {
       const feed = document.getElementById('chat-feed');
       feed.innerHTML = state.chat.map(msg => {
-        if (msg.type === 'alert') {
-          return `<div class="rounded-xl bg-rose-50 border border-rose-200 p-2.5 text-xs text-rose-900"><strong>${msg.sender}:</strong> ${msg.text}</div>`;
-        }
-        if (msg.type === 'ai') {
-          return `<div class="rounded-xl bg-indigo-50 border border-indigo-200 p-2.5 text-xs text-indigo-900"><strong>${msg.sender}:</strong> ${msg.text}</div>`;
-        }
+        if (msg.type === 'alert') return `<div class="rounded-xl bg-rose-50 border border-rose-200 p-2.5 text-xs text-rose-900"><strong>${msg.sender}:</strong> ${msg.text}</div>`;
+        if (msg.type === 'ai') return `<div class="rounded-xl bg-indigo-50 border border-indigo-200 p-2.5 text-xs text-indigo-900"><strong>${msg.sender}:</strong> ${msg.text}</div>`;
         return `<div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-xs text-slate-800"><strong>${msg.sender}:</strong> ${msg.text}</div>`;
       }).join('');
       feed.scrollTop = feed.scrollHeight;
     }
 
-    function openVoiceModal() {
-      document.getElementById('voice-modal').classList.remove('hidden');
-    }
-    function closeVoiceModal() {
-      document.getElementById('voice-modal').classList.add('hidden');
-    }
+    function openVoiceModal() { document.getElementById('voice-modal').classList.remove('hidden'); }
+    function closeVoiceModal() { document.getElementById('voice-modal').classList.add('hidden'); }
     function runSampleVoiceScript() {
       const sample = "Project: Science Fair Climate App, due December 21. Team: Alex (Leader, 6h free), Maya (Design, 8h free), Leo (Backend, 5h free, quiz tomorrow), Sam (Research, 10h free).";
       document.getElementById('voice-transcript').value = sample;
@@ -712,10 +813,7 @@
     }
     function startMicVoice() {
       const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SpeechRec) {
-        runSampleVoiceScript();
-        return;
-      }
+      if (!SpeechRec) { runSampleVoiceScript(); return; }
       const rec = new SpeechRec();
       rec.lang = 'en-US';
       rec.onresult = (ev) => {
@@ -726,7 +824,8 @@
       rec.start();
     }
     function applyVoiceOnboarding() {
-      resetDemo();
+      state = getInitialState();
+      state.appMode = 'workspace';
       state.chat.push({ sender: 'AI Coach', type: 'ai', text: 'Voice brief parsed and applied to Room AT9X2K!' });
       closeVoiceModal();
       renderAll();

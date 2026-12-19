@@ -12,3 +12,6 @@ my-team/AKIHSNAV.png
 
 # API KEYS
 .env
+
+# OS metadata
+desktop.ini

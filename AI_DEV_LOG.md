@@ -116,4 +116,33 @@
   * Wired live Fairness Engine math ($U_i = \text{Assigned} / \text{Free Hours}$, $\text{Fairness} = \text{Avg}(U) / \max(U) \times 100\%$), **Focus Mode ("One Task at a Time")**, interactive **Before → After AI Rebalance Diff** (`73% → 94% Fairness`), **Anti-Loafing Verification Gate** (ERIC `EJ816378`), and **Room Chat & AI Alerts**.
 * **Verification Check:** Executed headless Chromium Playwright verification across role switching, Leader task verification (`+25 pts`), AI Rebalance approval (`73% → 94%`), and Voice Onboarding sample script with `0` console/page errors and visual inspection at `1440×900`.
 
+---
+
+## Entry 12 — Visual Inspiration Audit & `DESIGN.md` Blueprint (`2026-12-19 20:00 IST`)
+* **User Prompt / Intent:** Visually inspected all 7 inspiration screenshots in `assets/inspirations/landing-page/` (`main.png`, `notion-landing-page.png`) and `assets/inspirations/dashboard-inspirations/` (`dashboard.png`, `notes.png`, `notion.png`, `projects.png`, `tasks.png`), and synthesized them into `DESIGN.md`.
+* **Key Decisions:**
+  * Adopted Notion-style inline emerald hero pill (`[● Fairly]`), embedded product preview frame, `Staff Review` queue pattern for the **Anti-Loafing Verification Gate**, and `TODAY`-horizon single-task surfacing for **Focus Mode**.
+  * Rejected multi-level enterprise sidebars, corporate logo strips, and full-backlog Kanban exposure on Member Home to preserve a <60-second judge flow.
+  * Locked responsive rules for `1440×900`, `1280×720` (720p pitch recording), and mobile viewports plus a Next.js + Tailwind implementation checklist.
+* **Artifact Created:** `DESIGN.md`.
+
+---
+
+## Entry 13 — `DESIGN.md`-Aligned Dual-Mode UI Redesign (`2026-12-19 20:10 IST`)
+* **User Prompt / Intent:** Redesigned `ui-inspiration.html` to faithfully implement the `DESIGN.md` blueprint synthesized from the 7 inspiration screenshots in `assets/inspirations/`.
+* **Key Decisions:**
+  * Added a **Landing | Workspace** top-bar mode toggle: the **Landing View** features the `main.png`-inspired centered hero with the inline Emerald `[● Fairly]` highlight pill, **Launch 1-Click Live Demo**, **Create / Join Room (`AT9X2K`)**, **Try Voice Onboarding**, embedded product preview frame, and 3-step strip.
+  * Refined the **Workspace View** to a clean `#F8FAFC` canvas with `#FFFFFF` `rounded-2xl` cards (`dashboard.png` / `notion.png`), warm greeting + inline semantic summary, **Focus Mode | Leader Project View** pill toggle, `projects.png` card pill anatomy, **Before → After Rebalance Diff**, and **Anti-Loafing Verification Gate**.
+* **Verification Check:** Verified in headless Chromium via Playwright across `1440×900` and `1280×720` viewports (`0` console/page errors; tested Landing → Demo launch, Role Switcher, Leader Project View toggle, `+25 pts` Verification Gate, `73% → 94%` AI Rebalance, and Voice Sample Script modal, plus visual screenshot inspection).
+
+---
+
+## Entry 14 — Design Assets, Blueprint & UI Redesign Commit (`2026-12-19 20:13 IST`)
+* **User Prompt / Intent:** Audited all pending workspace changes and committed/pushed them to `ahamviraj/EquiTask` on GitHub.
+* **Files Audited & Committed:**
+  * `DESIGN.md` — Frontend & UI/UX design blueprint synthesized from visual inspiration references.
+  * `ui-inspiration.html` (`+359/-241` lines) — Dual-mode Landing + Workspace prototype aligned with `DESIGN.md`.
+  * `assets/inspirations/landing-page/` (`main.png`, `notion-landing-page.png`) & `assets/inspirations/dashboard-inspirations/` (`dashboard.png`, `notes.png`, `notion.png`, `projects.png`, `tasks.png`).
+  * `AI_DEV_LOG.md` (Entries 10–14) and `.gitignore` (added `desktop.ini` to keep OS metadata untracked).
+* **Verification Check:** Confirmed `desktop.ini` and all private/env files remain excluded before committing and pushing to `origin/main`.
 
