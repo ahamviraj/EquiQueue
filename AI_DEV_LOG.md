@@ -98,4 +98,22 @@
   * Created `README.md` summarizing the problem, core features, planned stack, repository docs, and current sprint status.
 * **Verification Check:** Confirmed `.gitignore` excludes `.env`, `.firecrawl/`, and `my-team/`, and verified `README.md` contains no personal names, schools, or cities per blind-review rules.
 
+---
+
+## Entry 10 — Brand Assets & Semantic Color Palette (`2026-12-19 19:22 IST`)
+* **User Prompt / Intent:** Invoked `06-creative-uiux-designer.md` subagent to design and generate the complete **EquiTask** brand identity and semantic color tokens in `assets/`.
+* **AI Output & Artifacts:**
+  * Created vector sources (`assets/logo.svg`, `assets/icon.svg`), transparent `512×512` `assets/logo.png`, multi-resolution `assets/icon.ico` (`16×16` through `256×256`), and `1280×360` GitHub-ready `assets/banner.png`.
+  * Created `assets/color-palette.md` defining Brand Indigo (`#4F46E5`), AI Violet (`#7C3AED`), Balanced (`#10B981`), Approaching Capacity (`#F59E0B`), Overloaded (`#F43F5E`), light/dark neutrals, WCAG AA contrast pairings, and `Inter` / `JetBrains Mono` typography.
+* **Verification Check:** Inspected `logo.png` and `banner.png` visually and verified all 6 `.ico` resolutions (`16×16`–`256×256`) with zero filter clipping or text overflow.
+
+---
+
+## Entry 11 — Research-Backed Single-File HTML UI Inspiration (`2026-12-19 19:30 IST`)
+* **User Prompt / Intent:** Created a zero-build standalone HTML UI inspiration prototype (`ui-inspiration.html`) grounded in `RESEARCH.md`, `PROJECT_SPEC.md`, and `assets/color-palette.md`.
+* **Key Decisions:**
+  * Implemented persistent **Role Switcher** (`Leader (Admin)` | `Member A · Maya` | `Member B · Leo` | `Member C · Sam`), **1-Click Demo Reset**, and **Voice-to-Onboarding** modal with **"Try Sample Voice Script"** fallback.
+  * Wired live Fairness Engine math ($U_i = \text{Assigned} / \text{Free Hours}$, $\text{Fairness} = \text{Avg}(U) / \max(U) \times 100\%$), **Focus Mode ("One Task at a Time")**, interactive **Before → After AI Rebalance Diff** (`73% → 94% Fairness`), **Anti-Loafing Verification Gate** (ERIC `EJ816378`), and **Room Chat & AI Alerts**.
+* **Verification Check:** Executed headless Chromium Playwright verification across role switching, Leader task verification (`+25 pts`), AI Rebalance approval (`73% → 94%`), and Voice Onboarding sample script with `0` console/page errors and visual inspection at `1440×900`.
+
 

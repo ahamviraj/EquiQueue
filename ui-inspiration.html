@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EquiTask — AI Workload Balancer &amp; Focus Coach (UI Inspiration)</title>
+  <link rel="icon" href="./assets/icon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+          },
+          colors: {
+            brand: {
+              indigo: '#4F46E5',
+              indigoHover: '#4338CA',
+              violet: '#7C3AED',
+              tint: '#EEF2FF',
+            },
+            semantic: {
+              balanced: '#10B981',
+              approaching: '#F59E0B',
+              overloaded: '#F43F5E',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #F8FAFC;
+      color: #0F172A;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .hero-grid {
+      background-color: #0B1120;
+      background-image:
+        radial-gradient(circle at 12% 15%, rgba(79, 70, 229, 0.28), transparent 45%),
+        radial-gradient(circle at 88% 85%, rgba(16, 185, 129, 0.18), transparent 45%),
+        linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Persistent Top Navigation + Role Switcher -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand + Room Code + Live Fairness -->
+      <div class="flex items-center gap-3 flex-wrap">
+        <div class="flex items-center gap-2.5">
+          <!-- Inline SVG EquiTask Mark -->
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" class="w-9 h-9 shrink-0 shadow-sm rounded-xl" fill="none" aria-label="EquiTask Logo">
+            <defs>
+              <linearGradient id="navBg" x1="16" y1="16" x2="240" y2="240" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#4F46E5" />
+                <stop offset="100%" stop-color="#7C3AED" />
+              </linearGradient>
+            </defs>
+            <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#navBg)" />
+            <path d="M128 136 L160 194 C163 199 159 205 153 205 L103 205 C97 205 93 199 96 194 Z" fill="#FFFFFF" />
+            <rect x="48" y="118" width="160" height="22" rx="11" fill="#FFFFFF" />
+            <circle cx="74" cy="86" r="22" fill="#FFFFFF" />
+            <circle cx="74" cy="86" r="9" fill="#4F46E5" />
+            <circle cx="182" cy="86" r="22" fill="#10B981" stroke="#FFFFFF" stroke-width="6" />
+            <circle cx="128" cy="129" r="13" fill="#4338CA" stroke="#FFFFFF" stroke-width="4" />
+            <circle cx="128" cy="129" r="5" fill="#10B981" />
+          </svg>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-extrabold text-lg tracking-tight text-slate-900">EquiTask</span>
+              <span class="font-mono text-xs font-bold tracking-widest uppercase px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-800 border border-indigo-200">
+                ROOM AT9X2K
+              </span>
+            </div>
+            <p class="text-xs text-slate-500 hidden sm:block">AI Workload Balancer &amp; Focus Coach</p>
+          </div>
+        </div>
+
+        <div id="top-fairness-pill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold tabular-nums border">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Persistent Role Switcher Pill Bar -->
+      <nav aria-label="Role Switcher" class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200 overflow-x-auto max-w-full">
+        <button data-role="leader" onclick="switchRole('leader')" class="role-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap">
+          Leader (Admin)
+        </button>
+        <button data-role="maya" onclick="switchRole('maya')" class="role-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap">
+          Member A · Maya
+        </button>
+        <button data-role="leo" onclick="switchRole('leo')" class="role-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap">
+          Member B · Leo
+        </button>
+        <button data-role="sam" onclick="switchRole('sam')" class="role-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap">
+          Member C · Sam
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Above-the-Fold Hero Strip (Dark #0B1120) -->
+  <section class="hero-grid text-slate-50 border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div class="space-y-1.5">
+        <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-indigo-500/15 border border-indigo-400/30 text-indigo-200 text-[11px] font-bold tracking-wider uppercase">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          ATLAS Hackathon 2026 · MG4 Live Demo
+        </div>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
+          Fairer Workloads. Zero Overload. One Task at a Time.
+        </h1>
+        <p class="text-sm text-slate-300 max-w-2xl">
+          Switch roles above to test the 60-second flow: inspect Focus Mode, trigger a blocker swap, approve the AI Before &rarr; After Rebalance, and verify tasks on the MVP Leaderboard.
+        </p>
+      </div>
+      <div class="flex items-center gap-2.5 shrink-0 flex-wrap">
+        <button onclick="openVoiceModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white text-sm font-semibold shadow-lg shadow-indigo-950/50 transition-all">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z"/></svg>
+          Try Voice Onboarding
+        </button>
+        <button onclick="resetDemo()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 text-sm font-semibold transition-all">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182"/></svg>
+          Reset 1-Click Demo
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+    <!-- LEFT COLUMN: Focus Mode + Before/After AI Rebalance Diff -->
+    <div class="lg:col-span-7 flex flex-col gap-6">
+
+      <!-- Focus Mode Card ("One Task at a Time") -->
+      <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+        <div class="flex items-center justify-between gap-3 mb-4">
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-indigo-50 text-indigo-600">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
+            </span>
+            <div>
+              <h2 class="text-base font-bold text-slate-900">Focus Mode — One Task at a Time</h2>
+              <p id="focus-subtitle" class="text-xs text-slate-500">Surfacing only your single highest-priority active task</p>
+            </div>
+          </div>
+          <span id="focus-member-badge" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold"></span>
+        </div>
+
+        <div id="focus-card-body">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </section>
+
+      <!-- Before -> After AI Rebalance Diff Card -->
+      <section id="rebalance-section" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+        <!-- Populated dynamically by JS -->
+      </section>
+
+      <!-- Leader Project Overview (compact table of all tasks) -->
+      <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">Project Task Matrix</h2>
+            <p class="text-xs text-slate-500">Science Fair Climate App · Begin Dec 19 &rarr; Deadline Dec 21</p>
+          </div>
+          <span class="text-xs font-semibold text-slate-500 tabular-nums" id="task-progress-summary"></span>
+        </div>
+        <div class="divide-y divide-slate-100" id="project-task-list">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+    </div>
+
+    <!-- RIGHT COLUMN: Utilization Bars, Verification Gate + MVP Leaderboard, Room Chat -->
+    <div class="lg:col-span-5 flex flex-col gap-6">
+
+      <!-- Fairness Engine & Utilization Bars -->
+      <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+        <div class="flex items-center justify-between mb-1">
+          <h2 class="text-base font-bold text-slate-900">Team Utilization &amp; Fairness Engine</h2>
+          <span id="engine-fairness-score" class="text-sm font-extrabold tabular-nums"></span>
+        </div>
+        <p class="text-xs text-slate-500 mb-4">
+          <code class="font-mono text-[11px] bg-slate-100 px-1.5 py-0.5 rounded">Uᵢ = Assigned / Free Hrs</code> &middot;
+          <code class="font-mono text-[11px] bg-slate-100 px-1.5 py-0.5 rounded">Fairness = Avg(U) / max(U)</code>
+        </p>
+        <div id="utilization-bars" class="space-y-4">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- Anti-Loafing Verification Gate & MVP Leaderboard -->
+      <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">Verification Gate &amp; MVP Leaderboard</h2>
+            <p class="text-xs text-slate-500">Points unlock only after Leader verification (ERIC EJ816378)</p>
+          </div>
+          <span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold">Anti-Loafing</span>
+        </div>
+
+        <!-- Pending Leader Review Queue -->
+        <div id="verification-queue" class="mb-5 space-y-2.5">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Live MVP Leaderboard -->
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">Verified MVP Standings</h3>
+        <div id="mvp-leaderboard" class="space-y-2">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- Room Chat & AI Blocker Alerts -->
+      <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 flex flex-col">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-base font-bold text-slate-900">Room Chat &amp; AI Alerts</h2>
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Live Sync
+          </span>
+        </div>
+        <div id="chat-feed" class="space-y-2.5 max-h-60 overflow-y-auto pr-1 mb-3 text-sm">
+          <!-- Populated by JS -->
+        </div>
+        <form onsubmit="sendChat(event)" class="flex gap-2">
+          <input id="chat-input" type="text" placeholder="Message team..." class="flex-1 px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition-colors">
+            Send
+          </button>
+        </form>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Voice-to-Onboarding Modal (with Web Speech API + Sample Voice Script fallback) -->
+  <div id="voice-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-lg w-full p-6 space-y-4">
+      <div class="flex items-start justify-between">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600">AI Voice-to-Onboarding</span>
+          <h3 class="text-lg font-extrabold text-slate-900">Speak Your Project Brief &amp; Availability</h3>
+        </div>
+        <button onclick="closeVoiceModal()" class="text-slate-400 hover:text-slate-700 text-xl leading-none">&times;</button>
+      </div>
+
+      <p class="text-xs text-slate-600">
+        Speak aloud using your browser microphone, or click <strong>Try Sample Voice Script</strong> to simulate speech-to-JSON parsing without mic permissions.
+      </p>
+
+      <div class="flex flex-wrap gap-2">
+        <button onclick="startMicVoice()" id="mic-btn" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold">
+          Start Microphone
+        </button>
+        <button onclick="runSampleVoiceScript()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-semibold">
+          Try Sample Voice Script
+        </button>
+      </div>
+
+      <textarea id="voice-transcript" rows="4" class="w-full rounded-xl border border-slate-200 p-3 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Voice transcript will appear here..."></textarea>
+
+      <div id="voice-parsed-preview" class="hidden rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-xs text-emerald-900 space-y-1">
+        <!-- Populated when parsed -->
+      </div>
+
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeVoiceModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-slate-700 text-xs font-semibold hover:bg-slate-50">Close</button>
+        <button onclick="applyVoiceOnboarding()" id="apply-voice-btn" class="hidden px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">Apply to Room</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function getInitialState() {
+      return {
+        currentRole: 'leader',
+        rebalanceStatus: 'proposed',
+        members: {
+          leader: { id: 'leader', name: 'Alex', roleLabel: 'Leader', skill: 'Architecture', freeHours: 6.0, mvpPoints: 60 },
+          maya:   { id: 'maya',   name: 'Maya', roleLabel: 'Member A', skill: 'Design / UI', freeHours: 8.0, mvpPoints: 45 },
+          leo:    { id: 'leo',    name: 'Leo',  roleLabel: 'Member B', skill: 'Backend', freeHours: 5.0, mvpPoints: 35 },
+          sam:    { id: 'sam',    name: 'Sam',  roleLabel: 'Member C', skill: 'Research / Ops', freeHours: 10.0, mvpPoints: 40 },
+        },
+        tasks: [
+          { id: 't1', title: 'Draft System Architecture & Spec', assignee: 'leader', hours: 4.5, complexity: 'High', skill: 'Architecture', due: 'Dec 20', status: 'active', priority: 1, points: 30 },
+          { id: 't2', title: 'Design System & Wireframes', assignee: 'maya', hours: 2.5, complexity: 'Medium', skill: 'Design / UI', due: 'Dec 19', status: 'pending_review', priority: 1, points: 25 },
+          { id: 't3', title: 'Build Fairness Score UI Cards', assignee: 'maya', hours: 6.0, complexity: 'High', skill: 'Design / UI', due: 'Dec 20', status: 'active', priority: 2, points: 30 },
+          { id: 't4', title: 'Implement Fairness Math API', assignee: 'leo', hours: 3.5, complexity: 'High', skill: 'Backend', due: 'Dec 20', status: 'active', priority: 1, points: 30 },
+          { id: 't5', title: 'Deploy Web Hosting & Env', assignee: 'leo', hours: 2.0, complexity: 'Medium', skill: 'Backend', due: 'Dec 21', status: 'active', priority: 2, points: 25, rebalanceTarget: 'sam' },
+          { id: 't6', title: 'Synthesize Climate Dataset & Pitch', assignee: 'sam', hours: 6.0, complexity: 'Medium', skill: 'Research / Ops', due: 'Dec 21', status: 'active', priority: 1, points: 25 },
+        ],
+        chat: [
+          { sender: 'AI Coach', type: 'ai', text: 'Overload detected: Leo is at 110% capacity (5.5h / 5.0h free). Rebalance proposal ready (73% -> 94% Fairness).' },
+          { sender: 'Maya', type: 'member', text: 'Finished Design System & Wireframes! Submitted for Leader verification.' },
+          { sender: 'Leo', type: 'member', text: 'I have a math quiz tomorrow so Deploy Web Hosting is tight for me.' },
+        ]
+      };
+    }
+
+    let state = getInitialState();
+
+    function computeMetrics(tasksOverride) {
+      const tasks = tasksOverride || state.tasks;
+      const memberIds = Object.keys(state.members);
+      const utils = {};
+      let sumU = 0;
+      let maxU = 0;
+
+      memberIds.forEach(id => {
+        const assigned = tasks
+          .filter(t => t.assignee === id && (t.status === 'active' || t.status === 'blocked'))
+          .reduce((acc, t) => acc + t.hours, 0);
+        const free = state.members[id].freeHours;
+        const u = free > 0 ? assigned / free : 0;
+        utils[id] = { assigned, free, u, pct: Math.round(u * 100) };
+        sumU += u;
+        if (u > maxU) maxU = u;
+      });
+
+      const avgU = sumU / memberIds.length;
+      const fairness = maxU > 0 ? Math.round((avgU / maxU) * 100) : 100;
+      return { utils, fairness };
+    }
+
+    function getStatusStyle(pct) {
+      if (pct > 100) {
+        return { label: 'OVERLOADED', text: 'text-rose-700', bar: 'bg-rose-500', badge: 'bg-rose-50 text-rose-800 border-rose-200' };
+      }
+      if (pct >= 80) {
+        return { label: 'Near Cap', text: 'text-amber-700', bar: 'bg-amber-500', badge: 'bg-amber-50 text-amber-800 border-amber-200' };
+      }
+      return { label: 'Balanced', text: 'text-emerald-700', bar: 'bg-emerald-500', badge: 'bg-emerald-50 text-emerald-800 border-emerald-200' };
+    }
+
+    function switchRole(roleId) {
+      state.currentRole = roleId;
+      renderAll();
+    }
+
+    function resetDemo() {
+      state = getInitialState();
+      renderAll();
+    }
+
+    function markTaskDone(taskId) {
+      const task = state.tasks.find(t => t.id === taskId);
+      if (!task) return;
+      if (state.currentRole === 'leader' && task.assignee === 'leader') {
+        task.status = 'verified';
+        state.members.leader.mvpPoints += task.points;
+        state.chat.push({ sender: 'AI Coach', type: 'ai', text: `Alex verified "${task.title}" (+${task.points} MVP pts).` });
+      } else {
+        task.status = 'pending_review';
+        const m = state.members[task.assignee];
+        state.chat.push({ sender: m.name, type: 'member', text: `Marked "${task.title}" done — awaiting Leader verification.` });
+      }
+      renderAll();
+    }
+
+    function requestSwap(taskId) {
+      const task = state.tasks.find(t => t.id === taskId);
+      if (!task) return;
+      task.status = 'blocked';
+      const m = state.members[task.assignee];
+      state.rebalanceStatus = 'proposed';
+      state.chat.push({
+        sender: 'AI Coach',
+        type: 'alert',
+        text: `Blocker Alert: ${m.name} requested help/swap on "${task.title}" (${task.hours}h). AI Rebalance updated for Leader approval.`
+      });
+      renderAll();
+    }
+
+    function approveRebalance() {
+      if (state.currentRole !== 'leader') return;
+      const swapTask = state.tasks.find(t => t.id === 't5');
+      if (swapTask && swapTask.assignee === 'leo') {
+        swapTask.assignee = 'sam';
+        swapTask.status = 'active';
+      }
+      state.rebalanceStatus = 'approved';
+      const { fairness } = computeMetrics();
+      state.chat.push({
+        sender: 'AI Coach',
+        type: 'ai',
+        text: `Leader approved AI Rebalance! "Deploy Web Hosting & Env" moved Leo -> Sam. Team Fairness is now ${fairness}%.`
+      });
+      renderAll();
+    }
+
+    function rejectRebalance() {
+      if (state.currentRole !== 'leader') return;
+      state.rebalanceStatus = 'rejected';
+      state.chat.push({ sender: 'Alex', type: 'member', text: 'Kept current assignment for now.' });
+      renderAll();
+    }
+
+    function verifyTask(taskId) {
+      if (state.currentRole !== 'leader') return;
+      const task = state.tasks.find(t => t.id === taskId);
+      if (!task || task.status !== 'pending_review') return;
+      task.status = 'verified';
+      state.members[task.assignee].mvpPoints += task.points;
+      state.chat.push({
+        sender: 'AI Coach',
+        type: 'ai',
+        text: `Leader verified "${task.title}"! ${state.members[task.assignee].name} earned +${task.points} MVP pts.`
+      });
+      renderAll();
+    }
+
+    function sendChat(e) {
+      e.preventDefault();
+      const input = document.getElementById('chat-input');
+      const val = input.value.trim();
+      if (!val) return;
+      const m = state.members[state.currentRole];
+      state.chat.push({ sender: m.name, type: 'member', text: val });
+      input.value = '';
+      renderChat();
+    }
+
+    function renderAll() {
+      const { utils, fairness } = computeMetrics();
+
+      document.querySelectorAll('.role-btn').forEach(btn => {
+        const active = btn.dataset.role === state.currentRole;
+        btn.className = active
+          ? 'role-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow-sm transition-all whitespace-nowrap'
+          : 'role-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-white transition-all whitespace-nowrap';
+      });
+
+      const topPill = document.getElementById('top-fairness-pill');
+      const isFair = fairness >= 85;
+      topPill.className = isFair
+        ? 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold tabular-nums border bg-emerald-50 text-emerald-800 border-emerald-200'
+        : 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold tabular-nums border bg-rose-50 text-rose-800 border-rose-200';
+      topPill.innerHTML = `<span class="w-2 h-2 rounded-full ${isFair ? 'bg-emerald-500' : 'bg-rose-500'}"></span> Fairness: ${fairness}%`;
+
+      const engScore = document.getElementById('engine-fairness-score');
+      engScore.className = `text-sm font-extrabold tabular-nums ${isFair ? 'text-emerald-600' : 'text-rose-600'}`;
+      engScore.textContent = `${fairness}%`;
+
+      renderFocusMode();
+      renderRebalanceCard(fairness);
+      renderUtilizationBars(utils);
+      renderVerificationAndLeaderboard();
+      renderProjectMatrix();
+      renderChat();
+    }
+
+    function renderFocusMode() {
+      const m = state.members[state.currentRole];
+      document.getElementById('focus-member-badge').textContent = `${m.roleLabel} · ${m.name}`;
+      const activeTasks = state.tasks
+        .filter(t => t.assignee === state.currentRole && (t.status === 'active' || t.status === 'blocked'))
+        .sort((a, b) => a.priority - b.priority);
+
+      const container = document.getElementById('focus-card-body');
+      if (activeTasks.length === 0) {
+        container.innerHTML = `
+          <div class="rounded-xl border border-emerald-200 bg-emerald-50/70 p-6 text-center space-y-2">
+            <div class="text-sm font-bold text-emerald-900">All caught up, ${m.name}!</div>
+            <p class="text-xs text-emerald-800">No active tasks remaining in your Focus queue. Check the MVP Leaderboard or Room Chat.</p>
+          </div>`;
+        return;
+      }
+
+      const task = activeTasks[0];
+      const blockedBadge = task.status === 'blocked'
+        ? `<span class="px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-800 border border-rose-200 text-xs font-bold">Swap Requested</span>`
+        : `<span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold">Priority #1</span>`;
+
+      container.innerHTML = `
+        <div class="rounded-xl border border-slate-200 bg-slate-50/60 p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              ${blockedBadge}
+              <span class="px-2.5 py-0.5 rounded-md bg-indigo-50 text-indigo-800 border border-indigo-200 text-xs font-semibold">${task.skill}</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-white text-slate-700 border border-slate-200 text-xs font-semibold tabular-nums">${task.hours.toFixed(1)}h · ${task.complexity}</span>
+            </div>
+            <span class="text-xs font-semibold text-slate-500">Due ${task.due}</span>
+          </div>
+
+          <div>
+            <h3 class="text-xl font-extrabold text-slate-900 tracking-tight">${task.title}</h3>
+            <p class="text-xs text-slate-600 mt-1">Reward: <strong class="text-emerald-700">+${task.points} MVP pts</strong> upon Leader verification. ${activeTasks.length > 1 ? `(${activeTasks.length - 1} more queued — hidden to keep focus)` : ''}</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button onclick="markTaskDone('${task.id}')" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition-colors">
+              Mark Done (Verify)
+            </button>
+            <button onclick="requestSwap('${task.id}')" class="px-4 py-2.5 rounded-xl bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 text-sm font-semibold transition-colors">
+              Request Help / Swap Task
+            </button>
+          </div>
+        </div>`;
+    }
+
+    function renderRebalanceCard(currentFairness) {
+      const sec = document.getElementById('rebalance-section');
+      const swapTask = state.tasks.find(t => t.id === 't5');
+      if (!swapTask || state.rebalanceStatus === 'approved') {
+        sec.innerHTML = `
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold">&#10003;</span>
+              <div>
+                <h2 class="text-base font-bold text-slate-900">AI Rebalance Applied</h2>
+                <p class="text-xs text-slate-500">Remaining tasks balanced across team capacity. Fairness Score: <strong class="text-emerald-700">${currentFairness}%</strong></p>
+              </div>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold">Balanced</span>
+          </div>`;
+        return;
+      }
+
+      if (state.rebalanceStatus === 'rejected') {
+        sec.innerHTML = `
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">AI Rebalance Proposal Dismissed</h2>
+              <p class="text-xs text-slate-500">Current Fairness Score remains ${currentFairness}%.</p>
+            </div>
+            <button onclick="state.rebalanceStatus='proposed'; renderAll();" class="px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-800 text-xs font-semibold">Re-open Proposal</button>
+          </div>`;
+        return;
+      }
+
+      const simulatedTasks = state.tasks.map(t => t.id === 't5' ? { ...t, assignee: 'sam', status: 'active' } : t);
+      const after = computeMetrics(simulatedTasks);
+      const isLeader = state.currentRole === 'leader';
+
+      sec.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-violet-600">AI Rebalance Proposal</span>
+            <h2 class="text-base font-bold text-slate-900">Before &rarr; After Rebalance Diff</h2>
+          </div>
+          <div class="inline-flex items-center gap-2 text-sm font-extrabold tabular-nums">
+            <span class="text-rose-600 line-through">${currentFairness}%</span>
+            <span class="text-slate-400">&rarr;</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">${after.fairness}% Fairness</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+          <div class="rounded-xl border border-rose-200 bg-rose-50/50 p-3.5 space-y-1">
+            <div class="text-[11px] font-bold uppercase text-rose-700">Before (Overloaded)</div>
+            <div class="text-xs font-semibold text-slate-800">Leo: 5.5h / 5.0h (110% OVERLOADED)</div>
+            <div class="text-xs text-slate-600">Sam: 6.0h / 10.0h (60% Underused)</div>
+          </div>
+          <div class="rounded-xl border border-emerald-200 bg-emerald-50/50 p-3.5 space-y-1">
+            <div class="text-[11px] font-bold uppercase text-emerald-700">After AI Swap</div>
+            <div class="text-xs font-semibold text-slate-800">Leo: 3.5h / 5.0h (70% Balanced)</div>
+            <div class="text-xs text-slate-600">Sam: 8.0h / 10.0h (80% Balanced)</div>
+          </div>
+        </div>
+
+        <p class="text-xs text-slate-700 mb-4">
+          <strong>Proposed Change:</strong> Move uncompleted task <em>"${swapTask.title}" (${swapTask.hours.toFixed(1)}h)</em> from <strong>Leo</strong> &rarr; <strong>Sam</strong>. Completed/locked work is untouched.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          ${isLeader ? `
+            <button onclick="approveRebalance()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition-colors">
+              Approve &amp; Rebalance Team
+            </button>
+            <button onclick="rejectRebalance()" class="px-4 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs font-semibold">
+              Reject
+            </button>
+          ` : `
+            <button onclick="switchRole('leader')" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">
+              Switch to Leader to Approve
+            </button>
+            <span class="text-xs text-slate-500">Human-in-the-loop Leader approval required</span>
+          `}
+        </div>`;
+    }
+
+    function renderUtilizationBars(utils) {
+      const container = document.getElementById('utilization-bars');
+      container.innerHTML = Object.keys(state.members).map(id => {
+        const m = state.members[id];
+        const u = utils[id];
+        const st = getStatusStyle(u.pct);
+        const widthPct = Math.min(u.pct, 100);
+        return `
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-xs">
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-slate-800">${m.name}</span>
+                <span class="text-slate-500">${m.skill}</span>
+              </div>
+              <div class="flex items-center gap-2 tabular-nums">
+                <span class="font-semibold text-slate-700">${u.assigned.toFixed(1)}h / ${u.free.toFixed(1)}h</span>
+                <span class="px-2 py-0.5 rounded-full border text-[11px] font-bold ${st.badge}">${u.pct}% · ${st.label}</span>
+              </div>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">
+              <div class="h-full rounded-full transition-all duration-300 ${st.bar}" style="width: ${widthPct}%"></div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function renderVerificationAndLeaderboard() {
+      const pending = state.tasks.filter(t => t.status === 'pending_review');
+      const queueEl = document.getElementById('verification-queue');
+      const isLeader = state.currentRole === 'leader';
+
+      if (pending.length === 0) {
+        queueEl.innerHTML = `<div class="text-xs text-slate-500 bg-slate-50 border border-slate-200 rounded-xl p-3">No tasks awaiting Leader verification.</div>`;
+      } else {
+        queueEl.innerHTML = pending.map(t => {
+          const m = state.members[t.assignee];
+          return `
+            <div class="rounded-xl border border-amber-200 bg-amber-50/60 p-3 flex items-center justify-between gap-3">
+              <div>
+                <div class="text-xs font-bold text-slate-900">${t.title}</div>
+                <div class="text-[11px] text-amber-900">${m.name} &middot; +${t.points} pts locked until verified</div>
+              </div>
+              ${isLeader
+                ? `<button onclick="verifyTask('${t.id}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shrink-0">Verify +${t.points}</button>`
+                : `<button onclick="switchRole('leader')" class="px-2.5 py-1 rounded-lg bg-white border border-amber-300 text-amber-900 text-[11px] font-semibold shrink-0">Leader Gate</button>`}
+            </div>`;
+        }).join('');
+      }
+
+      const sorted = Object.values(state.members).sort((a, b) => b.mvpPoints - a.mvpPoints);
+      document.getElementById('mvp-leaderboard').innerHTML = sorted.map((m, idx) => `
+        <div class="flex items-center justify-between px-3 py-2 rounded-xl ${idx === 0 ? 'bg-indigo-50/70 border border-indigo-200' : 'bg-slate-50 border border-slate-100'}">
+          <div class="flex items-center gap-2.5">
+            <span class="w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-extrabold ${idx === 0 ? 'bg-indigo-600 text-white' : 'bg-slate-200 text-slate-700'}">${idx + 1}</span>
+            <span class="text-xs font-bold text-slate-900">${m.name}</span>
+            <span class="text-[11px] text-slate-500">${m.roleLabel}</span>
+          </div>
+          <span class="text-xs font-extrabold text-emerald-700 tabular-nums">${m.mvpPoints} pts</span>
+        </div>`).join('');
+    }
+
+    function renderProjectMatrix() {
+      const doneCount = state.tasks.filter(t => t.status === 'verified' || t.status === 'pending_review').length;
+      document.getElementById('task-progress-summary').textContent = `${doneCount} / ${state.tasks.length} Completed or In Review`;
+      document.getElementById('project-task-list').innerHTML = state.tasks.map(t => {
+        const m = state.members[t.assignee];
+        const statusMap = {
+          active: 'bg-slate-100 text-slate-700',
+          blocked: 'bg-rose-50 text-rose-700 border border-rose-200',
+          pending_review: 'bg-amber-50 text-amber-800 border border-amber-200',
+          verified: 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+        };
+        const labelMap = { active: 'Active', blocked: 'Swap Requested', pending_review: 'Pending Review', verified: 'Verified' };
+        return `
+          <div class="py-2.5 flex items-center justify-between gap-3 text-xs">
+            <div class="min-w-0">
+              <div class="font-semibold text-slate-800 truncate">${t.title}</div>
+              <div class="text-slate-500">${m.name} &middot; ${t.hours.toFixed(1)}h &middot; Due ${t.due}</div>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full font-semibold shrink-0 ${statusMap[t.status]}">${labelMap[t.status]}</span>
+          </div>`;
+      }).join('');
+    }
+
+    function renderChat() {
+      const feed = document.getElementById('chat-feed');
+      feed.innerHTML = state.chat.map(msg => {
+        if (msg.type === 'alert') {
+          return `<div class="rounded-xl bg-rose-50 border border-rose-200 p-2.5 text-xs text-rose-900"><strong>${msg.sender}:</strong> ${msg.text}</div>`;
+        }
+        if (msg.type === 'ai') {
+          return `<div class="rounded-xl bg-indigo-50 border border-indigo-200 p-2.5 text-xs text-indigo-900"><strong>${msg.sender}:</strong> ${msg.text}</div>`;
+        }
+        return `<div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-xs text-slate-800"><strong>${msg.sender}:</strong> ${msg.text}</div>`;
+      }).join('');
+      feed.scrollTop = feed.scrollHeight;
+    }
+
+    function openVoiceModal() {
+      document.getElementById('voice-modal').classList.remove('hidden');
+    }
+    function closeVoiceModal() {
+      document.getElementById('voice-modal').classList.add('hidden');
+    }
+    function runSampleVoiceScript() {
+      const sample = "Project: Science Fair Climate App, due December 21. Team: Alex (Leader, 6h free), Maya (Design, 8h free), Leo (Backend, 5h free, quiz tomorrow), Sam (Research, 10h free).";
+      document.getElementById('voice-transcript').value = sample;
+      const preview = document.getElementById('voice-parsed-preview');
+      preview.classList.remove('hidden');
+      preview.innerHTML = `
+        <div class="font-bold">Parsed Structured JSON Preview:</div>
+        <div>&bull; <strong>Title:</strong> Science Fair Climate App (Deadline: Dec 21)</div>
+        <div>&bull; <strong>Members:</strong> Alex (6h), Maya (8h), Leo (5h · Constraint: Quiz), Sam (10h)</div>`;
+      document.getElementById('apply-voice-btn').classList.remove('hidden');
+    }
+    function startMicVoice() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        runSampleVoiceScript();
+        return;
+      }
+      const rec = new SpeechRec();
+      rec.lang = 'en-US';
+      rec.onresult = (ev) => {
+        document.getElementById('voice-transcript').value = ev.results[0][0].transcript;
+        runSampleVoiceScript();
+      };
+      rec.onerror = () => runSampleVoiceScript();
+      rec.start();
+    }
+    function applyVoiceOnboarding() {
+      resetDemo();
+      state.chat.push({ sender: 'AI Coach', type: 'ai', text: 'Voice brief parsed and applied to Room AT9X2K!' });
+      closeVoiceModal();
+      renderAll();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>

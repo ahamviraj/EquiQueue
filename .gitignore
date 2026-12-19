@@ -1,5 +1,13 @@
-# Keep private team profile and Firecrawl cache untracked
-my-team/
+# HACKATHON INFO
+pre-start/
+
+# Private team profile
+my-team/viraj/
+my-team/devInfo.txt
+my-team/TEAM_PROFILE.md
+my-team/AKIHSNAV.png
+
+# Firecrawl cache
 .firecrawl/
 
 # API KEYS
