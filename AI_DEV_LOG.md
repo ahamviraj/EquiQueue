@@ -168,7 +168,18 @@
 
 ---
 
-## Entry 17 — Sprint 3: Core UI & Workflows (`2026-12-19 20:48 IST`)
+## Entry 17 — Sprint 1 & Sprint 2 GitHub Audit & Push (`2026-12-19 20:39 IST`)
+* **User Prompt / Intent:** Audited every modified and untracked file from Sprint 1 and Sprint 2, excluded generated build cache (`*.tsbuildinfo`), logged the audit, and pushed both sprints to `ahamviraj/EquiTask`.
+* **Files Audited & Committed (22 files, commit `5439002`):**
+  * **Config & Tooling:** `.gitignore` (added `*.tsbuildinfo` alongside `node_modules/`, `.next/`, `out/`, `next-env.d.ts`), `package.json`, `package-lock.json`, `next.config.ts`, `postcss.config.mjs`, `tsconfig.json`.
+  * **Contracts, Core Engine & Sync:** `src/types/workload.ts`, `src/lib/fairness.ts`, `src/lib/demo-data.ts`, `src/lib/gemini.ts`, `src/lib/room-sync.ts`.
+  * **API Routes & App Shell:** `src/app/api/parse-voice/route.ts`, `src/app/api/decompose-plan/route.ts`, `src/app/api/rebalance/route.ts`, `src/app/layout.tsx`, `src/app/globals.css`, `src/app/page.tsx`, `src/components/VoiceOnboarding.tsx`.
+  * **Tests & Dev Log:** `tests/fairness.test.ts`, `tests/sprint2.test.ts`, `tests/register-alias.mjs`, `AI_DEV_LOG.md` (Entries 15–17).
+* **Verification Check:** Re-ran `npm test` and `npx tsc --noEmit` before committing and pushing cleanly to `origin/main`.
+
+---
+
+## Entry 18 — Sprint 3: Core UI & Workflows (`2026-12-19 20:48 IST`)
 * **User Prompt / Intent:** Start Sprint 3 using the Project Manager Assistant orchestration skillset, assigning parallel UI/state workstreams to `mg4-frontend-engineer`, `mg4-voice-state-specialist`, and `mg4-qa-evidence-lead`.
 * **AI Output & Artifacts:**
   * **Core Dashboard & Focus Components (`mg4-frontend-engineer`):** Created `src/components/RoleSwitcher.tsx` (segmented role pill bar), `src/components/FocusTaskCard.tsx` ("One Task at a Time" + Mark Done + Request Help / Swap Task), and `src/components/ProjectOverview.tsx` (`UtilizationPanel`, `RebalanceDiffCard` with Before/After diff & Leader gate, and `TaskMatrix`).
@@ -176,16 +187,15 @@
   * **Landing & Workspace Integration (`mg4-frontend-engineer`):** Replaced `src/app/page.tsx` with the complete `DESIGN.md`-aligned Landing View (1-Click Live Demo, Create/Join 6-char room, Voice Onboarding modal) and Workspace View (persistent Role Switcher, Focus/Project toggle, 12-column grid, `BroadcastChannel` + `localStorage` cross-tab sync).
 * **Verification Check (`mg4-qa-evidence-lead`):** `npm test` (`14/14` passing), `npx tsc --noEmit` (`0` errors), and `npm run build` (`next build` succeeded, `/` `20.5 kB`, 7/7 static pages generated).
 
-
 ---
 
-## Entry 17 — Sprint 1 & Sprint 2 GitHub Audit & Push (`2026-12-19 20:39 IST`)
-* **User Prompt / Intent:** Audited every modified and untracked file from Sprint 1 and Sprint 2, excluded generated build cache (`*.tsbuildinfo`), logged the audit, and pushed both sprints to `ahamviraj/EquiTask`.
-* **Files Audited & Committed (22 files):**
-  * **Config & Tooling:** `.gitignore` (added `*.tsbuildinfo` alongside `node_modules/`, `.next/`, `out/`, `next-env.d.ts`), `package.json`, `package-lock.json`, `next.config.ts`, `postcss.config.mjs`, `tsconfig.json`.
-  * **Contracts, Core Engine & Sync:** `src/types/workload.ts`, `src/lib/fairness.ts`, `src/lib/demo-data.ts`, `src/lib/gemini.ts`, `src/lib/room-sync.ts`.
-  * **API Routes & App Shell:** `src/app/api/parse-voice/route.ts`, `src/app/api/decompose-plan/route.ts`, `src/app/api/rebalance/route.ts`, `src/app/layout.tsx`, `src/app/globals.css`, `src/app/page.tsx`, `src/components/VoiceOnboarding.tsx`.
-  * **Tests & Dev Log:** `tests/fairness.test.ts`, `tests/sprint2.test.ts`, `tests/register-alias.mjs`, `AI_DEV_LOG.md` (Entries 15–17).
-* **Verification Check:** Re-ran `npm test` and `npx tsc --noEmit` before committing and pushing cleanly to `origin/main`.
+## Entry 19 — Sprint 3 GitHub Audit, Push & Vercel Production Deploy (`2026-12-19 22:40 IST`)
+* **User Prompt / Intent:** Deploy the Sprint 3 application to the pre-configured Vercel live link via `origin/main` Git integration, and record the Sprint 3 + deploy audit in `AI_DEV_LOG.md`.
+* **Files Audited & Committed (7 files, commit `bcd4d2c`):**
+  * **App & UI Components:** `src/app/page.tsx`, `src/components/RoleSwitcher.tsx`, `src/components/FocusTaskCard.tsx`, `src/components/ProjectOverview.tsx`, `src/components/RoomChat.tsx`, `src/components/MvpLeaderboard.tsx`.
+  * **Dev Log:** `AI_DEV_LOG.md`.
+* **Deployment & Verification Check:**
+  * Confirmed `.env`, `my-team/`, and OS metadata remain excluded via `.gitignore`.
+  * Pushed `5439002..bcd4d2c main -> main` to `https://github.com/ahamviraj/EquiTask.git`, triggering Vercel's automated production build & deployment.
 
 
