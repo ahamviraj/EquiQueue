@@ -239,7 +239,7 @@ export default function FairnessWorkbench({ onLaunchDemo }: FairnessWorkbenchPro
 
           <div className="flex flex-col items-start justify-between gap-3 border-t border-[var(--border-hairline)] bg-[#F7F6F2]/70 px-4 py-3.5 sm:flex-row sm:items-center sm:px-6">
             <p className="text-xs text-[#52525B]">
-              One AI rebalance shifts 3.5h from overloaded Frontend to available Research &amp; QA.
+              One AI rebalance shifts 3.0h from overloaded Backend &amp; Hosting to available Research &amp; QA.
             </p>
             <button
               type="button"
