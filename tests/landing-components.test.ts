@@ -80,10 +80,10 @@ describe('Landing hero, workbench, and feature steps (HeroSection, FairnessWorkb
     assert.ok(source.includes('95%'), 'Must include 95% Fairness state');
     assert.ok(source.includes('clearTimeout'), 'Must cancel auto-cycle timer with clearTimeout on interaction');
     assert.ok(source.includes('tabular-nums'), 'Must use tabular-nums for telemetry');
-    assert.ok(source.includes('Maya Patel'), 'Must show Maya Patel telemetry');
-    assert.ok(source.includes('Sam Rivera'), 'Must show Sam Rivera telemetry');
-    assert.ok(source.includes('-3.5h load'), 'Must include -3.5h load delta pill');
-    assert.ok(source.includes('+3.5h balanced'), 'Must include +3.5h balanced delta pill');
+    assert.ok(source.includes('Leo Patel'), 'Must show Leo Patel telemetry');
+    assert.ok(source.includes('Sam Chen'), 'Must show Sam Chen telemetry');
+    assert.ok(source.includes('-3.0h load'), 'Must include -3.0h load delta pill');
+    assert.ok(source.includes('+3.0h balanced'), 'Must include +3.0h balanced delta pill');
     assert.ok(source.includes('+29% Fairness'), 'Must include +29% Fairness delta pill');
     assert.ok(source.includes('Open This Room in Live Demo'), 'Must include Open This Room in Live Demo button');
   });
