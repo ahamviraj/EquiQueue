@@ -76,17 +76,17 @@ export default function FocusTaskCard({
 
   if (!priorityTask) {
     return (
-      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+      <section className="rounded-2xl border border-[rgba(17,19,21,0.10)] bg-white p-6 shadow-sm">
         <div className="flex items-start justify-between gap-4">
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">
               <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
               Focus Queue Clear
             </span>
-            <h2 className="mt-3 text-xl font-extrabold tracking-tight text-slate-900">
+            <h2 className="mt-3 font-display text-xl font-bold tracking-tight text-[#111315]">
               Nice work, {member.name.split(' ')[0]}! All active tasks are cleared.
             </h2>
-            <p className="mt-1.5 text-sm text-slate-600">
+            <p className="mt-1.5 text-sm text-[#52525B]">
               {pendingReviewCount > 0
                 ? `${pendingReviewCount} task${pendingReviewCount > 1 ? 's' : ''} awaiting Leader verification · ${doneCount} verified.`
                 : `${doneCount} task${doneCount === 1 ? '' : 's'} verified and scored on the MVP leaderboard.`}
@@ -104,14 +104,14 @@ export default function FocusTaskCard({
   const rewardPoints = priorityTask.points ?? 20;
 
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+    <section className="rounded-2xl border border-[rgba(17,19,21,0.10)] bg-white p-6 shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
           <span
             className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${
               isSwapRequested
                 ? 'bg-rose-50 text-rose-800'
-                : 'bg-indigo-50 text-indigo-800'
+                : 'bg-[#FFF0EB] text-[#B83B0E]'
             }`}
           >
             {isSwapRequested ? (
@@ -123,28 +123,28 @@ export default function FocusTaskCard({
           </span>
 
           {priorityTask.requiredSkill && (
-            <span className="rounded-md bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700">
+            <span className="rounded-md bg-[#F7F6F2] px-2.5 py-1 text-xs font-medium text-[#111315]">
               {priorityTask.requiredSkill}
             </span>
           )}
 
-          <span className="inline-flex items-center gap-1 rounded-md bg-slate-100 px-2.5 py-1 text-xs font-medium tabular-nums text-slate-700">
-            <Clock className="h-3 w-3 text-slate-500" aria-hidden="true" />
+          <span className="inline-flex items-center gap-1 rounded-md bg-[#F7F6F2] px-2.5 py-1 text-xs font-medium tabular-nums text-[#111315]">
+            <Clock className="h-3 w-3 text-[#52525B]" aria-hidden="true" />
             {priorityTask.estimatedHours}h · {formatComplexity(priorityTask.complexity)}
           </span>
         </div>
 
-        <span className="inline-flex items-center gap-1 text-xs font-medium tabular-nums text-slate-500">
+        <span className="inline-flex items-center gap-1 text-xs font-medium tabular-nums text-[#52525B]">
           <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
           Due {priorityTask.dueDate}
         </span>
       </div>
 
       <div className="mt-4">
-        <h2 className="text-xl font-extrabold tracking-tight text-slate-900">
+        <h2 className="font-display text-xl font-bold tracking-tight text-[#111315]">
           {priorityTask.title}
         </h2>
-        <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
+        <p className="mt-1.5 text-sm leading-relaxed text-[#52525B]">
           {priorityTask.description}
         </p>
       </div>
@@ -155,12 +155,12 @@ export default function FocusTaskCard({
         </div>
       )}
 
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[rgba(17,19,21,0.08)] pt-3">
         <p className="text-xs font-semibold tabular-nums text-emerald-700">
           +{rewardPoints} MVP pts upon Leader verification
         </p>
         {queuedCount > 0 && (
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-[#52525B]">
             ({queuedCount} more queued — hidden to keep focus)
           </p>
         )}
@@ -172,7 +172,7 @@ export default function FocusTaskCard({
             type="button"
             disabled={isRebalancing}
             onClick={() => onMarkDone(priorityTask.id)}
-            className="inline-flex min-h-[40px] flex-1 items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex min-h-[40px] flex-1 items-center justify-center gap-2 rounded-xl bg-[#111315] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#B83B0E] disabled:cursor-not-allowed disabled:opacity-60"
           >
             <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
             Mark Done (Verify)
@@ -195,7 +195,7 @@ export default function FocusTaskCard({
           onChange={(event) => setSwapNote(event.target.value)}
           placeholder="Optional swap note (e.g., exam tomorrow — or click Request Help directly)"
           aria-label="Optional swap note"
-          className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-800 placeholder:text-slate-400 focus:border-indigo-400 focus:bg-white focus:outline-none"
+          className="w-full rounded-xl border border-[rgba(17,19,21,0.10)] bg-[#F7F6F2] px-3 py-2 text-xs text-[#111315] placeholder:text-[#52525B] focus:border-[#D94814] focus:bg-white focus:outline-none"
         />
       </div>
     </section>

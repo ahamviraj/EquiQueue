@@ -36,11 +36,11 @@ export function UtilizationPanel({
         : 'bg-rose-50 text-rose-800';
 
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+    <section className="rounded-2xl border border-[rgba(17,19,21,0.10)] bg-white p-5 shadow-sm">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <div className="flex items-center gap-2">
-            <h3 className="text-base font-bold tracking-tight text-slate-900">
+            <h3 className="font-display text-base font-bold tracking-tight text-[#111315]">
               Team Utilization &amp; Fairness
             </h3>
             <span
@@ -49,7 +49,7 @@ export function UtilizationPanel({
               {fairness.fairnessScore}%
             </span>
           </div>
-          <p className="mt-0.5 font-mono text-[11px] text-slate-500">
+          <p className="mt-0.5 font-mono text-[11px] text-[#52525B]">
             Fairness = Avg(U) / Max(U) ·{' '}
             {fairness.overloadedCount > 0 ? (
               <span className="font-semibold text-rose-700">
@@ -65,7 +65,7 @@ export function UtilizationPanel({
           type="button"
           disabled={isRebalancing}
           onClick={onTriggerRebalance}
-          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition-opacity hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#111315] px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#B83B0E] disabled:cursor-not-allowed disabled:opacity-60"
         >
           <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
           {isRebalancing ? 'Analyzing...' : 'Run AI Rebalance'}
@@ -99,16 +99,16 @@ export function UtilizationPanel({
             <div key={member.memberId} className="space-y-1.5">
               <div className="flex items-center justify-between gap-2 text-xs">
                 <div className="flex min-w-0 items-center gap-2">
-                  <span className="truncate font-semibold text-slate-900">
+                  <span className="truncate font-semibold text-[#111315]">
                     {member.name}
                   </span>
-                  <span className="hidden truncate text-slate-500 sm:inline">
+                  <span className="hidden truncate text-[#52525B] sm:inline">
                     {member.designation}
                   </span>
                 </div>
 
                 <div className="flex shrink-0 items-center gap-2">
-                  <span className="font-mono text-xs tabular-nums text-slate-600">
+                  <span className="font-mono text-xs tabular-nums text-[#52525B]">
                     {member.assignedHours}h / {member.weeklyFreeHours}h ({pct}%)
                   </span>
                   <span
@@ -119,7 +119,7 @@ export function UtilizationPanel({
                 </div>
               </div>
 
-              <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100">
+              <div className="h-2 w-full overflow-hidden rounded-full bg-[#E6E5E0]">
                 <div
                   className={`h-full rounded-full transition-all duration-300 ${barColor}`}
                   style={{ width: `${barWidth}%` }}
@@ -176,10 +176,10 @@ export function RebalanceDiffCard({
   );
 
   return (
-    <section className="rounded-2xl border border-indigo-200 bg-white p-5 shadow-sm">
+    <section className="rounded-2xl border border-[#D94814]/25 bg-white p-5 shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <span className="inline-flex items-center gap-1 rounded-full bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-800">
+          <span className="inline-flex items-center gap-1 rounded-full bg-[#FFF0EB] px-2.5 py-1 text-xs font-semibold text-[#B83B0E]">
             <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
             AI Rebalance Proposal
           </span>
@@ -191,14 +191,14 @@ export function RebalanceDiffCard({
         </span>
       </div>
 
-      <p className="mt-2.5 text-sm text-slate-700">{proposal.reason}</p>
+      <p className="mt-2.5 text-sm text-[#52525B]">{proposal.reason}</p>
 
       <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div className="rounded-xl border border-rose-200 bg-rose-50/50 p-3.5">
           <p className="text-[11px] font-bold uppercase tracking-wider text-rose-800">
             Before (Overloaded)
           </p>
-          <ul className="mt-2 space-y-1.5 text-xs text-slate-700">
+          <ul className="mt-2 space-y-1.5 text-xs text-[#111315]">
             {beforeAffected.map((m) => (
               <li key={m.memberId} className="flex items-center justify-between tabular-nums">
                 <span className="font-medium">{m.name}</span>
@@ -214,7 +214,7 @@ export function RebalanceDiffCard({
           <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-800">
             After AI Swap
           </p>
-          <ul className="mt-2 space-y-1.5 text-xs text-slate-700">
+          <ul className="mt-2 space-y-1.5 text-xs text-[#111315]">
             {afterAffected.map((m) => (
               <li key={m.memberId} className="flex items-center justify-between tabular-nums">
                 <span className="font-medium">{m.name}</span>
@@ -227,7 +227,7 @@ export function RebalanceDiffCard({
         </div>
       </div>
 
-      <div className="mt-3.5 rounded-xl bg-slate-50 px-3.5 py-2.5 text-xs text-slate-700">
+      <div className="mt-3.5 rounded-xl bg-[#F7F6F2] px-3.5 py-2.5 text-xs text-[#111315]">
         <ul className="space-y-1">
           {proposal.moves.map((move) => (
             <li key={move.taskId} className="font-medium">
@@ -238,7 +238,7 @@ export function RebalanceDiffCard({
             </li>
           ))}
         </ul>
-        <p className="mt-1 text-[11px] text-slate-500">
+        <p className="mt-1 text-[11px] text-[#52525B]">
           Completed and locked work is untouched.
         </p>
       </div>
@@ -259,7 +259,7 @@ export function RebalanceDiffCard({
               type="button"
               disabled={isApplying}
               onClick={onReject}
-              className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl border border-[rgba(17,19,21,0.10)] bg-white px-4 py-2 text-sm font-semibold text-[#111315] transition-colors hover:bg-[#F7F6F2] disabled:cursor-not-allowed disabled:opacity-60"
             >
               <XCircle className="h-4 w-4" aria-hidden="true" />
               Reject
@@ -269,7 +269,7 @@ export function RebalanceDiffCard({
           <button
             type="button"
             onClick={onSwitchToLeader}
-            className="inline-flex min-h-[40px] w-full items-center justify-center gap-2 rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-2 text-sm font-semibold text-indigo-800 transition-colors hover:bg-indigo-100"
+            className="inline-flex min-h-[40px] w-full items-center justify-center gap-2 rounded-xl border border-[#D94814]/25 bg-[#FFF0EB] px-4 py-2 text-sm font-semibold text-[#B83B0E] transition-colors hover:bg-[#FFF0EB]/80"
           >
             <ShieldAlert className="h-4 w-4" aria-hidden="true" />
             Switch to Leader to Approve
@@ -296,7 +296,7 @@ function getStatusPill(status: TaskStatus): { label: string; className: string }
     case 'in_progress':
     case 'todo':
     default:
-      return { label: 'Active', className: 'bg-indigo-50 text-indigo-800' };
+      return { label: 'Active', className: 'bg-[#FFF0EB] text-[#B83B0E]' };
   }
 }
 
@@ -304,23 +304,23 @@ export function TaskMatrix({ tasks, members }: TaskMatrixProps) {
   const memberNameById = new Map(members.map((m) => [m.id, m.name]));
 
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+    <section className="rounded-2xl border border-[rgba(17,19,21,0.10)] bg-white p-5 shadow-sm">
       <div className="flex items-center justify-between gap-2">
-        <h3 className="text-base font-bold tracking-tight text-slate-900">
+        <h3 className="font-display text-base font-bold tracking-tight text-[#111315]">
           Project Task Matrix
         </h3>
-        <span className="text-xs font-medium tabular-nums text-slate-500">
+        <span className="text-xs font-medium tabular-nums text-[#52525B]">
           {tasks.length} tasks
         </span>
       </div>
 
       {tasks.length === 0 ? (
-        <div className="mt-4 flex items-center gap-2 rounded-xl bg-slate-50 p-4 text-xs text-slate-500">
+        <div className="mt-4 flex items-center gap-2 rounded-xl bg-[#F7F6F2] p-4 text-xs text-[#52525B]">
           <AlertCircle className="h-4 w-4" aria-hidden="true" />
           No tasks in this room yet.
         </div>
       ) : (
-        <ul className="mt-3 divide-y divide-slate-100">
+        <ul className="mt-3 divide-y divide-[rgba(17,19,21,0.08)]">
           {tasks.map((task) => {
             const assigneeName = memberNameById.get(task.assigneeId) ?? 'Unassigned';
             const pill = getStatusPill(task.status);
@@ -331,10 +331,10 @@ export function TaskMatrix({ tasks, members }: TaskMatrixProps) {
                 className="flex flex-wrap items-center justify-between gap-2 py-3 first:pt-1 last:pb-1"
               >
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-semibold text-slate-900">
+                  <p className="truncate text-sm font-semibold text-[#111315]">
                     {task.title}
                   </p>
-                  <p className="mt-0.5 text-xs text-slate-500">
+                  <p className="mt-0.5 text-xs text-[#52525B]">
                     {assigneeName} ·{' '}
                     <span className="tabular-nums">{task.estimatedHours}h</span> · Due{' '}
                     <span className="tabular-nums">{task.dueDate}</span>
