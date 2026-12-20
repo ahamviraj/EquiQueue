@@ -139,8 +139,8 @@ export default function FairnessWorkbench({ onLaunchDemo }: FairnessWorkbenchPro
                   <span
                     className={`rounded-full px-2.5 py-0.5 font-mono text-[11px] font-semibold tabular-nums ${
                       mode === 'after'
-                        ? 'bg-[#10B981]/10 text-[#10B981]'
-                        : 'bg-[#F43F5E]/10 text-[#F43F5E]'
+                        ? 'bg-[#10B981]/10 text-[#047857]'
+                        : 'bg-[#F43F5E]/10 text-[#BE123C]'
                     }`}
                   >
                     {snapshot.statusLabel}
@@ -193,8 +193,8 @@ export default function FairnessWorkbench({ onLaunchDemo }: FairnessWorkbenchPro
             {snapshot.members.map((member) => {
               const barColor = member.isOverloaded ? 'bg-[#F43F5E]' : 'bg-[#10B981]';
               const badgeColor = member.isOverloaded
-                ? 'bg-[#F43F5E]/10 text-[#F43F5E]'
-                : 'bg-[#10B981]/10 text-[#10B981]';
+                ? 'bg-[#F43F5E]/10 text-[#BE123C]'
+                : 'bg-[#10B981]/10 text-[#047857]';
 
               return (
                 <div

@@ -34,7 +34,7 @@ export default function LandingNav({
           <span className="font-display text-base font-bold tracking-tight text-[#111315] sm:text-lg">
             EquiTask
           </span>
-          <span className="hidden rounded-full bg-[#FFF0EB] px-2.5 py-0.5 font-mono text-[11px] font-semibold tracking-tight text-[#D94814] sm:inline-flex">
+          <span className="hidden rounded-full bg-[#FFF0EB] px-2.5 py-0.5 font-mono text-[11px] font-semibold tracking-tight text-[#B83B0E] sm:inline-flex">
             ATLAS 2026 · MG4
           </span>
         </div>
@@ -49,11 +49,11 @@ export default function LandingNav({
               maxLength={6}
               aria-label="Join room code"
               aria-invalid={hasJoinError || undefined}
-              className={`h-9 w-36 rounded-full border bg-[#F7F6F2] px-3.5 font-mono text-xs uppercase text-[#111315] placeholder:normal-case placeholder:text-[#52525B]/70 focus:bg-white focus:outline-none ${inputBorderClass}`}
+              className={`h-9 w-36 rounded-full border bg-[#F7F6F2] px-3.5 font-mono text-xs uppercase text-[#111315] placeholder:normal-case placeholder:text-[#52525B] focus:bg-white focus:outline-none ${inputBorderClass}`}
             />
             <button
               type="submit"
-              className="min-h-[36px] rounded-full border border-[var(--border-hairline)] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#111315] transition-colors hover:border-[#D94814]/40 hover:bg-[#FFF0EB] hover:text-[#D94814] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D94814]/40"
+              className="min-h-[36px] rounded-full border border-[var(--border-hairline)] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#111315] transition-colors hover:border-[#D94814]/40 hover:bg-[#FFF0EB] hover:text-[#B83B0E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D94814]/40"
             >
               Join
             </button>
@@ -62,7 +62,7 @@ export default function LandingNav({
           <button
             type="button"
             onClick={onLaunchDemo}
-            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-[#111315] px-4 py-1.5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#D94814] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D94814]/50 sm:text-sm"
+            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-[#111315] px-4 py-1.5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#B83B0E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D94814]/50 sm:text-sm"
           >
             <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
             1-Click Live Demo

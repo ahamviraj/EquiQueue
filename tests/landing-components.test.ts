@@ -43,11 +43,11 @@ describe('Landing shared components (EquiTaskMark, LandingLoader, LandingNav)', 
     assert.ok(source.includes('font-display'), 'Must style EquiTask wordmark with font-display');
     assert.ok(source.includes('ATLAS 2026 · MG4'), 'Must include ATLAS 2026 · MG4 mono pill');
     assert.ok(source.includes('bg-[#FFF0EB]'), 'Must style mono pill with #FFF0EB background');
-    assert.ok(source.includes('text-[#D94814]'), 'Must style mono pill with #D94814 text');
+    assert.ok(source.includes('text-[#B83B0E]'), 'Must style mono pill with #B83B0E text for WCAG AA');
     assert.ok(source.includes('maxLength={6}'), 'Must enforce 6-char maxLength on room code input');
     assert.ok(source.includes('aria-label="Join room code"'), 'Must include aria-label="Join room code"');
     assert.ok(source.includes('bg-[#111315]'), 'Must style Live Demo CTA with #111315');
-    assert.ok(source.includes('hover:bg-[#D94814]'), 'Must style Live Demo CTA hover with #D94814');
+    assert.ok(source.includes('hover:bg-[#B83B0E]'), 'Must style Live Demo CTA hover with #B83B0E for WCAG AA');
   });
 });
 

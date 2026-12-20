@@ -572,21 +572,21 @@ export default function VoiceOnboarding({
   };
 
   return (
-    <div className="w-full max-w-4xl mx-auto bg-white border border-slate-200 rounded-2xl shadow-sm p-5 sm:p-6 text-slate-900">
+    <div className="w-full max-w-4xl mx-auto bg-white border border-[rgba(17,19,21,0.10)] rounded-2xl shadow-sm p-5 sm:p-6 text-[#111315]">
       {/* Header */}
-      <div className="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-200">
+      <div className="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-[rgba(17,19,21,0.08)]">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <h2 className="text-xl font-bold tracking-tight text-slate-900">
+            <h2 className="font-display text-xl font-bold tracking-tight text-[#111315]">
               Voice & Brief Onboarding
             </h2>
             {initialRoomCode && (
-              <span className="font-mono text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
+              <span className="font-mono text-xs font-semibold px-2.5 py-1 rounded-full bg-[#F7F6F2] text-[#111315] border border-[rgba(17,19,21,0.10)]">
                 ROOM {initialRoomCode.trim().toUpperCase()}
               </span>
             )}
             {aiSource === 'gemini' && (
-              <span className="inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200">
+              <span className="inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-full bg-[#FFF0EB] text-[#B83B0E] border border-[#D94814]/25">
                 <Sparkles className="w-3.5 h-3.5" />
                 Gemini AI
               </span>
@@ -598,7 +598,7 @@ export default function VoiceOnboarding({
               </span>
             )}
           </div>
-          <p className="text-sm text-slate-600 mt-1">
+          <p className="text-sm text-[#52525B] mt-1">
             Speak or paste your project brief — AI extracts team capacity and generates a balanced plan.
           </p>
         </div>
@@ -608,7 +608,7 @@ export default function VoiceOnboarding({
             type="button"
             onClick={onCancel}
             aria-label="Close onboarding"
-            className="inline-flex items-center justify-center w-9 h-9 rounded-xl border border-slate-200 text-slate-500 hover:text-slate-800 hover:bg-slate-50 transition-colors"
+            className="inline-flex items-center justify-center w-9 h-9 rounded-xl border border-[rgba(17,19,21,0.10)] text-[#52525B] hover:text-[#111315] hover:bg-[#F7F6F2] transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
@@ -616,7 +616,7 @@ export default function VoiceOnboarding({
       </div>
 
       {/* Voice Capture + Sample Script Section */}
-      <div className="mt-5 rounded-2xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5">
+      <div className="mt-5 rounded-2xl border border-[rgba(17,19,21,0.10)] bg-[#F7F6F2]/70 p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
           <div className="flex items-center gap-2">
             {micStatus === 'listening' && (
@@ -644,7 +644,7 @@ export default function VoiceOnboarding({
               type="button"
               onClick={handleTrySampleScript}
               disabled={isParsing || isGenerating}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-semibold rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white hover:from-indigo-700 hover:to-violet-700 shadow-sm disabled:opacity-60 transition-all"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-semibold rounded-xl bg-[#111315] hover:bg-[#B83B0E] text-white shadow-sm disabled:opacity-60 transition-colors"
             >
               {isParsing ? (
                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -661,7 +661,7 @@ export default function VoiceOnboarding({
               className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-semibold rounded-xl border transition-colors ${
                 micStatus === 'listening'
                   ? 'bg-rose-600 text-white border-rose-600 hover:bg-rose-700'
-                  : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100 disabled:opacity-50 disabled:cursor-not-allowed'
+                  : 'bg-white text-[#111315] border-[rgba(17,19,21,0.10)] hover:bg-[#F7F6F2] disabled:opacity-50 disabled:cursor-not-allowed'
               }`}
             >
               {micStatus === 'listening' ? (
@@ -691,7 +691,7 @@ export default function VoiceOnboarding({
             setTranscript(e.target.value);
           }}
           placeholder="Click 'Try Sample Voice Script' for a 1-click demo, use your mic, or type your team & project brief here..."
-          className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          className="w-full rounded-xl border border-[rgba(17,19,21,0.10)] bg-white px-3.5 py-2.5 text-sm text-[#111315] placeholder:text-[#52525B] focus:outline-none focus:ring-2 focus:ring-[#D94814]/40"
         />
 
         <div className="mt-3 flex justify-end">
@@ -699,7 +699,7 @@ export default function VoiceOnboarding({
             type="button"
             onClick={() => runParseVoice(transcript)}
             disabled={isParsing || isGenerating || !transcript.trim()}
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold rounded-xl bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold rounded-xl bg-[#FFF0EB] text-[#B83B0E] border border-[#D94814]/25 hover:bg-[#FFF0EB]/80 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
           >
             {isParsing ? (
               <Loader2 className="w-4 h-4 animate-spin" />
@@ -799,15 +799,15 @@ export default function VoiceOnboarding({
         <div className="pt-2">
           <div className="flex items-center justify-between gap-2 mb-3">
             <div className="flex items-center gap-2">
-              <Users className="w-4 h-4 text-indigo-600" />
-              <h3 className="text-sm font-bold text-slate-900">
+              <Users className="w-4 h-4 text-[#B83B0E]" />
+              <h3 className="font-display text-sm font-bold text-[#111315]">
                 Team Capacity ({members.length} members)
               </h3>
             </div>
             <button
               type="button"
               onClick={handleAddMember}
-              className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-colors"
+              className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold rounded-xl border border-[rgba(17,19,21,0.10)] bg-white text-[#111315] hover:bg-[#F7F6F2] transition-colors"
             >
               <Plus className="w-3.5 h-3.5" />
               Add Member
@@ -818,7 +818,7 @@ export default function VoiceOnboarding({
             {members.map((member, index) => (
               <div
                 key={member.id}
-                className="rounded-2xl border border-slate-200 bg-slate-50/50 p-3.5 space-y-3"
+                className="rounded-2xl border border-[rgba(17,19,21,0.10)] bg-[#F7F6F2]/60 p-3.5 space-y-3"
               >
                 <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
                   <div className="sm:col-span-4">
@@ -932,17 +932,17 @@ export default function VoiceOnboarding({
         </div>
 
         {/* Footer CTA */}
-        <div className="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+        <div className="pt-4 border-t border-[rgba(17,19,21,0.08)] flex flex-wrap items-center justify-between gap-3">
           {onCancel ? (
             <button
               type="button"
               onClick={onCancel}
-              className="px-4 py-2.5 text-sm font-semibold rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-colors"
+              className="px-4 py-2.5 text-sm font-semibold rounded-xl border border-[rgba(17,19,21,0.10)] bg-white text-[#111315] hover:bg-[#F7F6F2] transition-colors"
             >
               Cancel
             </button>
           ) : (
-            <span className="text-xs text-slate-500">
+            <span className="text-xs text-[#52525B]">
               Saves locally & syncs across tabs via 6-char Room Code.
             </span>
           )}
@@ -950,7 +950,7 @@ export default function VoiceOnboarding({
           <button
             type="submit"
             disabled={isGenerating || isParsing}
-            className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl shadow-sm disabled:opacity-60 transition-colors"
+            className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold bg-[#B83B0E] hover:bg-[#9E320C] text-white rounded-xl shadow-sm disabled:opacity-60 transition-colors"
           >
             {isGenerating ? (
               <>

@@ -127,7 +127,7 @@ export default function HeroSection({
         </form>
 
         {joinError ? (
-          <p role="alert" className="mt-2 text-xs font-medium text-[#F43F5E]">
+          <p role="alert" className="mt-2 text-xs font-medium text-[#BE123C]">
             {joinError}
           </p>
         ) : null}
