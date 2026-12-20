@@ -198,7 +198,7 @@ export function RebalanceDiffCard({
           <p className="text-[11px] font-bold uppercase tracking-wider text-rose-800">
             Before (Overloaded)
           </p>
-          <ul className="mt-2 space-y-1.5 text-xs text-slate-700">
+          <ul className="mt-2 space-y-1.5 text-xs text-[#111315]">
             {beforeAffected.map((m) => (
               <li key={m.memberId} className="flex items-center justify-between tabular-nums">
                 <span className="font-medium">{m.name}</span>
@@ -214,7 +214,7 @@ export function RebalanceDiffCard({
           <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-800">
             After AI Swap
           </p>
-          <ul className="mt-2 space-y-1.5 text-xs text-slate-700">
+          <ul className="mt-2 space-y-1.5 text-xs text-[#111315]">
             {afterAffected.map((m) => (
               <li key={m.memberId} className="flex items-center justify-between tabular-nums">
                 <span className="font-medium">{m.name}</span>

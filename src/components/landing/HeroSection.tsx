@@ -115,7 +115,7 @@ export default function HeroSection({
             maxLength={6}
             aria-label="Enter 6-char room code"
             aria-invalid={Boolean(joinError) || undefined}
-            className={`h-10 flex-1 rounded-full border bg-[#F7F6F2] px-4 font-mono text-xs uppercase tracking-wider text-[#111315] placeholder:normal-case placeholder:tracking-normal placeholder:text-[#52525B]/75 focus:bg-white focus:outline-none ${inputBorderClass}`}
+            className={`h-10 flex-1 rounded-full border bg-[#F7F6F2] px-4 font-mono text-xs uppercase tracking-wider text-[#111315] placeholder:normal-case placeholder:tracking-normal placeholder:text-[#52525B] focus:bg-white focus:outline-none ${inputBorderClass}`}
           />
           <button
             type="submit"

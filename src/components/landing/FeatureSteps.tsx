@@ -60,7 +60,7 @@ export default function FeatureSteps() {
                 ? { duration: 0 }
                 : { duration: 0.45, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }
             }
-            className="flex flex-col justify-between rounded-2xl border border-[var(--border-hairline)] bg-white p-6 shadow-sm"
+            className="flex flex-col justify-between rounded-2xl border border-[var(--border-hairline)] bg-white p-6 shadow-sm transition-shadow hover:shadow-md"
           >
             <div>
               <span className="inline-flex rounded-full border border-[#D94814]/20 bg-[#FFF0EB] px-3 py-1 font-mono text-[11px] font-semibold tracking-tight text-[#B83B0E]">

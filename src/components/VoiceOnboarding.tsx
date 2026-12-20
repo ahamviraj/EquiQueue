@@ -728,7 +728,7 @@ export default function VoiceOnboarding({
           <div className="sm:col-span-2">
             <label
               htmlFor="project-title"
-              className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5"
+              className="block text-xs font-semibold uppercase tracking-wider text-[#52525B] mb-1.5"
             >
               Project Title
             </label>
@@ -739,14 +739,14 @@ export default function VoiceOnboarding({
               value={projectTitle}
               onChange={(e) => setProjectTitle(e.target.value)}
               placeholder="e.g. EcoTrack — Campus Recycling & Smart Bin Finder"
-              className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full rounded-xl border border-[rgba(17,19,21,0.10)] bg-white px-3.5 py-2.5 text-sm text-[#111315] placeholder:text-[#52525B] focus:outline-none focus:ring-2 focus:ring-[#D94814]/40"
             />
           </div>
 
           <div className="sm:col-span-2">
             <label
               htmlFor="project-brief"
-              className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5"
+              className="block text-xs font-semibold uppercase tracking-wider text-[#52525B] mb-1.5"
             >
               Project Brief
             </label>
@@ -756,14 +756,14 @@ export default function VoiceOnboarding({
               value={projectBrief}
               onChange={(e) => setProjectBrief(e.target.value)}
               placeholder="Summarize core features, target users, and hackathon deliverables..."
-              className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full rounded-xl border border-[rgba(17,19,21,0.10)] bg-white px-3.5 py-2.5 text-sm text-[#111315] placeholder:text-[#52525B] focus:outline-none focus:ring-2 focus:ring-[#D94814]/40"
             />
           </div>
 
           <div>
             <label
               htmlFor="begin-date"
-              className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5"
+              className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#52525B] mb-1.5"
             >
               <Calendar className="w-3.5 h-3.5" />
               Begin Date
@@ -773,14 +773,14 @@ export default function VoiceOnboarding({
               type="date"
               value={beginDate}
               onChange={(e) => setBeginDate(e.target.value)}
-              className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm tabular-nums text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full rounded-xl border border-[rgba(17,19,21,0.10)] bg-white px-3.5 py-2.5 text-sm tabular-nums text-[#111315] focus:outline-none focus:ring-2 focus:ring-[#D94814]/40"
             />
           </div>
 
           <div>
             <label
               htmlFor="deadline-date"
-              className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5"
+              className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#52525B] mb-1.5"
             >
               <Calendar className="w-3.5 h-3.5" />
               Deadline
@@ -790,7 +790,7 @@ export default function VoiceOnboarding({
               type="date"
               value={deadline}
               onChange={(e) => setDeadline(e.target.value)}
-              className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm tabular-nums text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full rounded-xl border border-[rgba(17,19,21,0.10)] bg-white px-3.5 py-2.5 text-sm tabular-nums text-[#111315] focus:outline-none focus:ring-2 focus:ring-[#D94814]/40"
             />
           </div>
         </div>
@@ -822,7 +822,7 @@ export default function VoiceOnboarding({
               >
                 <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
                   <div className="sm:col-span-4">
-                    <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">
+                    <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#52525B] mb-1">
                       Name
                     </label>
                     <input
@@ -831,12 +831,12 @@ export default function VoiceOnboarding({
                       value={member.name}
                       onChange={(e) => updateMember(member.id, 'name', e.target.value)}
                       placeholder={`Member ${index + 1}`}
-                      className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                      className="w-full rounded-xl border border-[rgba(17,19,21,0.10)] bg-white px-3 py-2 text-sm text-[#111315] focus:outline-none focus:ring-2 focus:ring-[#D94814]/40"
                     />
                   </div>
 
                   <div className="sm:col-span-2">
-                    <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">
+                    <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#52525B] mb-1">
                       Role
                     </label>
                     <select
@@ -848,7 +848,7 @@ export default function VoiceOnboarding({
                           e.target.value === 'leader' ? 'leader' : 'member'
                         )
                       }
-                      className="w-full rounded-xl border border-slate-200 bg-white px-2.5 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                      className="w-full rounded-xl border border-[rgba(17,19,21,0.10)] bg-white px-2.5 py-2 text-sm text-[#111315] focus:outline-none focus:ring-2 focus:ring-[#D94814]/40"
                     >
                       <option value="leader">Leader</option>
                       <option value="member">Member</option>
@@ -856,7 +856,7 @@ export default function VoiceOnboarding({
                   </div>
 
                   <div className="sm:col-span-3">
-                    <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">
+                    <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#52525B] mb-1">
                       Skill / Focus
                     </label>
                     <input
@@ -864,12 +864,12 @@ export default function VoiceOnboarding({
                       value={member.designation}
                       onChange={(e) => updateMember(member.id, 'designation', e.target.value)}
                       placeholder="e.g. Frontend & UI"
-                      className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                      className="w-full rounded-xl border border-[rgba(17,19,21,0.10)] bg-white px-3 py-2 text-sm text-[#111315] focus:outline-none focus:ring-2 focus:ring-[#D94814]/40"
                     />
                   </div>
 
                   <div className="sm:col-span-2">
-                    <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">
+                    <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#52525B] mb-1">
                       Free Hrs/Wk
                     </label>
                     <input
@@ -886,7 +886,7 @@ export default function VoiceOnboarding({
                           Number.isFinite(parsed) && parsed >= 0 ? parsed : 0
                         );
                       }}
-                      className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm tabular-nums text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                      className="w-full rounded-xl border border-[rgba(17,19,21,0.10)] bg-white px-3 py-2 text-sm tabular-nums text-[#111315] focus:outline-none focus:ring-2 focus:ring-[#D94814]/40"
                     />
                   </div>
 
@@ -896,7 +896,7 @@ export default function VoiceOnboarding({
                       onClick={() => handleRemoveMember(member.id)}
                       disabled={members.length <= 1}
                       aria-label={`Remove ${member.name}`}
-                      className="inline-flex items-center justify-center w-9 h-9 rounded-xl border border-slate-200 bg-white text-slate-500 hover:text-rose-600 hover:border-rose-200 hover:bg-rose-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                      className="inline-flex items-center justify-center w-9 h-9 rounded-xl border border-[rgba(17,19,21,0.10)] bg-white text-[#52525B] hover:text-rose-600 hover:border-rose-200 hover:bg-rose-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -905,7 +905,7 @@ export default function VoiceOnboarding({
 
                 {/* Busy Days */}
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mr-1">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[#52525B] mr-1">
                     Busy Days:
                   </span>
                   {WEEKDAYS.map((day) => {
@@ -918,7 +918,7 @@ export default function VoiceOnboarding({
                         className={`px-2.5 py-1 text-xs font-medium rounded-md border transition-colors ${
                           isBusy
                             ? 'bg-rose-50 text-rose-800 border-rose-200'
-                            : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100'
+                            : 'bg-white text-[#52525B] border-[rgba(17,19,21,0.10)] hover:bg-[#F7F6F2]'
                         }`}
                       >
                         {day}

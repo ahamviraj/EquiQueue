@@ -34,8 +34,10 @@ export default function LandingLoader({ onComplete }: { onComplete: () => void }
   }
 
   return (
-    <div
+    <motion.div
       aria-hidden="true"
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.2 }}
       className="pointer-events-none fixed inset-x-0 top-0 z-50 flex flex-col items-center"
     >
       <motion.div
@@ -56,6 +58,6 @@ export default function LandingLoader({ onComplete }: { onComplete: () => void }
           CALIBRATING STUDIO
         </span>
       </motion.div>
-    </div>
+    </motion.div>
   );
 }

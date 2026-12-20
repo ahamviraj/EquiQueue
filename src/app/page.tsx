@@ -537,6 +537,7 @@ export default function EquiTaskPage() {
                   >
                     <button
                       type="button"
+                      aria-pressed={workspaceView === 'focus'}
                       onClick={() => setWorkspaceView('focus')}
                       className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
                         workspaceView === 'focus'
@@ -549,6 +550,7 @@ export default function EquiTaskPage() {
                     </button>
                     <button
                       type="button"
+                      aria-pressed={workspaceView === 'project'}
                       onClick={() => setWorkspaceView('project')}
                       className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
                         workspaceView === 'project'
@@ -575,7 +577,7 @@ export default function EquiTaskPage() {
                     onClick={handleResetDemo}
                     className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-[rgba(17,19,21,0.10)] bg-white px-3 py-1.5 text-xs font-semibold text-[#111315] transition-colors hover:bg-[#F7F6F2]"
                   >
-                    <RotateCcw className="h-3.5 w-3.5 text-[#047857]" aria-hidden="true" />
+                    <RotateCcw className="h-3.5 w-3.5 text-[#52525B]" aria-hidden="true" />
                     Reset 1-Click Demo
                   </button>
 
