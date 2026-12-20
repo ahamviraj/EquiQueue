@@ -135,6 +135,9 @@ export default function EquiTaskPage() {
     setWorkspaceView('focus');
     setJoinError('');
     setMode('workspace');
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
   };
 
   const handleLaunchDemo = () => {
