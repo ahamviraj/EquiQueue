@@ -25,11 +25,11 @@ export function PageTitle({ title, sub, right }: { title: string; sub?: string; 
 }
 
 const TASK_META: Record<TaskItem['status'], { label: string; cls: string }> = {
-  todo: { label: 'To do', cls: 'bg-slate-500/20 text-slate-300' },
+  todo: { label: 'To do', cls: 'bg-slate-500/20 text-[var(--status-neutral)]' },
   in_progress: { label: 'In progress', cls: 'bg-[var(--brand-lime-soft)] text-[var(--brand-lime-deep)]' },
-  blocked: { label: 'Blocked', cls: 'bg-rose-500/15 text-rose-300' },
-  pending_review: { label: 'Pending review', cls: 'bg-amber-500/15 text-amber-300' },
-  done: { label: 'Done', cls: 'bg-emerald-500/15 text-emerald-300' },
+  blocked: { label: 'Blocked', cls: 'bg-rose-500/15 text-[var(--status-rose)]' },
+  pending_review: { label: 'Pending review', cls: 'bg-amber-500/15 text-[var(--status-amber)]' },
+  done: { label: 'Done', cls: 'bg-emerald-500/15 text-[var(--status-emerald)]' },
 };
 export function StatusBadge({ status }: { status: TaskItem['status'] }) {
   const m = TASK_META[status];
@@ -47,11 +47,26 @@ export function Avatar({ member, size = 28 }: { member?: TeamMember; size?: numb
 }
 
 /** Projects with live progress for the active room. */
-export function withLiveProgress(tasks: TaskItem[], title?: string): Project[] {
+export function withLiveProgress(
+  tasks: TaskItem[],
+  title?: string,
+  meta?: { summary?: string; due?: string; members?: number }
+): Project[] {
   const active = tasks.filter((t) => !t.deferred);
   const done = active.filter((t) => t.status === 'done').length;
   const pct = active.length ? Math.round((done / active.length) * 100) : 0;
-  return PROJECTS.map((p) => (p.live ? { ...p, progress: pct, name: title?.split(/[:\u2014-]/)[0].trim() || p.name } : p));
+  return PROJECTS.map((p) =>
+    p.live
+      ? {
+          ...p,
+          progress: pct,
+          name: title?.split(/[:\u2014-]/)[0].trim() || p.name,
+          summary: meta?.summary?.trim() || p.summary,
+          due: meta?.due?.trim() || p.due,
+          members: typeof meta?.members === 'number' ? meta.members : p.members,
+        }
+      : p
+  );
 }
 
 const KIND_ICON = { doc: FileText, sheet: FileSpreadsheet, design: Palette, code: FileCode2, slides: Presentation } as const;
@@ -103,14 +118,14 @@ export function FileList({ files, limit }: { files: ProjectFile[]; limit?: numbe
       </ul>
       <div className="mt-3 flex flex-wrap items-center gap-3">
         <button type="button" onClick={syncAll} disabled={busy || needs === 0} className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[var(--btn)] px-5 text-sm font-semibold text-white hover:bg-[var(--btn-hover)] disabled:opacity-50"><RefreshCw className={`h-4 w-4 ${busy ? 'animate-spin' : ''}`} aria-hidden="true" />{busy ? 'Syncing…' : needs ? `Sync ${needs} file${needs > 1 ? 's' : ''}` : 'Up to date'}</button>
-        <p role="status" className="flex items-center gap-1.5 text-xs font-semibold text-emerald-300">{msg ? <><CheckCircle2 className="h-4 w-4" aria-hidden="true" />{msg}</> : null}</p>
+        <p role="status" className="flex items-center gap-1.5 text-xs font-semibold text-[var(--status-emerald)]">{msg ? <><CheckCircle2 className="h-4 w-4" aria-hidden="true" />{msg}</> : null}</p>
       </div>
     </div>
   );
 }
 
 export function KpiCard({ label, value, sub, tone = 'default', children }: { label: string; value: ReactNode; sub?: string; tone?: 'default' | 'ok' | 'warn' | 'bad'; children?: ReactNode }) {
-  const toneCls = tone === 'ok' ? 'text-emerald-300' : tone === 'warn' ? 'text-amber-300' : tone === 'bad' ? 'text-rose-300' : 'text-[var(--fg)]';
+  const toneCls = tone === 'ok' ? 'text-[var(--status-emerald)]' : tone === 'warn' ? 'text-[var(--status-amber)]' : tone === 'bad' ? 'text-[var(--status-rose)]' : 'text-[var(--fg)]';
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="rounded-3xl border border-[var(--border-hairline)] bg-[var(--card)] p-5">
       <p className="text-sm font-semibold text-[var(--muted)]">{label}</p>

@@ -42,7 +42,7 @@ function SceneVisual({ index }: { index: number }) {
           <motion.li key={task} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.12 }} className="flex items-center gap-3 rounded-2xl bg-white/[0.06] px-4 py-3 text-sm text-white">
             <span className="flex-1 font-semibold">{task}</span>
             <span className="font-mono text-xs text-white/60">{h}</span>
-            <span className="rounded-full bg-[var(--accent)] px-2.5 py-0.5 text-xs font-semibold text-white">{who}</span>
+            <span className="rounded-full bg-[var(--accent)] px-2.5 py-0.5 text-xs font-semibold text-[#111315]">{who}</span>
           </motion.li>
         ))}
       </ul>
@@ -100,13 +100,13 @@ export default function DemoTour() {
             <div className="flex flex-col justify-between p-6 sm:p-10">
               <AnimatePresence mode="wait">
                 <motion.div key={scene} initial={{ opacity: 0, y: 18, filter: 'blur(8px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.4 }}>
-                  <span className="rounded-full bg-[var(--accent)] px-3 py-1 font-mono text-[11px] font-semibold text-white">{SCENES[scene].tag}</span>
+                  <span className="rounded-full bg-[var(--accent)] px-3 py-1 font-mono text-[11px] font-semibold text-[#111315]">{SCENES[scene].tag}</span>
                   <h3 className="mt-5 font-display text-3xl font-extrabold tracking-[-0.04em] text-white">{SCENES[scene].title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-white/60">{SCENES[scene].text}</p>
                 </motion.div>
               </AnimatePresence>
               <div className="mt-8 flex items-center gap-3">
-                <button type="button" onClick={() => setPlaying((p) => !p)} aria-label={playing ? 'Pause tour' : 'Play tour'} className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--card)] text-[var(--fg)] hover:bg-[var(--accent)] hover:text-white">
+                <button type="button" onClick={() => setPlaying((p) => !p)} aria-label={playing ? 'Pause tour' : 'Play tour'} className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--card)] text-[var(--fg)] hover:bg-[var(--accent)] hover:text-[#111315]">
                   {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
                 </button>
                 <div className="flex flex-1 gap-1.5">

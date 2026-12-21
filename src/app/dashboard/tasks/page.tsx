@@ -34,12 +34,13 @@ function TasksContent() {
       );
     })
     .sort((a, b) => a.dueDate.localeCompare(b.dueDate));
-  const done = room.tasks.filter((t) => t.status === 'done' && !t.deferred).length;
-  const pct = room.tasks.length ? Math.round((done / room.tasks.length) * 100) : 0;
+  const activeTasks = room.tasks.filter((t) => !t.deferred);
+  const done = activeTasks.filter((t) => t.status === 'done').length;
+  const pct = activeTasks.length ? Math.round((done / activeTasks.length) * 100) : 0;
 
   return (
     <>
-      <PageTitle title="Tasks" sub={`${done} of ${room.tasks.length} tasks done · ${pct}% complete`} />
+      <PageTitle title="Tasks" sub={`${done} of ${activeTasks.length} tasks done · ${pct}% complete`} />
       <div className="grid gap-5 lg:grid-cols-[1.1fr_1fr]">
         <div className="min-w-0 space-y-5">
           <FocusTaskCard member={activeMember} tasks={room.tasks} isRebalancing={isRebalancing} onMarkDone={markDone} onRequestSwap={requestSwap} />

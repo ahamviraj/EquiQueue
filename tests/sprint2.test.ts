@@ -192,4 +192,37 @@ describe('Sprint 2: Room Sync & AI API Routes', () => {
     const names = (json.data?.members ?? []).map((m) => m.name.toLowerCase());
     assert.equal(names.some((name) => name.includes('we have') || name.includes('we are')), false);
   });
+
+  it('POST /api/rebalance clamps negative estimatedHours and normalizes invalid status safely', async () => {
+    const demo = createDemoRoomState();
+    const req = jsonRequest('http://localhost/api/rebalance', {
+      members: demo.members,
+      tasks: [
+        {
+          id: 't-neg',
+          title: 'Negative Hours Task',
+          description: 'Should clamp to 0h',
+          estimatedHours: -6,
+          complexity: 'low',
+          dueDate: demo.deadline,
+          assigneeId: demo.members[0].id,
+          status: 'not_a_real_status',
+        },
+        ...demo.tasks,
+      ],
+    });
+    const res = await rebalancePost(req);
+    const json = (await res.json()) as {
+      ok: boolean;
+      proposal?: { moves: Array<{ estimatedHours: number }> } | null;
+    };
+
+    assert.equal(res.status, 200);
+    assert.equal(json.ok, true);
+    if (json.proposal) {
+      for (const move of json.proposal.moves) {
+        assert.equal(move.estimatedHours >= 0, true);
+      }
+    }
+  });
 });

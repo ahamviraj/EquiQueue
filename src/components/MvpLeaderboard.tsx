@@ -53,8 +53,8 @@ export default function MvpLeaderboard({
           <span
             className={`text-xs font-semibold tabular-nums px-2.5 py-0.5 rounded-full border ${
               pendingTasks.length > 0
-                ? 'bg-amber-500/15 text-amber-300 border-amber-500/30'
-                : 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+                ? 'bg-amber-500/15 text-[var(--status-amber)] border-amber-500/30'
+                : 'bg-emerald-500/15 text-[var(--status-emerald)] border-emerald-500/30'
             }`}
           >
             {pendingTasks.length} pending
@@ -89,7 +89,7 @@ export default function MvpLeaderboard({
                       </p>
                     </div>
 
-                    <span className="inline-flex items-center gap-1 text-xs font-semibold tabular-nums px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold tabular-nums px-2.5 py-1 rounded-full bg-amber-500/15 text-[var(--status-amber)] border border-amber-500/30">
                       <Clock className="w-3 h-3" />
                       +{pts} pts locked until verified
                     </span>
@@ -172,8 +172,8 @@ export default function MvpLeaderboard({
                 <span
                   className={`text-sm font-bold tabular-nums shrink-0 px-2.5 py-1 rounded-full ${
                     isTop
-                      ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
-                      : 'text-emerald-300'
+                      ? 'bg-emerald-500/15 text-[var(--status-emerald)] border border-emerald-500/30'
+                      : 'text-[var(--status-emerald)]'
                   }`}
                 >
                   {member.score} pts

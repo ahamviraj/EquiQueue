@@ -31,7 +31,7 @@ Passive Kanban boards (Trello, Notion, Jira) assume someone already knows how to
    * Breaks briefs into effort-weighted subtasks matched to skills and **Weekly Free Hours** (`/api/decompose-plan`, `src/lib/fairness.ts`).
    * Computes per-member utilization ($U_i = \text{Assigned Hours}_i / \text{Free Hours}_i$), **Overload Flags** ($U_i > 1.0$), and a live **Fairness Score (%)**.
 4. **Focus Mode & Multi-View Dashboard**
-   * Dedicated views under `/dashboard`, `/dashboard/tasks`, `/dashboard/projects`, `/dashboard/projects/[id]`, `/dashboard/team`, `/dashboard/files`, and `/dashboard/billing`.
+   * Dedicated views under `/dashboard`, `/dashboard/tasks`, `/dashboard/projects`, `/dashboard/projects/[id]`, `/dashboard/team`, `/dashboard/files`, and `/dashboard/settings`.
 5. **Blocker Flow & Before/After AI Rebalancer**
    * **Request Help / Swap Task** triggers `/api/rebalance` (with deterministic greedy fallback in `src/lib/fairness.ts`) to reassign only uncompleted, unlocked tasks and show a Before → After Fairness Score diff.
 6. **Room Chat & Leader-Verified MVP Scoring**

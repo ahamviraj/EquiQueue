@@ -83,7 +83,7 @@ export default function FairnessWorkbench({ onLaunchDemo }: FairnessWorkbenchPro
     >
       <SectionAura variant="indigo" className="z-0" />
       <div className="relative z-10 mx-auto max-w-6xl px-5 py-16 sm:px-10 sm:py-24">
-        <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--accent-text)]">
+        <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[#D4F25A]">
           One job
         </p>
         <h2
@@ -142,7 +142,7 @@ export default function FairnessWorkbench({ onLaunchDemo }: FairnessWorkbenchPro
                     aria-pressed={isActive}
                     onClick={() => handleSelectMode(option.id)}
                     className={`relative rounded-full px-4 py-2 font-mono text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/60 ${
-                      isActive ? 'text-white' : 'text-white/60 hover:text-white'
+                      isActive ? 'text-[#111315]' : 'text-white/60 hover:text-white'
                     }`}
                   >
                     {isActive ? (
@@ -195,7 +195,7 @@ export default function FairnessWorkbench({ onLaunchDemo }: FairnessWorkbenchPro
             <button
               type="button"
               onClick={onLaunchDemo}
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-[var(--accent)] px-4 py-1.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--card)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/60"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-[var(--accent)] px-4 py-1.5 text-sm font-semibold text-[#111315] transition-colors hover:bg-[var(--card)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/60"
             >
               Open this room in Live Demo
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

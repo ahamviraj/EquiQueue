@@ -47,7 +47,12 @@ export default function ProjectDetail() {
   const { room } = useRoom();
   const [tab, setTab] = useState<'files' | 'notes' | 'tasks'>('files');
   if (!room) return <p className="text-sm text-[var(--muted)]">Loading…</p>;
-  const project = withLiveProgress(room.tasks, room.projectTitle).find((p) => p.id === id) ?? null;
+  const project =
+    withLiveProgress(room.tasks, room.projectTitle, {
+      summary: room.projectBrief,
+      due: room.deadline,
+      members: room.members.length,
+    }).find((p) => p.id === id) ?? null;
   if (!project) return (<><Link href="/dashboard/projects" className="text-sm font-semibold text-[var(--accent-text)]">&larr; Projects</Link><p className="mt-4 text-[var(--fg)]">Project not found.</p></>);
   const raw = PROJECTS.find((p) => p.id === id)!;
   const tabs = [{ k: 'files', l: 'Files' }, { k: 'notes', l: 'Notes' }, ...(project.live ? [{ k: 'tasks', l: 'Tasks' }] : [])] as { k: 'files' | 'notes' | 'tasks'; l: string }[];

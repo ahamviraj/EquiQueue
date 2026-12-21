@@ -9,8 +9,17 @@ import type {
   RebalanceMove,
   RebalanceProposal,
   TaskItem,
+  TaskStatus,
   TeamMember,
 } from '@/types/workload';
+
+const VALID_STATUSES = new Set<TaskStatus>([
+  'todo',
+  'in_progress',
+  'pending_review',
+  'done',
+  'blocked',
+]);
 
 function isTaskMovable(task: TaskItem): boolean {
   return task.status !== 'done' && task.status !== 'pending_review' && !task.locked;
@@ -192,15 +201,24 @@ export async function POST(request: Request) {
         { status: 400 }
       );
     }
+    const rawHours =
+      typeof t.estimatedHours === 'number'
+        ? t.estimatedHours
+        : typeof t.estimatedHours === 'string' && t.estimatedHours.trim() !== ''
+          ? Number(t.estimatedHours)
+          : Number.NaN;
+    const estimatedHours = Number.isFinite(rawHours) ? Math.max(0, rawHours) : 0;
+    const status: TaskStatus =
+      typeof t.status === 'string' && VALID_STATUSES.has(t.status as TaskStatus)
+        ? (t.status as TaskStatus)
+        : 'todo';
     tasks.push({
       ...(t as unknown as TaskItem),
       id,
       title,
       assigneeId,
-      estimatedHours:
-        typeof t.estimatedHours === 'number' && Number.isFinite(t.estimatedHours)
-          ? t.estimatedHours
-          : 0,
+      estimatedHours,
+      status,
     });
   }
   const blockedTaskId =

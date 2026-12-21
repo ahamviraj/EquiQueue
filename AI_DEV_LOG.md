@@ -1,4 +1,4 @@
-# AI & Development Log — EquiTask (`MG4`)
+# AI & Development Log — EquiQueue (`MG4`)
 **Subtitle:** *AI Workload Balancer & Focus Coach for Student Teams*  
 **Hackathon:** ATLAS Hackathon 2026: Prompt to Product  
 **Topic:** `MG4` — Management (*Team Workload Balancer*)  
@@ -391,6 +391,25 @@
   * **Brand Identity & Assets:** Updated `public/icon.svg`, `public/logo.svg`, `public/logo.png` (512×512), `public/icon.ico` (64×64), `src/components/ui/Logo.tsx`, `src/app/layout.tsx`, `src/lib/prefs.ts` (`equiqueue-prefs`), `package.json`, and 45 source, test, and documentation files.
   * **Color System (`globals.css`, `layout.tsx`, `tests/design-tokens.test.ts` + 13 UI modules):** Switched default `data-theme="light"` to Warm Studio Light + Ink + Electric Lime, updated `.text-gradient`, `.site-grid`, custom cursors, and replaced legacy indigo/violet utility classes across `Hero.tsx`, `FeatureSteps.tsx`, `FeatureGrid.tsx`, `SystemDiagram.tsx`, `SectionAura.tsx`, `DashboardShell.tsx`, `parts.tsx`, `VoiceOnboarding.tsx`, `LoginView.tsx`, `PricingView.tsx`, `HelpDesk.tsx`, `demo-data.ts`, and `projects-data.ts`.
 * **Verification Check:** Verified with `npm run typecheck`, `npm test`, and `npm run build`.
+
+---
+
+## Entry 41 — Project & Profile Settings + Interactive File Explorer (`2026-12-21 10:50 IST`)
+* **User Prompt / Intent:** Dispatched `mg4-voice-state-specialist` and `mg4-uiux-designer` in parallel to add a full Settings page (`/dashboard/settings`) and an interactive Project File Explorer (`/dashboard/files`) using simulated local/workspace data.
+* **Key Changes Applied:**
+  * **Settings Page (`src/app/dashboard/settings/page.tsx`, `src/components/dashboard/DashboardShell.tsx`):** Added 3-tab Settings workspace covering **Project Settings** (`projectTitle`, `projectBrief`, `deadline`, `roomCode` copy, `resetDemo`), **User Profile** (`firstName`, `lastName`, `email`, active member `designation`, `weeklyFreeHours`, and Student ID verification badge), and **Workspace & Accessibility** (`theme`, `reduceMotion`, `highContrast`, `underlineLinks`, `readableSpacing`, `customCursor`), wired into the sidebar, mobile nav, and avatar menu.
+  * **Project File Explorer (`src/app/dashboard/files/page.tsx`, `src/lib/explorer-data.ts`, `src/components/dashboard/files/FileInspector.tsx`, `src/components/dashboard/files/NewFileModal.tsx`):** Built a 3-pane explorer with an expandable project/folder tree (`/docs`, `/src`, `/design`, `/data`), breadcrumb navigation, search/kind filters, sorting, List/Grid toggle, `+ New File` modal, `Sync All` action, and live File Inspector with simulated content previews and copy/mark-synced controls.
+* **Verification Check:** Verified with `npm run typecheck`, `npm test`, and `npm run build`.
+
+---
+
+## Entry 42 — Full-Site Bug Audit & Multi-Agent Fix Sweep (`2026-12-21 11:05 IST`)
+* **User Prompt / Intent:** Dispatched `mg4-ui-bug-tester` (Playwright across 12 routes at `1440×900` & `390×844` in light/dark mode) and `mg4-logic-api-bug-tester` to audit the entire site, then dispatched `mg4-uiux-designer`, `mg4-voice-state-specialist`, and `mg4-ai-architect` in parallel to resolve all Critical, High, and Medium bugs.
+* **Key Fixes Applied:**
+  * **Theme & Contrast (`globals.css`, `FairnessWorkbench.tsx`, `DemoTour.tsx`, `projects-data.ts`, `parts.tsx`, `RoomChat.tsx`, `MvpLeaderboard.tsx`, `DashboardShell.tsx`):** Restored `--panel`, `--sunken`, `--accent-soft`, `--accent-soft-fg`, and `--track` tokens; added high-contrast `--status-*` tokens for both light and dark modes; fixed white-on-lime (`#D4F25A`) and olive-on-ink (`#111315`) contrast; added `Escape` focus restoration on the navbar menu.
+  * **Settings, File Explorer & State Sync (`settings/page.tsx`, `files/page.tsx`, `NewFileModal.tsx`, `FileInspector.tsx`, `explorer-data.ts`, `useRoom.tsx`, `prefs.ts`):** Persisted File Explorer & Student Verification in `localStorage`, added inline validation & submit-only save for `SettingsPage` quick hours, added `Escape`/backdrop/focus/duplicate-name validation to `NewFileModal`, fixed `useRoom` `activeMemberId` sync & `proposeSeqRef` race guard, fixed `parseModifiedMinutes`, and aligned `resetAccessibility()` with `DEFAULT_PREFS.theme`.
+  * **Live Data & API Validation (`dashboard/page.tsx`, `projects/[id]/page.tsx`, `tasks/page.tsx`, `/api/rebalance/route.ts`, `tests/sprint2.test.ts`):** Wired live `room` fields into Overview and Project Detail, excluded deferred tasks from `TasksPage` completion `%`, and clamped/validated negative `estimatedHours` and task `status` in `/api/rebalance`.
+* **Verification Check:** Verified with `npm run typecheck`, `npm test` (`28/28` passing), and `npm run build` (`21/21` routes), followed by a targeted Playwright smoke test and final `hydratedRef` + `NewFileModal` `z-[90]` fix.
 
 
 

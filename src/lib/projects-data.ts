@@ -40,9 +40,9 @@ export const PROJECTS: Project[] = [
 ];
 
 export const SYNC_META: Record<SyncStatus, { label: string; cls: string }> = {
-  synced: { label: 'Synced', cls: 'bg-emerald-500/15 text-emerald-300' },
+  synced: { label: 'Synced', cls: 'bg-emerald-500/15 text-[var(--status-emerald)]' },
   syncing: { label: 'Syncing…', cls: 'bg-[var(--brand-lime-soft)] text-[var(--brand-lime-deep)]' },
-  pending: { label: 'Pending', cls: 'bg-amber-500/15 text-amber-300' },
-  conflict: { label: 'Conflict', cls: 'bg-rose-500/15 text-rose-300' },
-  offline: { label: 'Offline', cls: 'bg-slate-500/20 text-slate-300' },
+  pending: { label: 'Pending', cls: 'bg-amber-500/15 text-[var(--status-amber)]' },
+  conflict: { label: 'Conflict', cls: 'bg-rose-500/15 text-[var(--status-rose)]' },
+  offline: { label: 'Offline', cls: 'bg-slate-500/20 text-[var(--status-neutral)]' },
 };

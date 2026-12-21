@@ -30,7 +30,7 @@ Student project teams (Grades 11–12) routinely split work unevenly and miss de
 ### 3.1 Room Access, Demo Mode & Role Switcher
 * **Create / Join Room:** Leader creates a room generating a unique **6-character alphanumeric code** (e.g., `AT9X2K`) via `src/lib/room-sync.ts` (`localStorage` + `BroadcastChannel`).
 * **1-Click Live Demo Mode:** Accessible directly from the landing page (`/`, `useStartDemo.ts`)—seeds a pre-populated 4-member synthetic project room and routes into `/dashboard` without requiring external account signup.
-* **Role Switcher & Multi-View Dashboard:** Workspace spans `/dashboard` (Overview), `/dashboard/tasks`, `/dashboard/projects`, `/dashboard/team`, `/dashboard/files`, and `/dashboard/billing` with instant role switching between Leader and Members.
+* **Role Switcher & Multi-View Dashboard:** Workspace spans `/dashboard` (Overview), `/dashboard/tasks`, `/dashboard/projects`, `/dashboard/team`, `/dashboard/files`, and `/dashboard/settings` with instant role switching between Leader and Members.
 
 ### 3.2 AI Voice-to-Onboarding (with Fallbacks)
 * **Onboarding Inputs:**

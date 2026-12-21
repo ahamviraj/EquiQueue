@@ -138,7 +138,7 @@ export default function OverviewPage() {
               </div>
               <div className="flex items-center justify-between rounded-2xl border border-[var(--border-hairline)] bg-[var(--sunken)] px-3.5 py-2.5 text-xs">
                 <span className="font-semibold text-[var(--muted)]">Verified MVP score</span>
-                <span className="font-mono text-sm font-bold tabular-nums text-emerald-300">{activeMember.score} pts</span>
+                <span className="font-mono text-sm font-bold tabular-nums text-[var(--status-emerald)]">{activeMember.score} pts</span>
               </div>
             </div>
           </Card>
@@ -180,9 +180,11 @@ export default function OverviewPage() {
       </div>
 
       <div className="mt-4 grid gap-4 lg:grid-cols-3">
-        <Card title="Project files · CampusPulse" className="min-w-0 lg:col-span-2"><FileList files={PROJECTS[0].files} /></Card>
+        <Card title={`Project files · ${room.projectTitle}`} className="min-w-0 lg:col-span-2">
+          <FileList files={(projects.find((p) => p.name.toLowerCase() === room.projectTitle.toLowerCase()) ?? projects.find((p) => p.live) ?? PROJECTS[0]).files} />
+        </Card>
         <section className="min-w-0 rounded-3xl border border-emerald-400/30 bg-gradient-to-br from-emerald-500/15 to-[var(--card)] p-6">
-          <GraduationCap className="h-7 w-7 text-emerald-300" aria-hidden="true" />
+          <GraduationCap className="h-7 w-7 text-[var(--status-emerald)]" aria-hidden="true" />
           <h2 className="mt-3 font-display text-xl font-extrabold tracking-[-0.03em] text-[var(--fg)]">100% Free for Students</h2>
           <p className="mt-2 text-sm text-[var(--muted)]">Grade 11–12 and university teams get full AI workload balancing, Scope-Shield, and verified contribution receipts upon showing a valid Student ID.</p>
           <div className="mt-4 flex flex-wrap gap-2">

@@ -113,7 +113,7 @@ export function setPrefs(patch: Partial<Prefs>) {
 
 export function resetAccessibility() {
   setPrefs({
-    theme: 'dark',
+    theme: DEFAULT_PREFS.theme,
     textStep: 0,
     reduceMotion: false,
     highContrast: false,

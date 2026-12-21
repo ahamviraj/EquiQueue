@@ -49,6 +49,7 @@ export function RoomProvider({ children }: { children: ReactNode }) {
   const [isRebalancing, setIsRebalancing] = useState(false);
   const roomRef = useRef<RoomState | null>(null);
   roomRef.current = room;
+  const proposeSeqRef = useRef(0);
 
   const setActiveMemberId = useCallback((id: string) => {
     setActiveMemberIdState(id);
@@ -88,6 +89,16 @@ export function RoomProvider({ children }: { children: ReactNode }) {
       setRoom(r);
     });
   }, [code]);
+
+  useEffect(() => {
+    if (!room) return;
+    if (!activeMemberId || !room.members.some((m) => m.id === activeMemberId)) {
+      const fallbackId = room.members.find((m) => m.role === 'leader')?.id ?? room.members[0]?.id ?? '';
+      if (fallbackId !== activeMemberId) {
+        setActiveMemberId(fallbackId);
+      }
+    }
+  }, [room, activeMemberId, setActiveMemberId]);
 
   const fairness = useMemo(() => (room ? calculateFairnessSummary(room.members, room.tasks) : null), [room]);
   const activeMember = useMemo(() => (room ? room.members.find((m) => m.id === activeMemberId) ?? room.members[0] ?? null : null), [room, activeMemberId]);
@@ -140,6 +151,7 @@ export function RoomProvider({ children }: { children: ReactNode }) {
   };
 
   const propose = async (target: RoomState, blockedTaskId?: string, reason?: string) => {
+    const seq = ++proposeSeqRef.current;
     setIsRebalancing(true);
     try {
       let proposal: RebalanceProposal | null = null;
@@ -149,6 +161,7 @@ export function RoomProvider({ children }: { children: ReactNode }) {
       } catch {
         proposal = generateRebalanceProposal(target.members, target.tasks, blockedTaskId, reason);
       }
+      if (seq !== proposeSeqRef.current) return;
       const notice = proposal
         ? msg('ai-coach', 'EquiQueue AI', `Proposed rebalance (${proposal.fairnessBefore}% → ${proposal.fairnessAfter}% fairness): ${proposal.reason}`, 'rebalance_notice')
         : msg('ai-coach', 'EquiQueue AI', 'Team workload is already balanced. No beneficial task swap needed right now.', 'rebalance_notice');
@@ -158,7 +171,9 @@ export function RoomProvider({ children }: { children: ReactNode }) {
       }
       persist({ ...latest, activeProposal: proposal ?? latest.activeProposal, messages: [...latest.messages, notice] });
     } finally {
-      setIsRebalancing(false);
+      if (seq === proposeSeqRef.current) {
+        setIsRebalancing(false);
+      }
     }
   };
 
