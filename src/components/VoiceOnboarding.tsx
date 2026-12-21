@@ -573,33 +573,33 @@ export default function VoiceOnboarding({
   };
 
   return (
-    <div className="w-full mx-auto bg-white border border-[rgba(17,19,21,0.10)] rounded-3xl shadow-xl p-5 sm:p-8 text-[#111315]">
+    <div className="w-full mx-auto bg-[var(--card)] border border-[var(--border-hairline)] rounded-3xl shadow-xl p-5 sm:p-8 text-[var(--fg)]">
       {/* Header */}
-      <div className="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-[rgba(17,19,21,0.08)]">
+      <div className="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-[var(--border-hairline)]">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <h2 className="font-display text-xl font-bold tracking-tight text-[#111315]">
+            <h2 className="font-display text-xl font-bold tracking-tight text-[var(--fg)]">
               Voice & Brief Onboarding
             </h2>
             {initialRoomCode && (
-              <span className="font-mono text-xs font-semibold px-2.5 py-1 rounded-full bg-[#F7F6F2] text-[#111315] border border-[rgba(17,19,21,0.10)]">
+              <span className="font-mono text-xs font-semibold px-2.5 py-1 rounded-full bg-[var(--sunken)] text-[var(--fg)] border border-[var(--border-hairline)]">
                 ROOM {initialRoomCode.trim().toUpperCase()}
               </span>
             )}
             {aiSource === 'gemini' && (
-              <span className="inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-full bg-[#F0FAC8] text-[#4A5E00] border border-[#9DBE16]/25">
+              <span className="inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
                 <Sparkles className="w-3.5 h-3.5" />
                 Gemini AI
               </span>
             )}
             {aiSource === 'fallback' && (
-              <span className="inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
+              <span className="inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">
                 <Wand2 className="w-3.5 h-3.5" />
                 Smart Fallback
               </span>
             )}
           </div>
-          <p className="text-sm text-[#52525B] mt-1">
+          <p className="text-sm text-[var(--muted)] mt-1">
             Speak or paste your project brief — AI extracts team capacity and generates a balanced plan.
           </p>
         </div>
@@ -609,7 +609,7 @@ export default function VoiceOnboarding({
             type="button"
             onClick={onCancel}
             aria-label="Close onboarding"
-            className="inline-flex items-center justify-center w-9 h-9 rounded-xl border border-[rgba(17,19,21,0.10)] text-[#52525B] hover:text-[#111315] hover:bg-[#F7F6F2] transition-colors"
+            className="inline-flex items-center justify-center w-9 h-9 rounded-xl border border-[var(--border-hairline)] text-[var(--muted)] hover:text-[var(--fg)] hover:bg-[var(--sunken)] transition-colors"
           >
             <X className="w-4 h-4" />
           </button>

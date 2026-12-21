@@ -79,7 +79,7 @@ export default function FocusTaskCard({
       <section className="rounded-3xl border border-[var(--border-hairline)] bg-[var(--card)] p-6 shadow-sm">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-300">
               <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
               Focus Queue Clear
             </span>
@@ -92,7 +92,7 @@ export default function FocusTaskCard({
                 : `${doneCount} task${doneCount === 1 ? '' : 's'} verified and scored on the MVP leaderboard.`}
             </p>
           </div>
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-300">
             <Trophy className="h-5 w-5" aria-hidden="true" />
           </div>
         </div>
@@ -110,7 +110,7 @@ export default function FocusTaskCard({
           <span
             className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${
               isSwapRequested
-                ? 'bg-rose-50 text-rose-800'
+                ? 'bg-rose-500/15 text-rose-300'
                 : 'bg-[var(--accent-soft)] text-[var(--accent-soft-fg)]'
             }`}
           >
@@ -150,13 +150,13 @@ export default function FocusTaskCard({
       </div>
 
       {isSwapRequested && priorityTask.blockedReason && (
-        <div className="mt-3 rounded-xl border border-rose-200 bg-rose-50/70 px-3.5 py-2.5 text-xs font-medium text-rose-800">
+        <div className="mt-3 rounded-xl border border-rose-500/30 bg-rose-500/15 px-3.5 py-2.5 text-xs font-medium text-rose-300">
           Blocker note: {priorityTask.blockedReason}
         </div>
       )}
 
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[rgba(17,19,21,0.08)] pt-3">
-        <p className="text-xs font-semibold tabular-nums text-emerald-700">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-hairline)] pt-3">
+        <p className="text-xs font-semibold tabular-nums text-emerald-300">
           +{rewardPoints} MVP pts upon Leader verification
         </p>
         {queuedCount > 0 && (
@@ -182,7 +182,7 @@ export default function FocusTaskCard({
             type="button"
             disabled={isRebalancing}
             onClick={handleRequestSwap}
-            className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-xl border border-rose-200 bg-rose-50/60 px-4 py-2.5 text-sm font-semibold text-rose-700 transition-colors hover:bg-rose-100 disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-xl border border-rose-500/30 bg-rose-500/15 px-4 py-2.5 text-sm font-semibold text-rose-300 transition-colors hover:bg-rose-500/25 disabled:cursor-not-allowed disabled:opacity-60"
           >
             <ArrowRightLeft className="h-4 w-4" aria-hidden="true" />
             {isRebalancing ? 'Finding Swap...' : 'Request Help / Swap Task'}

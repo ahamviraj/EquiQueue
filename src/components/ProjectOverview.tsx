@@ -30,10 +30,10 @@ export function UtilizationPanel({
 }: UtilizationPanelProps) {
   const fairnessBadgeClass =
     fairness.fairnessScore >= 85
-      ? 'bg-emerald-50 text-emerald-800'
+      ? 'bg-emerald-500/15 text-emerald-300'
       : fairness.fairnessScore >= 70
-        ? 'bg-amber-50 text-amber-800'
-        : 'bg-rose-50 text-rose-800';
+        ? 'bg-amber-500/15 text-amber-300'
+        : 'bg-rose-500/15 text-rose-300';
 
   return (
     <section className="rounded-3xl border border-[var(--border-hairline)] bg-[var(--card)] p-5 shadow-sm">
@@ -52,11 +52,11 @@ export function UtilizationPanel({
           <p className="mt-0.5 font-mono text-[11px] text-[var(--muted)]">
             Fairness = Avg(U) / Max(U) ·{' '}
             {fairness.overloadedCount > 0 ? (
-              <span className="font-semibold text-rose-700">
+              <span className="font-semibold text-rose-300">
                 {fairness.overloadedCount} overloaded
               </span>
             ) : (
-              <span className="font-semibold text-emerald-700">All balanced</span>
+              <span className="font-semibold text-emerald-300">All balanced</span>
             )}
           </p>
         </div>
@@ -84,10 +84,10 @@ export function UtilizationPanel({
               : 'bg-emerald-500';
 
           const badgeClass = member.isOverloaded
-            ? 'bg-rose-50 text-rose-800'
+            ? 'bg-rose-500/15 text-rose-300'
             : member.isApproachingCapacity
-              ? 'bg-amber-50 text-amber-800'
-              : 'bg-emerald-50 text-emerald-800';
+              ? 'bg-amber-500/15 text-amber-300'
+              : 'bg-emerald-500/15 text-emerald-300';
 
           const badgeLabel = member.isOverloaded
             ? 'OVERLOADED'
@@ -185,7 +185,7 @@ export function RebalanceDiffCard({
           </span>
         </div>
 
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold tabular-nums text-emerald-800">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-bold tabular-nums text-emerald-300">
           {proposal.fairnessBefore}% <ArrowRight className="h-3 w-3" aria-hidden="true" />{' '}
           {proposal.fairnessAfter}% Fairness
         </span>
@@ -194,15 +194,15 @@ export function RebalanceDiffCard({
       <p className="mt-2.5 text-sm text-[var(--muted)]">{proposal.reason}</p>
 
       <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <div className="rounded-xl border border-rose-200 bg-rose-50/50 p-3.5">
-          <p className="text-[11px] font-bold uppercase tracking-wider text-rose-800">
+        <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-3.5">
+          <p className="text-[11px] font-bold uppercase tracking-wider text-rose-300">
             Before (Overloaded)
           </p>
           <ul className="mt-2 space-y-1.5 text-xs text-[var(--fg)]">
             {beforeAffected.map((m) => (
               <li key={m.memberId} className="flex items-center justify-between tabular-nums">
                 <span className="font-medium">{m.name}</span>
-                <span className="font-mono font-semibold text-rose-700">
+                <span className="font-mono font-semibold text-rose-300">
                   {m.assignedHours}h / {m.weeklyFreeHours}h ({Math.round(m.utilization * 100)}%)
                 </span>
               </li>
@@ -210,15 +210,15 @@ export function RebalanceDiffCard({
           </ul>
         </div>
 
-        <div className="rounded-xl border border-emerald-200 bg-emerald-50/50 p-3.5">
-          <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-800">
+        <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3.5">
+          <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-300">
             After AI Swap
           </p>
           <ul className="mt-2 space-y-1.5 text-xs text-[var(--fg)]">
             {afterAffected.map((m) => (
               <li key={m.memberId} className="flex items-center justify-between tabular-nums">
                 <span className="font-medium">{m.name}</span>
-                <span className="font-mono font-semibold text-emerald-700">
+                <span className="font-mono font-semibold text-emerald-300">
                   {m.assignedHours}h / {m.weeklyFreeHours}h ({Math.round(m.utilization * 100)}%)
                 </span>
               </li>
@@ -232,9 +232,9 @@ export function RebalanceDiffCard({
           {proposal.moves.map((move) => (
             <li key={move.taskId} className="font-medium">
               Move &ldquo;{move.taskTitle}&rdquo; ({move.estimatedHours}h) from{' '}
-              <span className="font-semibold text-rose-700">{move.fromName}</span>{' '}
+              <span className="font-semibold text-rose-300">{move.fromName}</span>{' '}
               &rarr;{' '}
-              <span className="font-semibold text-emerald-700">{move.toName}</span>
+              <span className="font-semibold text-emerald-300">{move.toName}</span>
             </li>
           ))}
         </ul>
@@ -288,11 +288,11 @@ interface TaskMatrixProps {
 function getStatusPill(status: TaskStatus): { label: string; className: string } {
   switch (status) {
     case 'blocked':
-      return { label: 'Swap Requested', className: 'bg-rose-50 text-rose-800' };
+      return { label: 'Swap Requested', className: 'bg-rose-500/15 text-rose-300' };
     case 'pending_review':
-      return { label: 'Pending Review', className: 'bg-amber-50 text-amber-800' };
+      return { label: 'Pending Review', className: 'bg-amber-500/15 text-amber-300' };
     case 'done':
-      return { label: 'Verified', className: 'bg-emerald-50 text-emerald-800' };
+      return { label: 'Verified', className: 'bg-emerald-500/15 text-emerald-300' };
     case 'in_progress':
     case 'todo':
     default:
@@ -320,7 +320,7 @@ export function TaskMatrix({ tasks, members }: TaskMatrixProps) {
           No tasks in this room yet.
         </div>
       ) : (
-        <ul className="mt-3 divide-y divide-[rgba(17,19,21,0.08)]">
+        <ul className="mt-3 divide-y divide-[var(--border-hairline)]">
           {tasks.map((task) => {
             const assigneeName = memberNameById.get(task.assigneeId) ?? 'Unassigned';
             const pill = getStatusPill(task.status);

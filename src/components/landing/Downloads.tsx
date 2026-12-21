@@ -35,7 +35,7 @@ export default function Downloads({ compact = false }: { compact?: boolean }) {
           {last ? (
             <motion.p key={last} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="mt-4 flex items-center justify-center gap-2 text-sm font-semibold text-[var(--fg)]">
               <span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500 text-white"><Check className="h-3 w-3" aria-hidden="true" /></span>
-              Demo only: the {last} installer is a fake button, nothing was downloaded.
+              {last} native build coming soon — use EquiTask live in your browser right now.
             </motion.p>
           ) : null}
         </AnimatePresence>

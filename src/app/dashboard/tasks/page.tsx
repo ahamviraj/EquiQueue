@@ -1,6 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { Suspense, useState } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { X } from 'lucide-react';
 import { useRoom } from '@/lib/useRoom';
 import FocusTaskCard from '@/components/FocusTaskCard';
 import RoleSwitcher from '@/components/RoleSwitcher';
@@ -12,11 +14,27 @@ const FILTERS: { id: 'all' | TaskItem['status']; label: string }[] = [
   { id: 'all', label: 'All' }, { id: 'todo', label: 'To do' }, { id: 'in_progress', label: 'In progress' }, { id: 'blocked', label: 'Blocked' }, { id: 'pending_review', label: 'In review' }, { id: 'done', label: 'Done' },
 ];
 
-export default function TasksPage() {
+function TasksContent() {
   const { room, activeMember, setActiveMemberId, isRebalancing, markDone, requestSwap } = useRoom();
   const [filter, setFilter] = useState<(typeof FILTERS)[number]['id']>('all');
+  const searchParams = useSearchParams();
+  const router = useRouter();
+  const rawQuery = searchParams.get('q') ?? '';
+  const query = rawQuery.trim().toLowerCase();
+
   if (!room || !activeMember) return <p className="text-sm text-[var(--muted)]">Loading…</p>;
-  const tasks = room.tasks.filter((t) => filter === 'all' || t.status === filter).sort((a, b) => a.dueDate.localeCompare(b.dueDate));
+
+  const tasks = room.tasks
+    .filter((t) => {
+      if (filter !== 'all' && t.status !== filter) return false;
+      if (!query) return true;
+      return (
+        t.title.toLowerCase().includes(query) ||
+        t.description.toLowerCase().includes(query) ||
+        (t.requiredSkill ? t.requiredSkill.toLowerCase().includes(query) : false)
+      );
+    })
+    .sort((a, b) => a.dueDate.localeCompare(b.dueDate));
   const done = room.tasks.filter((t) => t.status === 'done').length;
   const pct = room.tasks.length ? Math.round((done / room.tasks.length) * 100) : 0;
 
@@ -32,6 +50,21 @@ export default function TasksPage() {
           <div className="mb-4 flex gap-1.5 overflow-x-auto pb-1" role="group" aria-label="Filter tasks">
             {FILTERS.map((f) => (<button key={f.id} type="button" aria-pressed={filter === f.id} onClick={() => setFilter(f.id)} className={`min-h-[40px] shrink-0 rounded-full px-4 text-xs font-semibold ${filter === f.id ? 'bg-[var(--btn)] text-white' : 'border border-[var(--border-hairline)] text-[var(--muted)] hover:text-[var(--fg)]'}`}>{f.label}</button>))}
           </div>
+          {query ? (
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[var(--border-hairline)] bg-[var(--sunken)] px-3 py-2 text-xs">
+              <span className="text-[var(--muted)]">
+                Showing results for <strong className="text-[var(--fg)]">&ldquo;{rawQuery.trim()}&rdquo;</strong> ({tasks.length})
+              </span>
+              <button
+                type="button"
+                onClick={() => router.replace('/dashboard/tasks')}
+                className="inline-flex items-center gap-1 rounded-full border border-[var(--border-hairline)] bg-[var(--card)] px-2.5 py-1 font-semibold text-[var(--fg)] hover:border-[var(--accent)]"
+              >
+                <X className="h-3 w-3" aria-hidden="true" />
+                Clear search
+              </button>
+            </div>
+          ) : null}
           <ul className="divide-y divide-[var(--border-hairline)]">
             {tasks.length === 0 ? <li className="py-8 text-center text-sm text-[var(--muted)]">No tasks in this view.</li> : null}
             {tasks.map((t) => (
@@ -48,5 +81,13 @@ export default function TasksPage() {
         </Card>
       </div>
     </>
+  );
+}
+
+export default function TasksPage() {
+  return (
+    <Suspense fallback={<p className="text-sm text-[var(--muted)]">Loading…</p>}>
+      <TasksContent />
+    </Suspense>
   );
 }

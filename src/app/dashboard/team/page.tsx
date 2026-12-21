@@ -25,6 +25,7 @@ export default function TeamPage() {
           checkedInIds={r.room.members.filter((m) => m.checkedIn).map((m) => m.id)}
           onToggleCheckIn={r.toggleCheckIn}
           onSimulateUnavailable={r.simulateUnavailable}
+          onDeferTask={r.deferTask}
           isSimulating={r.isRebalancing}
           scopeShield={checkScopeShield(r.room.members, r.room.tasks)}
           receiptRows={buildContributionReceipt(r.room.members, r.room.tasks)}

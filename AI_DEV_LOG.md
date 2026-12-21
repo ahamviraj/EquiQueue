@@ -260,6 +260,17 @@
   * **`mg4-frontend-engineer`:** Added the *"100% Free for Students (Show Your Student ID)"* banner to `src/components/site/PricingView.tsx` and wired `<TeamToolkitBar />` into `src/app/dashboard/team/page.tsx`.
 * **Verification Check:** `npm run typecheck` (`tsc --noEmit`) passed (`0` errors), `npm test` passed (`22/22` tests across 4 suites), and `npm run build` executed to verify production compilation.
 
+---
+
+## Entry 26 — Prototype Quality Polish, Dark Contrast & Actionable Scope-Shield (`2026-12-21 07:24 IST`)
+* **User Prompt / Intent:** Addressed Prototype Quality judge feedback across 3 parallel subagents (`mg4-voice-state-specialist`, `mg4-uiux-designer`, `mg4-frontend-engineer`).
+* **Changes Applied:**
+  * **Deduplication & Defer Action (`useRoom.tsx`):** Removed duplicate `simulateMemberUnavailable` in favor of `@/lib/fairness`, and added `deferTask(taskId)` to defer low-complexity tasks and log an AI Scope-Shield notice.
+  * **Actionable Scope-Shield & Dark-Theme Contrast (`TeamToolkitBar.tsx`, `VoiceOnboarding.tsx`, `ProjectOverview.tsx`, `FocusTaskCard.tsx`):** Added 1-click **"Defer"** buttons on Scope-Shield trim suggestions and replaced hardcoded light-mode colors/pastel badges with dark-compatible CSS variables and semantic tints.
+  * **Functional Search & Coming-Soon Downloads (`DashboardShell.tsx`, `tasks/page.tsx`, `Downloads.tsx`, `team/page.tsx`):** Wired the dashboard search bar to filter `/dashboard/tasks?q=...`, updated `Downloads.tsx` with a *"native build coming soon — use EquiTask live in your browser right now"* message, and wired `onDeferTask` in `/dashboard/team`.
+* **Verification Check:** Ran `npm run typecheck`, `npm test`, and `npm run build` after all edits.
+
+
 
 
 

@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { CheckSquare, CreditCard, Crown, FolderKanban, HardDrive, LayoutDashboard, LogOut, Moon, Scale, Search, Sun } from 'lucide-react';
 import Logo from '@/components/ui/Logo';
@@ -30,6 +30,13 @@ export default function DashboardShell({ children }: { children: ReactNode }) {
   const prefs = usePrefs();
   const { fairness, room } = useRoom();
   const [menu, setMenu] = useState(false);
+  const [query, setQuery] = useState('');
+
+  const handleSearch = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const trimmed = query.trim();
+    router.push(trimmed ? `/dashboard/tasks?q=${encodeURIComponent(trimmed)}` : '/dashboard/tasks');
+  };
 
   useEffect(() => {
     if (user === null) {
@@ -77,11 +84,25 @@ export default function DashboardShell({ children }: { children: ReactNode }) {
         <header className="sticky top-0 z-30 border-b border-[var(--border-hairline)] glass" style={{ paddingTop: 'env(safe-area-inset-top)' }}>
           <div className="flex h-16 items-center gap-3 px-4 sm:px-6">
             <div className="lg:hidden"><Logo showWord={false} size={34} /></div>
-            <label className="relative hidden max-w-sm flex-1 sm:block">
-              <span className="sr-only">Search</span>
-              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--muted)]" aria-hidden="true" />
-              <input type="search" placeholder="Search tasks, projects, files" className="h-11 w-full rounded-full border border-[var(--border-hairline)] bg-[var(--sunken)] pl-10 pr-4 text-sm text-[var(--fg)] placeholder:text-[var(--muted)] focus:border-[var(--accent)] focus:outline-none" />
-            </label>
+            <form onSubmit={handleSearch} role="search" className="relative hidden max-w-sm flex-1 sm:block">
+              <label className="block">
+                <span className="sr-only">Search</span>
+                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--muted)]" aria-hidden="true" />
+                <input
+                  type="search"
+                  value={query}
+                  onChange={(e) => {
+                    const next = e.target.value;
+                    setQuery(next);
+                    if (next === '' && path === '/dashboard/tasks') {
+                      router.push('/dashboard/tasks');
+                    }
+                  }}
+                  placeholder="Search tasks, projects, files"
+                  className="h-11 w-full rounded-full border border-[var(--border-hairline)] bg-[var(--sunken)] pl-10 pr-4 text-sm text-[var(--fg)] placeholder:text-[var(--muted)] focus:border-[var(--accent)] focus:outline-none"
+                />
+              </label>
+            </form>
             <div className="flex-1 sm:hidden" />
             {fairness ? <span className={`hidden rounded-full px-3 py-1.5 text-xs font-bold tabular-nums md:inline-flex ${fairness.fairnessScore >= 85 ? 'bg-emerald-500/15 text-emerald-300' : fairness.fairnessScore >= 70 ? 'bg-amber-500/15 text-amber-300' : 'bg-rose-500/15 text-rose-300'}`}>Fairness {fairness.fairnessScore}%</span> : null}
             {room ? <span className="hidden rounded-full border border-[var(--border-hairline)] px-3 py-1.5 font-mono text-xs font-bold text-[var(--muted)] xl:inline-flex">ROOM {room.roomCode}</span> : null}

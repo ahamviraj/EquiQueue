@@ -49,6 +49,7 @@ export interface TeamToolkitBarProps {
   onSimulateUnavailable: (memberId: string) => void;
   isSimulating?: boolean;
   scopeShield?: ScopeShieldData | null;
+  onDeferTask?: (taskId: string) => void;
   receiptRows: ContributionReceiptRow[];
   fairnessScore: number;
   projectTitle?: string;
@@ -93,6 +94,7 @@ export default function TeamToolkitBar({
   onSimulateUnavailable,
   isSimulating = false,
   scopeShield,
+  onDeferTask,
   receiptRows,
   fairnessScore,
   projectTitle,
@@ -293,6 +295,15 @@ export default function TeamToolkitBar({
                   <span className="rounded bg-amber-500/15 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-amber-300 tabular-nums">
                     {task.estimatedHours}h · low
                   </span>
+                  {onDeferTask && (
+                    <button
+                      type="button"
+                      onClick={() => onDeferTask(task.id)}
+                      className="rounded-md border border-amber-500/40 bg-amber-500/20 px-2 py-0.5 text-[11px] font-semibold text-amber-200 transition-colors hover:bg-amber-500/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                    >
+                      Defer
+                    </button>
+                  )}
                 </li>
               ))}
             </ul>

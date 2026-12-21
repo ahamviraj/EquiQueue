@@ -1,79 +1,14 @@
 'use client';
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { applyRebalanceProposal, calculateFairnessSummary, calculateMemberUtilization, generateRebalanceProposal } from '@/lib/fairness';
+import { applyRebalanceProposal, calculateFairnessSummary, generateRebalanceProposal, simulateMemberUnavailable } from '@/lib/fairness';
 import { generateRoomCode, getOrCreateDemoRoom, loadRoomState, resetDemoRoom, saveRoomState, subscribeToRoom } from '@/lib/room-sync';
-import type { ChatMessage, FairnessSummary, RebalanceMove, RebalanceProposal, RoomState, TaskItem, TeamMember } from '@/types/workload';
+import type { ChatMessage, FairnessSummary, RebalanceProposal, RoomState, TeamMember } from '@/types/workload';
 
 const ACTIVE_KEY = 'equitask-active-room';
 
 function msg(senderId: string, senderName: string, text: string, type: ChatMessage['type']): ChatMessage {
   return { id: `msg-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, senderId, senderName, text, type, timestamp: new Date().toISOString() };
-}
-
-function simulateMemberUnavailable(
-  members: TeamMember[],
-  tasks: TaskItem[],
-  memberId: string
-): RebalanceProposal | null {
-  const target = members.find((m) => m.id === memberId);
-  const available = members.filter((m) => m.id !== memberId);
-  if (!target || available.length === 0) return null;
-
-  const movable = tasks
-    .filter((t) => t.assigneeId === memberId && t.status !== 'done' && t.status !== 'pending_review' && !t.locked)
-    .sort((a, b) => b.estimatedHours - a.estimatedHours);
-  if (movable.length === 0) return null;
-
-  let workingTasks = tasks.map((t) => ({ ...t }));
-  const fairnessBefore = calculateFairnessSummary(members, workingTasks).fairnessScore;
-  const moves: RebalanceMove[] = [];
-
-  for (const task of movable) {
-    const candidates = available.map((candidate) => {
-      const nextTasks = workingTasks.map((t) => (t.id === task.id ? { ...t, assigneeId: candidate.id } : t));
-      const utilization = calculateMemberUtilization(candidate, nextTasks).utilization;
-      const skillMatch = Boolean(task.requiredSkill && candidate.designation.toLowerCase().includes(task.requiredSkill.toLowerCase()));
-      return { candidate, utilization, skillMatch };
-    });
-
-    candidates.sort((a, b) => {
-      const diff = a.utilization - b.utilization;
-      if (Math.abs(diff) <= 0.05 && a.skillMatch !== b.skillMatch) return a.skillMatch ? -1 : 1;
-      if (diff !== 0) return diff;
-      return b.candidate.weeklyFreeHours - a.candidate.weeklyFreeHours;
-    });
-
-    const recipient = candidates[0]?.candidate;
-    if (!recipient) continue;
-
-    moves.push({
-      taskId: task.id,
-      taskTitle: task.title,
-      estimatedHours: task.estimatedHours,
-      fromId: target.id,
-      fromName: target.name,
-      toId: recipient.id,
-      toName: recipient.name,
-    });
-    workingTasks = workingTasks.map((t) =>
-      t.id === task.id
-        ? { ...t, assigneeId: recipient.id, ...(t.status === 'blocked' ? { status: 'todo' as const, blockedReason: undefined } : {}) }
-        : t
-    );
-  }
-
-  if (moves.length === 0) return null;
-  const fairnessAfter = calculateFairnessSummary(available, workingTasks).fairnessScore;
-
-  return {
-    id: `prop-sim-${Date.now()}`,
-    reason: `What-If Simulation: ${target.name} unavailable — reassigned ${moves.length} task${moves.length === 1 ? '' : 's'} across remaining team.`,
-    moves,
-    fairnessBefore,
-    fairnessAfter,
-    createdAt: new Date().toISOString(),
-  };
 }
 
 interface RoomCtx {
@@ -95,6 +30,7 @@ interface RoomCtx {
   switchToLeader: () => void;
   toggleCheckIn: (memberId?: string) => void;
   simulateUnavailable: (memberId: string) => void;
+  deferTask: (taskId: string) => void;
 }
 
 const Ctx = createContext<RoomCtx | null>(null);
@@ -283,8 +219,24 @@ export function RoomProvider({ children }: { children: ReactNode }) {
     });
   };
 
+  const deferTask = (taskId: string) => {
+    if (!room) return;
+    const t = room.tasks.find((x) => x.id === taskId);
+    if (!t) return;
+    persist({
+      ...room,
+      tasks: room.tasks.map((x) =>
+        x.id === taskId ? { ...x, status: 'done' as const, estimatedHours: 0, locked: true } : x
+      ),
+      messages: [
+        ...room.messages,
+        msg('ai-coach', 'EquiTask AI', `Scope-Shield: Deferred "${t.title}" to protect team capacity.`, 'ai_alert'),
+      ],
+    });
+  };
+
   return (
-    <Ctx.Provider value={{ room, fairness, activeMember, setActiveMemberId, isRebalancing, persist, createProject, resetDemo, markDone, requestSwap, triggerRebalance, approve, reject, verify, send, switchToLeader, toggleCheckIn, simulateUnavailable }}>
+    <Ctx.Provider value={{ room, fairness, activeMember, setActiveMemberId, isRebalancing, persist, createProject, resetDemo, markDone, requestSwap, triggerRebalance, approve, reject, verify, send, switchToLeader, toggleCheckIn, simulateUnavailable, deferTask }}>
       {children}
     </Ctx.Provider>
   );
