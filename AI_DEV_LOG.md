@@ -317,6 +317,16 @@
   * **Teammate view (`role !== 'leader'`):** Scopes KPIs, `BarChart`, `Ring` capacity/MVP score card, and task list strictly to `activeMember`'s assigned non-deferred tasks (*what has been planned*, *what has been achieved*, *fairness score & personal utilization*, and *their next deadline*).
 * **Verification Check:** `npx tsc --noEmit` (`0` errors), `npm test` (`22/22` passing), and `npm run build` verified.
 
+---
+
+## Entry 33 — Radial Hub-and-Spoke `SystemDiagram` Redesign (`2026-12-21 08:17 IST`)
+* **User Prompt / Intent:** Dispatched `mg4-uiux-designer` to redesign `src/components/landing/SystemDiagram.tsx` (*"Messy inputs in. A fair plan out."*) into a 3-zone radial hub-and-spoke architecture matching the reference motion diagram.
+* **Implementation:**
+  * **Left Zone:** 5 stacked input cards (`Voice Brief`, `Deadlines`, `Free Hours`, `Team Skills`, `Blocker Flags`) with semantic icon tints and emerald check badges.
+  * **Center Zone:** Responsive SVG radial dashed fan-in/fan-out paths with `<animateMotion>` colored packet dots (`motion-reduce:hidden`) converging into and fanning out from the circular AI hub.
+  * **Right Zone:** `EquiTask OS` 2×2 structured output card (`Focus Queue`, `Fairness & Capacity`, `AI Rebalancer`, `Verified MVP Board`).
+* **Verification Check:** `npx tsc --noEmit` (`0` errors), `npm test` (`22/22` passing), and `npm run build` verified.
+
 
 
 
