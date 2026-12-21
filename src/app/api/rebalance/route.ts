@@ -133,8 +133,76 @@ export async function POST(request: Request) {
     );
   }
 
-  const members = payload.members as TeamMember[];
-  const tasks = payload.tasks as TaskItem[];
+  const members: TeamMember[] = [];
+  for (const rawMember of payload.members) {
+    if (!rawMember || typeof rawMember !== 'object') {
+      continue;
+    }
+    const m = rawMember as Record<string, unknown>;
+    const id = typeof m.id === 'string' ? m.id.trim() : '';
+    const name = typeof m.name === 'string' ? m.name.trim() : '';
+    if (!id || !name) {
+      continue;
+    }
+    const rawHours =
+      typeof m.weeklyFreeHours === 'number'
+        ? m.weeklyFreeHours
+        : typeof m.weeklyFreeHours === 'string' && m.weeklyFreeHours.trim() !== ''
+          ? Number(m.weeklyFreeHours)
+          : Number.NaN;
+    members.push({
+      ...(m as unknown as TeamMember),
+      id,
+      name,
+      role: m.role === 'leader' ? 'leader' : 'member',
+      designation:
+        typeof m.designation === 'string' && m.designation.trim().length > 0
+          ? m.designation.trim()
+          : 'General',
+      weeklyFreeHours: Number.isFinite(rawHours) && rawHours >= 0 ? rawHours : 0,
+      busyDays: Array.isArray(m.busyDays)
+        ? m.busyDays.filter((d): d is string => typeof d === 'string')
+        : [],
+      score: typeof m.score === 'number' && Number.isFinite(m.score) ? m.score : 0,
+    });
+  }
+
+  if (members.length === 0) {
+    return NextResponse.json(
+      { ok: false, error: 'At least one valid team member is required.' },
+      { status: 400 }
+    );
+  }
+
+  const tasks: TaskItem[] = [];
+  for (const rawTask of payload.tasks) {
+    if (!rawTask || typeof rawTask !== 'object') {
+      return NextResponse.json(
+        { ok: false, error: 'Tasks array contains invalid task items.' },
+        { status: 400 }
+      );
+    }
+    const t = rawTask as Record<string, unknown>;
+    const id = typeof t.id === 'string' ? t.id.trim() : '';
+    const title = typeof t.title === 'string' ? t.title.trim() : '';
+    const assigneeId = typeof t.assigneeId === 'string' ? t.assigneeId.trim() : '';
+    if (!id || !title || !assigneeId) {
+      return NextResponse.json(
+        { ok: false, error: 'Each task must include valid id, title, and assigneeId.' },
+        { status: 400 }
+      );
+    }
+    tasks.push({
+      ...(t as unknown as TaskItem),
+      id,
+      title,
+      assigneeId,
+      estimatedHours:
+        typeof t.estimatedHours === 'number' && Number.isFinite(t.estimatedHours)
+          ? t.estimatedHours
+          : 0,
+    });
+  }
   const blockedTaskId =
     typeof payload.blockedTaskId === 'string' && payload.blockedTaskId.trim().length > 0
       ? payload.blockedTaskId.trim()

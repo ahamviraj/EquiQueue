@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import Logo from '@/components/ui/Logo';
 import VoiceOnboarding from '@/components/VoiceOnboarding';
@@ -31,10 +30,8 @@ export default function OnboardingFlow() {
   return (
     <div className="min-h-dvh flex flex-col bg-[var(--bg)] text-[var(--fg)]">
       <header className="sticky top-0 z-20 border-b border-[var(--border-hairline)] bg-[var(--card)]/80 backdrop-blur">
-        <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-3.5 sm:px-10">
-          <Link href="/" className="inline-flex items-center gap-2">
-            <Logo />
-          </Link>
+        <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-6 py-3.5 sm:px-10">
+          <Logo />
           <button
             type="button"
             onClick={handleSkipToDemo}
@@ -45,9 +42,9 @@ export default function OnboardingFlow() {
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-6 py-10 sm:px-10 sm:py-12">
-        <div className="space-y-8">
-          <div className="max-w-2xl space-y-2">
+      <div className="mx-auto w-full max-w-7xl flex-1 px-6 py-8 sm:px-10 sm:py-10">
+        <div className="space-y-6">
+          <div className="max-w-2xl space-y-2 border-b border-[var(--border-hairline)] pb-6 sm:max-w-none">
             <p className="text-xs font-semibold uppercase tracking-wider text-[var(--accent-text)]">
               Workspace Setup
             </p>
@@ -59,9 +56,9 @@ export default function OnboardingFlow() {
             </p>
           </div>
 
-          <VoiceOnboarding onComplete={handleComplete} onCancel={handleSkipToDemo} />
+          <VoiceOnboarding fullPage onComplete={handleComplete} />
         </div>
-      </main>
+      </div>
     </div>
   );
 }

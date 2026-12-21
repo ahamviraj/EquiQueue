@@ -28,6 +28,8 @@ export interface VoiceOnboardingProps {
   initialRoomCode?: string;
   onComplete: (room: RoomState) => void;
   onCancel?: () => void;
+  compact?: boolean;
+  fullPage?: boolean;
 }
 
 type MicStatus = 'checking' | 'ready' | 'listening' | 'unavailable';
@@ -272,6 +274,8 @@ export default function VoiceOnboarding({
   initialRoomCode,
   onComplete,
   onCancel,
+  compact = false,
+  fullPage = false,
 }: VoiceOnboardingProps) {
   const [micStatus, setMicStatus] = useState<MicStatus>('checking');
   const [transcript, setTranscript] = useState<string>('');
@@ -573,56 +577,67 @@ export default function VoiceOnboarding({
   };
 
   return (
-    <div className="w-full mx-auto bg-[var(--card)] border border-[var(--border-hairline)] rounded-3xl shadow-xl p-5 sm:p-8 text-[var(--fg)]">
+    <div
+      className={
+        fullPage
+          ? 'w-full text-[var(--fg)]'
+          : 'w-full mx-auto bg-[var(--card)] border border-[var(--border-hairline)] rounded-3xl shadow-xl p-5 sm:p-8 text-[var(--fg)]'
+      }
+    >
       {/* Header */}
-      <div className="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-[var(--border-hairline)]">
-        <div>
-          <div className="flex flex-wrap items-center gap-2">
-            <h2 className="font-display text-xl font-bold tracking-tight text-[var(--fg)]">
-              Voice & Brief Onboarding
-            </h2>
-            {initialRoomCode && (
-              <span className="font-mono text-xs font-semibold px-2.5 py-1 rounded-full bg-[var(--sunken)] text-[var(--fg)] border border-[var(--border-hairline)]">
-                ROOM {initialRoomCode.trim().toUpperCase()}
-              </span>
-            )}
-            {aiSource === 'gemini' && (
-              <span className="inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-                <Sparkles className="w-3.5 h-3.5" />
-                Gemini AI
-              </span>
-            )}
-            {aiSource === 'fallback' && (
-              <span className="inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">
-                <Wand2 className="w-3.5 h-3.5" />
-                Smart Fallback
-              </span>
-            )}
+      {!fullPage && (
+        <div className="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-[var(--border-hairline)]">
+          <div>
+            <div className="flex flex-wrap items-center gap-2">
+              <h2 className="font-display text-xl font-bold tracking-tight text-[var(--fg)]">
+                Voice & Brief Onboarding
+              </h2>
+              {initialRoomCode && (
+                <span className="font-mono text-xs font-semibold px-2.5 py-1 rounded-full bg-[var(--sunken)] text-[var(--fg)] border border-[var(--border-hairline)]">
+                  ROOM {initialRoomCode.trim().toUpperCase()}
+                </span>
+              )}
+              {aiSource === 'gemini' && (
+                <span className="inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  Gemini AI
+                </span>
+              )}
+              {aiSource === 'fallback' && (
+                <span className="inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                  <Wand2 className="w-3.5 h-3.5" />
+                  Smart Fallback
+                </span>
+              )}
+            </div>
+            <p className="text-sm text-[var(--muted)] mt-1">
+              Speak or paste your project brief — AI extracts team capacity and generates a balanced plan.
+            </p>
           </div>
-          <p className="text-sm text-[var(--muted)] mt-1">
-            Speak or paste your project brief — AI extracts team capacity and generates a balanced plan.
-          </p>
-        </div>
 
-        {onCancel && (
-          <button
-            type="button"
-            onClick={onCancel}
-            aria-label="Close onboarding"
-            className="inline-flex items-center justify-center w-9 h-9 rounded-xl border border-[var(--border-hairline)] text-[var(--muted)] hover:text-[var(--fg)] hover:bg-[var(--sunken)] transition-colors"
-          >
-            <X className="w-4 h-4" />
-          </button>
-        )}
-      </div>
+          {onCancel && (
+            <button
+              type="button"
+              onClick={onCancel}
+              aria-label="Close onboarding"
+              className="inline-flex items-center justify-center w-9 h-9 rounded-xl border border-[var(--border-hairline)] text-[var(--muted)] hover:text-[var(--fg)] hover:bg-[var(--sunken)] transition-colors"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          )}
+        </div>
+      )}
 
       {/* Structured Editable Form */}
-      <form onSubmit={handleGeneratePlan} className="mt-6 grid gap-8 lg:grid-cols-12">
+      <form
+        onSubmit={handleGeneratePlan}
+        className={`mt-6 grid gap-8 ${compact ? 'grid-cols-1' : 'lg:grid-cols-[1fr_1.45fr]'}`}
+      >
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
-          className="space-y-5 lg:col-span-5"
+          className="min-w-0 space-y-5"
         >
       {/* Voice Capture + Sample Script Section */}
       <div className="rounded-3xl border border-[var(--border-hairline)] bg-[var(--sunken)] p-4 sm:p-5">
@@ -816,7 +831,7 @@ export default function VoiceOnboarding({
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-          className="space-y-5 lg:col-span-7"
+          className="min-w-0 space-y-5"
         >
         {/* Team Members Section */}
         <div>
@@ -849,8 +864,8 @@ export default function VoiceOnboarding({
                 transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                 className="rounded-3xl border border-[var(--border-hairline)] bg-[var(--sunken)] p-3.5 space-y-3"
               >
-                <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
-                  <div className="sm:col-span-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-[1.4fr_110px_1.4fr_96px_auto] gap-3 items-end">
+                  <div className="min-w-0">
                     <label className="block text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)] mb-1">
                       Name
                     </label>
@@ -860,11 +875,11 @@ export default function VoiceOnboarding({
                       value={member.name}
                       onChange={(e) => updateMember(member.id, 'name', e.target.value)}
                       placeholder={`Member ${index + 1}`}
-                      className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--card)] px-3 py-2 text-sm text-[var(--fg)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/40"
+                      className="min-w-0 w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--card)] px-3 py-2 text-sm text-[var(--fg)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/40"
                     />
                   </div>
 
-                  <div className="sm:col-span-3">
+                  <div className="min-w-0">
                     <label className="block text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)] mb-1">
                       Role
                     </label>
@@ -877,14 +892,14 @@ export default function VoiceOnboarding({
                           e.target.value === 'leader' ? 'leader' : 'member'
                         )
                       }
-                      className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--card)] px-2.5 py-2 text-sm text-[var(--fg)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/40"
+                      className="min-w-0 w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--card)] px-2.5 py-2 text-sm text-[var(--fg)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/40"
                     >
                       <option value="leader">Leader</option>
                       <option value="member">Member</option>
                     </select>
                   </div>
 
-                  <div className="sm:col-span-3">
+                  <div className="min-w-0">
                     <label className="block text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)] mb-1">
                       Skill / Focus
                     </label>
@@ -893,11 +908,11 @@ export default function VoiceOnboarding({
                       value={member.designation}
                       onChange={(e) => updateMember(member.id, 'designation', e.target.value)}
                       placeholder="e.g. Frontend & UI"
-                      className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--card)] px-3 py-2 text-sm text-[var(--fg)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/40"
+                      className="min-w-0 w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--card)] px-3 py-2 text-sm text-[var(--fg)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/40"
                     />
                   </div>
 
-                  <div className="sm:col-span-2">
+                  <div className="min-w-0">
                     <label className="block text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)] mb-1">
                       Free Hrs/Wk
                     </label>
@@ -915,11 +930,11 @@ export default function VoiceOnboarding({
                           Number.isFinite(parsed) && parsed >= 0 ? parsed : 0
                         );
                       }}
-                      className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--card)] px-3 py-2 text-sm tabular-nums text-[var(--fg)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/40"
+                      className="min-w-0 w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--card)] px-3 py-2 text-sm tabular-nums text-[var(--fg)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/40"
                     />
                   </div>
 
-                  <div className="sm:col-span-1 flex justify-end">
+                  <div className="sm:col-span-2 xl:col-span-1 flex justify-end">
                     <button
                       type="button"
                       onClick={() => handleRemoveMember(member.id)}

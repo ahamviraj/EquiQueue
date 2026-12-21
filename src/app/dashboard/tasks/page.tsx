@@ -41,10 +41,10 @@ function TasksContent() {
     <>
       <PageTitle title="Tasks" sub={`${done} of ${room.tasks.length} tasks done · ${pct}% complete`} />
       <div className="grid gap-5 lg:grid-cols-[1.1fr_1fr]">
-        <div className="space-y-5">
+        <div className="min-w-0 space-y-5">
           <FocusTaskCard member={activeMember} tasks={room.tasks} isRebalancing={isRebalancing} onMarkDone={markDone} onRequestSwap={requestSwap} />
         </div>
-        <Card title="All tasks">
+        <Card title="All tasks" className="min-w-0">
           <div className="mb-4 flex gap-1.5 overflow-x-auto pb-1" role="group" aria-label="Filter tasks">
             {FILTERS.map((f) => (<button key={f.id} type="button" aria-pressed={filter === f.id} onClick={() => setFilter(f.id)} className={`min-h-[40px] shrink-0 rounded-full px-4 text-xs font-semibold ${filter === f.id ? 'bg-[var(--btn)] text-white' : 'border border-[var(--border-hairline)] text-[var(--muted)] hover:text-[var(--fg)]'}`}>{f.label}</button>))}
           </div>

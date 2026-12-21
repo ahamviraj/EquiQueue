@@ -17,6 +17,10 @@ function roundToTwo(value: number): number {
   return Math.round(value * 100) / 100;
 }
 
+function safeHours(value: number): number {
+  return Number.isFinite(value) && value > 0 ? value : 0;
+}
+
 function isTaskActive(task: TaskItem): boolean {
   return !ACTIVE_EXCLUDED_STATUSES.has(task.status);
 }
@@ -43,13 +47,14 @@ export function calculateMemberUtilization(
   const assignedHours = roundToTwo(
     tasks
       .filter((task) => task.assigneeId === member.id && isTaskActive(task))
-      .reduce((sum, task) => sum + Math.max(0, task.estimatedHours), 0)
+      .reduce((sum, task) => sum + safeHours(task.estimatedHours), 0)
   );
 
+  const freeHours = safeHours(member.weeklyFreeHours);
   let utilization = 0;
   let isOverloaded = false;
 
-  if (member.weeklyFreeHours <= 0) {
+  if (freeHours <= 0) {
     if (assignedHours > 0) {
       utilization = Number((1 + assignedHours).toFixed(2));
       isOverloaded = true;
@@ -58,7 +63,7 @@ export function calculateMemberUtilization(
       isOverloaded = false;
     }
   } else {
-    utilization = Number((assignedHours / member.weeklyFreeHours).toFixed(2));
+    utilization = Number((assignedHours / freeHours).toFixed(2));
     isOverloaded = utilization > OVERLOAD_THRESHOLD;
   }
 
@@ -69,7 +74,7 @@ export function calculateMemberUtilization(
     name: member.name,
     designation: member.designation,
     assignedHours,
-    weeklyFreeHours: member.weeklyFreeHours,
+    weeklyFreeHours: freeHours,
     utilization,
     isOverloaded,
     isApproachingCapacity,
@@ -169,7 +174,7 @@ function findBestRecipient(
     if (utilDiff !== 0) {
       return utilDiff;
     }
-    return b.member.weeklyFreeHours - a.member.weeklyFreeHours;
+    return safeHours(b.member.weeklyFreeHours) - safeHours(a.member.weeklyFreeHours);
   });
 
   return scored[0]?.member ?? null;
@@ -441,10 +446,10 @@ export function checkScopeShield(
 ): ScopeShieldReport {
   const activeTasks = tasks.filter(isTaskActive);
   const totalAssignedHours = roundToTwo(
-    activeTasks.reduce((sum, task) => sum + Math.max(0, task.estimatedHours), 0)
+    activeTasks.reduce((sum, task) => sum + safeHours(task.estimatedHours), 0)
   );
   const totalFreeHours = roundToTwo(
-    members.reduce((sum, member) => sum + Math.max(0, member.weeklyFreeHours), 0)
+    members.reduce((sum, member) => sum + safeHours(member.weeklyFreeHours), 0)
   );
   const isOverScope = totalAssignedHours > totalFreeHours;
   const deficitHours = isOverScope ? roundToTwo(totalAssignedHours - totalFreeHours) : 0;
@@ -478,7 +483,7 @@ export function buildContributionReceipt(
     );
     const doneTasks = memberTasks.filter((task) => task.status === 'done');
     const verifiedHours = roundToTwo(
-      doneTasks.reduce((sum, task) => sum + Math.max(0, task.estimatedHours), 0)
+      doneTasks.reduce((sum, task) => sum + safeHours(task.estimatedHours), 0)
     );
 
     return {

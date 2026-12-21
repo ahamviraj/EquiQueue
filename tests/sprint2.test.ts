@@ -124,4 +124,72 @@ describe('Sprint 2: Room Sync & AI API Routes', () => {
     assert.ok(json.proposal, 'Expected non-null rebalance proposal');
     assert.ok(json.proposal.fairnessAfter > json.proposal.fairnessBefore);
   });
+
+  it('POST /api/decompose-plan handles invalid calendar dates (2026-99-99, 2026-02-30) without throwing', async () => {
+    const demo = createDemoRoomState();
+    const req = jsonRequest('http://localhost/api/decompose-plan', {
+      projectTitle: 'Date Safety Check',
+      projectBrief: 'Ensure invalid dates fall back cleanly',
+      beginDate: '2026-99-99',
+      deadline: '2026-02-30',
+      members: demo.members,
+    });
+    const res = await decomposePlanPost(req);
+    const json = (await res.json()) as {
+      ok: boolean;
+      tasks?: Array<{ dueDate: string }>;
+    };
+
+    assert.equal(res.status, 200);
+    assert.equal(json.ok, true);
+    assert.ok(Array.isArray(json.tasks) && json.tasks.length > 0);
+    for (const task of json.tasks) {
+      assert.match(task.dueDate, /^\d{4}-\d{2}-\d{2}$/);
+    }
+  });
+
+  it('POST /api/decompose-plan returns 400 when members contains only null or malformed entries', async () => {
+    const req = jsonRequest('http://localhost/api/decompose-plan', {
+      projectTitle: 'Malformed Members',
+      members: [null, { id: '', name: 'No Id' }, 'invalid'],
+    });
+    const res = await decomposePlanPost(req);
+    const json = (await res.json()) as { ok: boolean; error?: string };
+
+    assert.equal(res.status, 400);
+    assert.equal(json.ok, false);
+  });
+
+  it('POST /api/rebalance returns 400 when members has no valid items or tasks contains null/invalid items', async () => {
+    const badMembersReq = jsonRequest('http://localhost/api/rebalance', {
+      members: [null, { id: '' }],
+      tasks: [],
+    });
+    const badMembersRes = await rebalancePost(badMembersReq);
+    assert.equal(badMembersRes.status, 400);
+
+    const demo = createDemoRoomState();
+    const badTasksReq = jsonRequest('http://localhost/api/rebalance', {
+      members: demo.members,
+      tasks: [null, { id: 't-1' }],
+    });
+    const badTasksRes = await rebalancePost(badTasksReq);
+    assert.equal(badTasksRes.status, 400);
+  });
+
+  it('POST /api/parse-voice does not misparse lowercase prose like "we have 6 hours" as a member', async () => {
+    const req = jsonRequest('http://localhost/api/parse-voice', {
+      transcript: 'we are building a campus map and we have 6 hours to finish it',
+    });
+    const res = await parseVoicePost(req);
+    const json = (await res.json()) as {
+      ok: boolean;
+      data?: { members?: Array<{ name: string }> };
+    };
+
+    assert.equal(res.status, 200);
+    assert.equal(json.ok, true);
+    const names = (json.data?.members ?? []).map((m) => m.name.toLowerCase());
+    assert.equal(names.some((name) => name.includes('we have') || name.includes('we are')), false);
+  });
 });

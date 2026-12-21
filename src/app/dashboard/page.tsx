@@ -38,10 +38,11 @@ export default function OverviewPage() {
 
   if (!room || !fairness) return <p className="text-sm text-[var(--muted)]">Loading…</p>;
 
-  const done = room.tasks.filter((t) => t.status === 'done' && !t.deferred).length;
-  const total = room.tasks.length;
+  const activeTasks = room.tasks.filter((t) => !t.deferred);
+  const done = activeTasks.filter((t) => t.status === 'done').length;
+  const total = activeTasks.length;
   const donePct = total ? Math.round((done / total) * 100) : 0;
-  const hours = Math.round(room.tasks.reduce((s, t) => s + t.estimatedHours, 0) * 10) / 10;
+  const hours = Math.round(activeTasks.reduce((s, t) => s + t.estimatedHours, 0) * 10) / 10;
   const pendingReview = room.tasks.filter((t) => t.status === 'pending_review').length;
   const tone = fairness.fairnessScore >= 85 ? 'ok' : fairness.fairnessScore >= 70 ? 'warn' : 'bad';
   const projects = withLiveProgress(room.tasks, room.projectTitle);
@@ -100,11 +101,11 @@ export default function OverviewPage() {
       )}
 
       <div className="mt-4 grid gap-4 lg:grid-cols-3">
-        <Card title="Workload by due date" className="lg:col-span-2" action={<span className="flex items-center gap-3 text-[11px] text-[var(--muted)]"><span className="flex items-center gap-1"><i className="h-2 w-2 rounded-sm bg-[var(--accent)]" />Planned</span><span className="flex items-center gap-1"><i className="h-2 w-2 rounded-sm bg-emerald-400" />Done</span></span>}>
+        <Card title="Workload by due date" className="min-w-0 lg:col-span-2" action={<span className="flex items-center gap-3 text-[11px] text-[var(--muted)]"><span className="flex items-center gap-1"><i className="h-2 w-2 rounded-sm bg-[var(--accent)]" />Planned</span><span className="flex items-center gap-1"><i className="h-2 w-2 rounded-sm bg-emerald-400" />Done</span></span>}>
           <BarChart data={weekly} />
         </Card>
         {isLeader ? (
-          <Card title="Team utilization">
+          <Card title="Team utilization" className="min-w-0">
             <div className="flex items-center gap-4">
               <Ring pct={donePct} color="#10B981" label="Project completion" />
               <p className="text-sm text-[var(--muted)]">Project completion<br /><span className="text-xs">{done} of {total} tasks verified</span></p>
@@ -118,7 +119,7 @@ export default function OverviewPage() {
             </ul>
           </Card>
         ) : (
-          <Card title="Your capacity & score">
+          <Card title="Your capacity & score" className="min-w-0">
             <div className="flex items-center gap-4">
               <Ring pct={myDonePct} color="#10B981" label="Your completion" />
               <p className="text-sm text-[var(--muted)]">Your completion<br /><span className="text-xs">{myDone} of {myTotal} of your tasks verified</span></p>
@@ -145,7 +146,7 @@ export default function OverviewPage() {
       </div>
 
       <div className="mt-4 grid gap-4 lg:grid-cols-3">
-        <Card title={isLeader ? 'Task list' : 'Your assigned tasks'} className="lg:col-span-2" action={<Link href="/dashboard/tasks" className="text-xs font-semibold text-[var(--accent-text)] hover:underline">View all</Link>}>
+        <Card title={isLeader ? 'Task list' : 'Your assigned tasks'} className="min-w-0 lg:col-span-2" action={<Link href="/dashboard/tasks" className="text-xs font-semibold text-[var(--accent-text)] hover:underline">View all</Link>}>
           <ul className="divide-y divide-[var(--border-hairline)]">
             {displayedTasks.length === 0 ? (
               <li className="py-8 text-center text-sm text-[var(--muted)]">
@@ -164,7 +165,7 @@ export default function OverviewPage() {
             ))}
           </ul>
         </Card>
-        <div className="space-y-4">
+        <div className="min-w-0 space-y-4">
           <Card title="Projects" action={<Link href="/dashboard/projects" className="text-xs font-semibold text-[var(--accent-text)] hover:underline">View all</Link>}>
             <ul className="space-y-4">
               {projects.map((p) => (
@@ -179,8 +180,8 @@ export default function OverviewPage() {
       </div>
 
       <div className="mt-4 grid gap-4 lg:grid-cols-3">
-        <Card title="Project files · CampusPulse" className="lg:col-span-2"><FileList files={PROJECTS[0].files} /></Card>
-        <section className="rounded-3xl border border-emerald-400/30 bg-gradient-to-br from-emerald-500/15 to-[var(--card)] p-6">
+        <Card title="Project files · CampusPulse" className="min-w-0 lg:col-span-2"><FileList files={PROJECTS[0].files} /></Card>
+        <section className="min-w-0 rounded-3xl border border-emerald-400/30 bg-gradient-to-br from-emerald-500/15 to-[var(--card)] p-6">
           <GraduationCap className="h-7 w-7 text-emerald-300" aria-hidden="true" />
           <h2 className="mt-3 font-display text-xl font-extrabold tracking-[-0.03em] text-[var(--fg)]">100% Free for Students</h2>
           <p className="mt-2 text-sm text-[var(--muted)]">Grade 11–12 and university teams get full AI workload balancing, Scope-Shield, and verified contribution receipts upon showing a valid Student ID.</p>

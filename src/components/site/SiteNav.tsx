@@ -6,6 +6,7 @@ import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Menu, X } from 'lucide-react';
 import Logo from '@/components/ui/Logo';
+import SectionAura from '@/components/landing/SectionAura';
 import { useUser } from '@/lib/session';
 
 const LINKS = [
@@ -22,8 +23,9 @@ export default function SiteNav() {
   const signedIn = Boolean(user);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--border-hairline)] glass">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6" style={{ paddingTop: 'env(safe-area-inset-top)' }}>
+    <header className="sticky top-0 z-40 overflow-hidden border-b border-[var(--border-hairline)] glass">
+      <SectionAura variant="indigo" className="opacity-60" />
+      <div className="relative z-10 mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6" style={{ paddingTop: 'env(safe-area-inset-top)' }}>
         <Logo />
         <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
           {LINKS.map((l) => (
@@ -38,7 +40,7 @@ export default function SiteNav() {
           ) : (
             <>
               <Link href="/login" className="hidden min-h-[44px] items-center rounded-full px-4 text-sm font-semibold text-[var(--fg)] hover:bg-[var(--sunken)] sm:inline-flex">Sign in</Link>
-              <Link href="/login?mode=signup" className="inline-flex min-h-[44px] items-center rounded-full bg-[var(--btn)] px-4 text-sm font-semibold text-white hover:bg-[var(--btn-hover)] sm:px-5">Try for free</Link>
+              <Link href="/onboarding" className="inline-flex min-h-[44px] items-center rounded-full bg-[var(--btn)] px-4 text-sm font-semibold text-white hover:bg-[var(--btn-hover)] sm:px-5">Try for free</Link>
             </>
           )}
           <button type="button" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen((v) => !v)} className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border-hairline)] text-[var(--fg)] md:hidden">

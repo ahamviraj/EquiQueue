@@ -204,8 +204,8 @@ export default function TeamToolkitBar({
         </div>
 
         {/* 2. What-If Member Unavailable Simulator + 4. Contribution Receipt */}
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="flex items-center gap-1.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--sunken)] p-1">
+        <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
+          <div className="flex w-full flex-wrap items-center gap-1.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--sunken)] p-1 sm:w-auto">
             <label htmlFor={simSelectId} className="sr-only">
               Select member to simulate absence
             </label>
@@ -214,7 +214,7 @@ export default function TeamToolkitBar({
               value={selectedSimId}
               onChange={(e) => setSelectedSimId(e.target.value)}
               disabled={members.length === 0 || isSimulating}
-              className="min-h-[38px] rounded-lg bg-transparent px-2.5 text-xs font-medium text-[var(--fg)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] sm:text-sm"
+              className="min-h-[38px] min-w-0 flex-1 rounded-lg bg-transparent px-2.5 text-xs font-medium text-[var(--fg)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] sm:flex-initial sm:text-sm"
             >
               {members.map((m) => (
                 <option

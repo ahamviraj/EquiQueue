@@ -19,8 +19,14 @@ function toIsoDate(date: Date): string {
   return date.toISOString().slice(0, 10);
 }
 
+function isValidIsoDate(iso: string): boolean {
+  const date = new Date(`${iso}T00:00:00.000Z`);
+  return !Number.isNaN(date.getTime()) && toIsoDate(date) === iso;
+}
+
 function addDaysIso(baseIso: string, days: number): string {
-  const date = new Date(`${baseIso}T00:00:00.000Z`);
+  const base = isValidIsoDate(baseIso) ? baseIso : toIsoDate(new Date());
+  const date = new Date(`${base}T00:00:00.000Z`);
   date.setUTCDate(date.getUTCDate() + days);
   return toIsoDate(date);
 }
@@ -31,11 +37,14 @@ function normalizeDateRange(
 ): { beginDate: string; deadline: string } {
   const today = toIsoDate(new Date());
   const beginMatch = typeof beginRaw === 'string' ? beginRaw.match(/^(\d{4}-\d{2}-\d{2})/) : null;
-  const beginDate = beginMatch ? beginMatch[1] : today;
+  const beginDate = beginMatch && isValidIsoDate(beginMatch[1]) ? beginMatch[1] : today;
 
   const deadlineMatch =
     typeof deadlineRaw === 'string' ? deadlineRaw.match(/^(\d{4}-\d{2}-\d{2})/) : null;
-  let deadline = deadlineMatch ? deadlineMatch[1] : addDaysIso(beginDate, 7);
+  let deadline =
+    deadlineMatch && isValidIsoDate(deadlineMatch[1])
+      ? deadlineMatch[1]
+      : addDaysIso(beginDate, 7);
   if (deadline < beginDate) {
     deadline = addDaysIso(beginDate, 7);
   }
@@ -47,7 +56,7 @@ function clampDateToRange(dateStr: unknown, beginDate: string, deadline: string)
     return deadline;
   }
   const match = dateStr.trim().match(/^(\d{4}-\d{2}-\d{2})/);
-  if (!match) {
+  if (!match || !isValidIsoDate(match[1])) {
     return deadline;
   }
   const value = match[1];
@@ -57,8 +66,10 @@ function clampDateToRange(dateStr: unknown, beginDate: string, deadline: string)
 }
 
 function interpolateDate(beginDate: string, deadline: string, ratio: number): string {
-  const startMs = new Date(`${beginDate}T00:00:00.000Z`).getTime();
-  const endMs = new Date(`${deadline}T00:00:00.000Z`).getTime();
+  const safeBegin = isValidIsoDate(beginDate) ? beginDate : toIsoDate(new Date());
+  const safeDeadline = isValidIsoDate(deadline) ? deadline : addDaysIso(safeBegin, 7);
+  const startMs = new Date(`${safeBegin}T00:00:00.000Z`).getTime();
+  const endMs = new Date(`${safeDeadline}T00:00:00.000Z`).getTime();
   const clampedRatio = Math.min(1, Math.max(0, ratio));
   const target = new Date(startMs + (endMs - startMs) * clampedRatio);
   return toIsoDate(target);
@@ -295,7 +306,50 @@ export async function POST(request: Request) {
     );
   }
 
-  const members = membersRaw as TeamMember[];
+  const members: TeamMember[] = [];
+  for (const rawMember of membersRaw) {
+    if (!rawMember || typeof rawMember !== 'object') {
+      continue;
+    }
+    const m = rawMember as Record<string, unknown>;
+    const id = typeof m.id === 'string' ? m.id.trim() : '';
+    const name = typeof m.name === 'string' ? m.name.trim() : '';
+    if (!id || !name) {
+      continue;
+    }
+    const designation =
+      typeof m.designation === 'string' && m.designation.trim().length > 0
+        ? m.designation.trim()
+        : 'General';
+    const rawHours =
+      typeof m.weeklyFreeHours === 'number'
+        ? m.weeklyFreeHours
+        : typeof m.weeklyFreeHours === 'string' && m.weeklyFreeHours.trim() !== ''
+          ? Number(m.weeklyFreeHours)
+          : Number.NaN;
+    const weeklyFreeHours = Number.isFinite(rawHours) && rawHours >= 0 ? rawHours : 6;
+    const busyDays = Array.isArray(m.busyDays)
+      ? m.busyDays.filter((d): d is string => typeof d === 'string')
+      : [];
+    const score = typeof m.score === 'number' && Number.isFinite(m.score) ? m.score : 0;
+
+    members.push({
+      id,
+      name,
+      role: m.role === 'leader' ? 'leader' : 'member',
+      designation,
+      weeklyFreeHours,
+      busyDays,
+      score,
+    });
+  }
+
+  if (members.length === 0) {
+    return NextResponse.json(
+      { ok: false, error: 'At least one valid team member with id and name is required.' },
+      { status: 400 }
+    );
+  }
   const projectTitle =
     typeof payload?.projectTitle === 'string' && payload.projectTitle.trim().length > 0
       ? payload.projectTitle.trim()

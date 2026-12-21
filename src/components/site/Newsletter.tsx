@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Loader2, Send } from 'lucide-react';
 import SuccessBurst from '@/components/ui/SuccessBurst';
+import SectionAura from '@/components/landing/SectionAura';
 
 export default function Newsletter() {
   const [email, setEmail] = useState('');
@@ -30,8 +31,9 @@ export default function Newsletter() {
 
   return (
     <section aria-labelledby="news-heading" className="px-4 pb-20 sm:px-6">
-      <div className="mx-auto max-w-6xl overflow-hidden rounded-[2rem] border border-[var(--border-hairline)] bg-[var(--card)] p-6 sm:p-12">
-        <div className="grid gap-8 lg:grid-cols-2 lg:items-center">
+      <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[2rem] border border-[var(--border-hairline)] bg-[var(--card)] p-6 sm:p-12">
+        <SectionAura variant="violet" className="z-0" />
+        <div className="relative z-10 grid gap-8 lg:grid-cols-2 lg:items-center">
           <div>
             <h2 id="news-heading" className="font-display text-3xl font-extrabold tracking-[-0.045em] text-[var(--fg)] sm:text-4xl">Get product updates</h2>
             <p className="mt-2 max-w-md text-sm leading-relaxed text-[var(--muted)]">New features and releases, once or twice a month. Demo build: nothing is actually sent.</p>

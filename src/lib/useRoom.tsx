@@ -1,11 +1,13 @@
 'use client';
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { createDemoRoomState } from '@/lib/demo-data';
 import { applyRebalanceProposal, calculateFairnessSummary, generateRebalanceProposal, simulateMemberUnavailable } from '@/lib/fairness';
 import { generateRoomCode, getOrCreateDemoRoom, loadRoomState, resetDemoRoom, saveRoomState, subscribeToRoom } from '@/lib/room-sync';
 import type { ChatMessage, FairnessSummary, RebalanceProposal, RoomState, TeamMember } from '@/types/workload';
 
 const ACTIVE_KEY = 'equitask-active-room';
+const ACTIVE_MEMBER_KEY = 'equitask-active-member';
 
 function msg(senderId: string, senderName: string, text: string, type: ChatMessage['type']): ChatMessage {
   return { id: `msg-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, senderId, senderName, text, type, timestamp: new Date().toISOString() };
@@ -43,20 +45,35 @@ export function useRoom(): RoomCtx {
 
 export function RoomProvider({ children }: { children: ReactNode }) {
   const [room, setRoom] = useState<RoomState | null>(null);
-  const [activeMemberId, setActiveMemberId] = useState('');
+  const [activeMemberId, setActiveMemberIdState] = useState('');
   const [isRebalancing, setIsRebalancing] = useState(false);
+  const roomRef = useRef<RoomState | null>(null);
+  roomRef.current = room;
+
+  const setActiveMemberId = useCallback((id: string) => {
+    setActiveMemberIdState(id);
+    try {
+      window.localStorage.setItem(ACTIVE_MEMBER_KEY, id);
+    } catch {
+      /* ignore */
+    }
+  }, []);
 
   useEffect(() => {
     let code: string | null = null;
+    let savedMemberId: string | null = null;
     try {
       code = window.localStorage.getItem(ACTIVE_KEY);
+      savedMemberId = window.localStorage.getItem(ACTIVE_MEMBER_KEY);
     } catch {
       /* ignore */
     }
     const loaded = (code && loadRoomState(code)) || getOrCreateDemoRoom();
+    roomRef.current = loaded;
     setRoom(loaded);
-    setActiveMemberId(loaded.members.find((m) => m.role === 'leader')?.id ?? loaded.members[0]?.id ?? '');
-  }, []);
+    const validSaved = savedMemberId && loaded.members.some((m) => m.id === savedMemberId) ? savedMemberId : null;
+    setActiveMemberId(validSaved ?? loaded.members.find((m) => m.role === 'leader')?.id ?? loaded.members[0]?.id ?? '');
+  }, [setActiveMemberId]);
 
   const code = room?.roomCode;
   useEffect(() => {
@@ -66,7 +83,10 @@ export function RoomProvider({ children }: { children: ReactNode }) {
     } catch {
       /* ignore */
     }
-    return subscribeToRoom(code, (r) => setRoom(r));
+    return subscribeToRoom(code, (r) => {
+      roomRef.current = r;
+      setRoom(r);
+    });
   }, [code]);
 
   const fairness = useMemo(() => (room ? calculateFairnessSummary(room.members, room.tasks) : null), [room]);
@@ -74,12 +94,13 @@ export function RoomProvider({ children }: { children: ReactNode }) {
 
   const persist = useCallback((next: RoomState) => {
     const stamped = { ...next, updatedAt: new Date().toISOString() };
+    roomRef.current = stamped;
     setRoom(stamped);
     saveRoomState(stamped);
   }, []);
 
   const createProject: RoomCtx['createProject'] = ({ title, brief, deadline, leaderName }) => {
-    const base = getOrCreateDemoRoom();
+    const base = createDemoRoomState();
     const code = generateRoomCode();
     const members = base.members.map((m) => (m.role === 'leader' ? { ...m, name: leaderName || m.name } : m));
     const next: RoomState = {
@@ -94,6 +115,7 @@ export function RoomProvider({ children }: { children: ReactNode }) {
       updatedAt: new Date().toISOString(),
     };
     saveRoomState(next);
+    roomRef.current = next;
     setRoom(next);
     setActiveMemberId(members.find((m) => m.role === 'leader')?.id ?? members[0].id);
     return next;
@@ -101,6 +123,7 @@ export function RoomProvider({ children }: { children: ReactNode }) {
 
   const resetDemo = () => {
     const fresh = resetDemoRoom();
+    roomRef.current = fresh;
     setRoom(fresh);
     setActiveMemberId(fresh.members.find((m) => m.role === 'leader')?.id ?? fresh.members[0].id);
   };
@@ -129,7 +152,11 @@ export function RoomProvider({ children }: { children: ReactNode }) {
       const notice = proposal
         ? msg('ai-coach', 'EquiTask AI', `Proposed rebalance (${proposal.fairnessBefore}% → ${proposal.fairnessAfter}% fairness): ${proposal.reason}`, 'rebalance_notice')
         : msg('ai-coach', 'EquiTask AI', 'Team workload is already balanced. No beneficial task swap needed right now.', 'rebalance_notice');
-      persist({ ...target, activeProposal: proposal ?? target.activeProposal, messages: [...target.messages, notice] });
+      const latest = roomRef.current;
+      if (!latest || latest.roomCode !== target.roomCode) {
+        return;
+      }
+      persist({ ...latest, activeProposal: proposal ?? latest.activeProposal, messages: [...latest.messages, notice] });
     } finally {
       setIsRebalancing(false);
     }

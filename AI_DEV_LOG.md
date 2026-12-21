@@ -327,6 +327,62 @@
   * **Right Zone:** `EquiTask OS` 2×2 structured output card (`Focus Queue`, `Fairness & Capacity`, `AI Rebalancer`, `Verified MVP Board`).
 * **Verification Check:** `npx tsc --noEmit` (`0` errors), `npm test` (`22/22` passing), and `npm run build` verified.
 
+---
+
+## Entry 34 — Abstract Motion Doodle Cards & "Works on Every Device" Redesign (`2026-12-21 08:31 IST`)
+* **User Prompt / Intent:** Dispatched `mg4-uiux-designer` and `mg4-frontend-engineer` to turn card icons into animated background watermark doodles and replace fake platform download buttons with a clear Web-live + Desktop/Mobile Coming Soon layout.
+* **Files Updated:**
+  * `src/components/landing/FeatureSteps.tsx` & `src/components/landing/FeatureGrid.tsx` — Moved each card's icon (`Mic`, `Scale`, `Target`, `#`, `Flag`, `Timer`, `MessageSquare`, `ShieldCheck`) into a subtle floating `motion.div` background doodle (`useReducedMotion()` respected) with crisp `z-10` foreground typography.
+  * `src/components/landing/Downloads.tsx` & `src/app/page.tsx` — Redesigned into **Available on Web for All** (`LIVE NOW` + 1-click **"Open Web App →"**), **Windows / macOS / Linux** (`SOON`), and **Android & iOS** mobile Check-In/Out & status (`SOON`).
+* **Verification Check:** `npx tsc --noEmit` (`0` errors), `npm test` (`22/22` passing), and `npm run build` verified.
+
+---
+
+## Entry 35 — Distinct Semantic Card Gradients (`FeatureSteps` & `FeatureGrid`) (`2026-12-21 08:38 IST`)
+* **User Prompt / Intent:** Dispatched `mg4-uiux-designer` to give every card in `FeatureSteps.tsx` and `FeatureGrid.tsx` its own distinct gradient background and matching doodle accent.
+* **Implementation:**
+  * `FeatureSteps.tsx`: Indigo-Violet (`01`), Rose-Pink (`02`), and Emerald-Teal (`03`) with `text-white` / `text-white/85`.
+  * `FeatureGrid.tsx`: Six distinct semantic gradient tints & matching doodle accents (Indigo, Rose, Sky, Violet, Emerald, Amber).
+* **Verification Check:** `npx tsc --noEmit` (`0` errors), `npm test` (`22/22` passing), and `npm run build` verified.
+
+---
+
+## Entry 36 — Translucent Abstract Section Backgrounds (`SectionAura`) (`2026-12-21 08:45 IST`)
+* **User Prompt / Intent:** Dispatched `mg4-uiux-designer` to add cohesive translucent abstract backgrounds across the landing navbar, sections, and footer.
+* **Implementation:**
+  * Created reusable `src/components/landing/SectionAura.tsx` (`indigo`, `emerald`, `rose`, `amber`, `violet`, `sky` variants with `blur-3xl` radial orbs and subtle ring arcs).
+  * Wired `<SectionAura />` into `SiteNav.tsx`, `FairnessWorkbench.tsx`, `DemoTour.tsx`, `SystemDiagram.tsx`, `FeatureSteps.tsx`, `src/app/page.tsx` (`#features` & `#dl-heading`), `Faq.tsx`, `Newsletter.tsx`, and `SiteFooter.tsx`.
+* **Verification Check:** `npx tsc --noEmit` (`0` errors), `npm test` (`22/22` passing), and `npm run build` verified.
+
+---
+
+## Entry 37 — Modal Onboarding Layout Fix & Direct `/onboarding` CTA (`2026-12-21 08:58 IST`)
+* **User Prompt / Intent:** Fixed the cramped `AI / Voice Setup` modal layout inside `/dashboard/projects`, confirmed the `+ New Project` left-nav button in `DashboardShell.tsx` (`?new=1`), and updated landing `"Try for free"` CTAs to go straight to `/onboarding` for judges.
+* **Files Updated:**
+  * `src/components/VoiceOnboarding.tsx` — Added `compact?: boolean` (`grid-cols-1` stack in modals) and widened member grid columns (`md:grid-cols-[1.4fr_110px_1.4fr_96px_auto]`) so Name, Role, Skill, and Free Hrs/Wk never clip.
+  * `src/app/dashboard/projects/page.tsx` — Passed `compact` to `<VoiceOnboarding />`, removed duplicate inner close button, and set `max-w-3xl max-h-[90dvh] overflow-y-auto`.
+  * `src/components/landing/Hero.tsx` & `src/components/site/SiteNav.tsx` — Pointed `"Try for free"` directly to `/onboarding`.
+* **Verification Check:** Ran `npm run typecheck`, `npm test` (`22/22` passing), and `npm run build`.
+
+---
+
+## Entry 38 — Full-Page `/onboarding` Layout (`2026-12-21 09:05 IST`)
+* **User Prompt / Intent:** Converted `/onboarding` from a floating card/modal wrapper into a clean full-page workspace setup layout.
+* **Files Updated:**
+  * `src/components/VoiceOnboarding.tsx` — Added `fullPage?: boolean` prop removing the floating card border/shadow/padding and redundant inner close button when rendered as a full page.
+  * `src/components/site/OnboardingFlow.tsx` — Expanded to `max-w-7xl` full-page layout passing `fullPage` to `<VoiceOnboarding />`.
+* **Verification Check:** Ran `npm run typecheck`, `npm test` (`22/22` passing), and `npm run build`.
+
+---
+
+## Entry 39 — Critical, High & Medium Bug-Fix Sweep (`2026-12-21 10:21 IST`)
+* **User Prompt / Intent:** Ran 2 independent bug-testing subagents (`mg4-ui-bug-tester` via Playwright + `mg4-logic-api-bug-tester`), then dispatched 3 specialist subagents (`mg4-ai-architect`, `mg4-voice-state-specialist`, `mg4-uiux-designer`) to fix all reported Critical, High, and Medium bugs.
+* **Key Fixes Applied:**
+  * **UI & Accessibility (`mg4-uiux-designer`):** Fixed Critical `/onboarding` hydration mismatch (removed nested `<Link>` around `<Logo />` and nested `<main>` in `OnboardingFlow.tsx`); fixed light-mode contrast in `DemoTour.tsx`, `FocusTaskCard.tsx`, `FairnessWorkbench.tsx`, and `Faq.tsx`; fixed `390px` mobile horizontal overflow (`min-w-0` / `flex-wrap`) in `dashboard/page.tsx`, `tasks/page.tsx`, and `TeamToolkitBar.tsx`; added `Escape` & outside-click dismissal to `DashboardShell.tsx` dropdown and focus trap/restoration to `Modal.tsx`; excluded deferred tasks from `total` in `dashboard/page.tsx` & `parts.tsx`.
+  * **State Sync (`mg4-voice-state-specialist`):** Fixed `propose()` stale-closure overwrite in `useRoom.tsx` via `roomRef`, persisted `activeMemberId` in `localStorage`, and initialized `createProject()` from `createDemoRoomState()`.
+  * **API & Math (`mg4-ai-architect`):** Added calendar-date validation and element-shape 400 guards in `/api/decompose-plan` & `/api/rebalance`, fixed `/api/parse-voice` `/gi` prose regex & rollover date guard, added `safeHours()` `Number.isFinite` guards in `fairness.ts`, and added regression tests in `tests/fairness.test.ts` & `tests/sprint2.test.ts`.
+* **Verification Check:** `npx tsc --noEmit` (`0` errors), `npm test` (`27/27` passing across 4 suites), and `npm run build` verified.
+
 
 
 

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Logo from '@/components/ui/Logo';
+import SectionAura from '@/components/landing/SectionAura';
 
 const COLS = [
   { title: 'Product', links: [['Features', '/features'], ['Pricing & plans', '/pricing'], ['Download', '/download'], ['Live demo', '/login']] },
@@ -9,8 +10,9 @@ const COLS = [
 
 export default function SiteFooter() {
   return (
-    <footer className="border-t border-[var(--border-hairline)] bg-[var(--panel)] text-white">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.4fr_repeat(3,1fr)]">
+    <footer className="relative overflow-hidden border-t border-[var(--border-hairline)] bg-[var(--panel)] text-white">
+      <SectionAura variant="indigo" className="z-0 opacity-75" />
+      <div className="relative z-10 mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.4fr_repeat(3,1fr)]">
         <div>
           <Logo />
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/60">AI workload balancing and focus coaching for teams. Fairer plans, zero overload, one task at a time.</p>
@@ -26,7 +28,7 @@ export default function SiteFooter() {
           </nav>
         ))}
       </div>
-      <div className="border-t border-white/10 px-4 py-5 text-center text-xs text-white/50 sm:px-6">
+      <div className="relative z-10 border-t border-white/10 px-4 py-5 text-center text-xs text-white/50 sm:px-6">
         <p>© 2026 EquiTask. Demo product: companies, downloads, prices and sample users shown here are fictional and not real services.</p>
       </div>
     </footer>

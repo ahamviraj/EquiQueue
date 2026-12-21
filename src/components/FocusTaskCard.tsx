@@ -172,7 +172,7 @@ export default function FocusTaskCard({
             type="button"
             disabled={isRebalancing}
             onClick={() => onMarkDone(priorityTask.id)}
-            className="inline-flex min-h-[40px] flex-1 items-center justify-center gap-2 rounded-xl bg-[var(--btn)] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[var(--btn-hover)] hover:text-[var(--accent-text)] disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex min-h-[40px] flex-1 items-center justify-center gap-2 rounded-xl bg-[var(--btn)] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[var(--btn-hover)] disabled:cursor-not-allowed disabled:opacity-60"
           >
             <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
             Mark Done (Verify)

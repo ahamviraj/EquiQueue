@@ -2,9 +2,9 @@
 
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { CheckSquare, FolderKanban, GraduationCap, HardDrive, LayoutDashboard, LogOut, Moon, Scale, Search, ShieldCheck, Sun, User } from 'lucide-react';
+import { CheckSquare, FolderKanban, GraduationCap, HardDrive, LayoutDashboard, LogOut, Moon, Plus, Scale, Search, ShieldCheck, Sun, User } from 'lucide-react';
 import Logo from '@/components/ui/Logo';
 import RoleSwitcher from '@/components/RoleSwitcher';
 import { demoLogin, saveUser, updateUser, useUser } from '@/lib/session';
@@ -38,6 +38,25 @@ export default function DashboardShell({ children }: { children: ReactNode }) {
   const { fairness, room, activeMember, setActiveMemberId } = useRoom();
   const [menu, setMenu] = useState(false);
   const [query, setQuery] = useState('');
+  const menuRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!menu) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenu(false);
+    };
+    const onPointerDown = (e: MouseEvent) => {
+      if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
+        setMenu(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    document.addEventListener('mousedown', onPointerDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('mousedown', onPointerDown);
+    };
+  }, [menu]);
 
   const handleSearch = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -76,7 +95,14 @@ export default function DashboardShell({ children }: { children: ReactNode }) {
       {/* Left navigation */}
       <aside className="sticky top-0 hidden h-dvh flex-col border-r border-[var(--border-hairline)] bg-[var(--card)]/90 p-4 backdrop-blur lg:flex">
         <div className="px-2 py-2"><Logo /></div>
-        <nav aria-label="Dashboard" className="mt-6 flex flex-1 flex-col gap-1">
+        <Link
+          href="/dashboard/projects?new=1"
+          className="mt-4 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-2xl bg-[var(--btn)] px-4 text-sm font-semibold text-white shadow-lg shadow-indigo-900/30 hover:bg-[var(--btn-hover)]"
+        >
+          <Plus className="h-4 w-4" aria-hidden="true" />
+          New Project
+        </Link>
+        <nav aria-label="Dashboard" className="mt-4 flex flex-1 flex-col gap-1">
           {NAV.map(({ href, label, icon: Icon }) => (
             <Link key={href} href={href} aria-current={isActive(path, href) ? 'page' : undefined} className={`flex min-h-[44px] items-center gap-3 rounded-2xl px-3.5 text-sm font-semibold ${isActive(path, href) ? 'bg-[var(--btn)] text-white shadow-lg shadow-indigo-900/30' : 'text-[var(--muted)] hover:bg-[var(--sunken)] hover:text-[var(--fg)]'}`}>
               <Icon className="h-[18px] w-[18px]" aria-hidden="true" />{label}
@@ -122,7 +148,7 @@ export default function DashboardShell({ children }: { children: ReactNode }) {
             ) : null}
             {fairness ? <span className={`hidden rounded-full px-3 py-1.5 text-xs font-bold tabular-nums md:inline-flex ${fairness.fairnessScore >= 85 ? 'bg-emerald-500/15 text-emerald-300' : fairness.fairnessScore >= 70 ? 'bg-amber-500/15 text-amber-300' : 'bg-rose-500/15 text-rose-300'}`}>Fairness {fairness.fairnessScore}%</span> : null}
             {room ? <span className="hidden rounded-full border border-[var(--border-hairline)] px-3 py-1.5 font-mono text-xs font-bold text-[var(--muted)] 2xl:inline-flex">ROOM {room.roomCode}</span> : null}
-            <div className="relative">
+            <div ref={menuRef} className="relative">
               <button type="button" onClick={() => setMenu((m) => !m)} aria-haspopup="menu" aria-expanded={menu} aria-label={`Account and profile menu (${displayName})`} className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 text-sm font-bold text-white ring-2 ring-[var(--border-hairline)]">{initials}</button>
               <AnimatePresence>
                 {menu ? (

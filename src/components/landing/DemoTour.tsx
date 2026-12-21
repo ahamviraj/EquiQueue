@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { Pause, Play } from 'lucide-react';
 import { usePrefs } from '@/lib/prefs';
 import { useT } from '@/components/chrome/useT';
+import SectionAura from './SectionAura';
 
 /** Set to e.g. '/demo.mp4' (file in /public) to show a real product video instead of the animated walkthrough. */
 const DEMO_VIDEO_SRC: string | null = null;
@@ -82,7 +83,8 @@ export default function DemoTour() {
   }, [scene, playing, reduceMotion]);
 
   return (
-    <section id="demo" aria-labelledby="tour-heading" className="mx-auto max-w-6xl px-4 pt-24 sm:px-6">
+    <section id="demo" aria-labelledby="tour-heading" className="relative mx-auto max-w-6xl overflow-hidden px-4 pt-24 sm:px-6">
+      <SectionAura variant="sky" />
       <div className="mx-auto max-w-2xl text-center">
         <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--muted)]">Product tour</p>
         <h2 id="tour-heading" className="mt-3 font-display text-4xl font-extrabold leading-[1.05] tracking-[-0.05em] text-[var(--fg)] sm:text-6xl">
@@ -104,7 +106,7 @@ export default function DemoTour() {
                 </motion.div>
               </AnimatePresence>
               <div className="mt-8 flex items-center gap-3">
-                <button type="button" onClick={() => setPlaying((p) => !p)} aria-label={playing ? 'Pause tour' : 'Play tour'} className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--card)] text-white hover:bg-[var(--accent)]">
+                <button type="button" onClick={() => setPlaying((p) => !p)} aria-label={playing ? 'Pause tour' : 'Play tour'} className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--card)] text-[var(--fg)] hover:bg-[var(--accent)] hover:text-white">
                   {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
                 </button>
                 <div className="flex flex-1 gap-1.5">

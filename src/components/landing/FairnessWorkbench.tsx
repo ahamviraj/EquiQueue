@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
+import SectionAura from './SectionAura';
 
 export interface FairnessWorkbenchProps {
   onLaunchDemo: () => void;
@@ -78,9 +79,10 @@ export default function FairnessWorkbench({ onLaunchDemo }: FairnessWorkbenchPro
     <section
       data-keep
       aria-labelledby="workbench-heading"
-      className="bg-dark-grid mx-4 mt-20 overflow-hidden rounded-[2rem] bg-[var(--btn)] sm:mx-6"
+      className="bg-dark-grid relative mx-4 mt-20 overflow-hidden rounded-[2rem] bg-[var(--btn)] sm:mx-6"
     >
-      <div className="mx-auto max-w-6xl px-5 py-16 sm:px-10 sm:py-24">
+      <SectionAura variant="indigo" className="z-0" />
+      <div className="relative z-10 mx-auto max-w-6xl px-5 py-16 sm:px-10 sm:py-24">
         <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--accent-text)]">
           One job
         </p>
@@ -140,7 +142,7 @@ export default function FairnessWorkbench({ onLaunchDemo }: FairnessWorkbenchPro
                     aria-pressed={isActive}
                     onClick={() => handleSelectMode(option.id)}
                     className={`relative rounded-full px-4 py-2 font-mono text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/60 ${
-                      isActive ? 'text-[var(--fg)]' : 'text-white/60 hover:text-white'
+                      isActive ? 'text-white' : 'text-white/60 hover:text-white'
                     }`}
                   >
                     {isActive ? (

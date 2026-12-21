@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Plus } from 'lucide-react';
 import { useT } from '@/components/chrome/useT';
+import SectionAura from './SectionAura';
 
 const FAQS = [
   { group: 'Product', q: 'What does EquiTask do?', a: 'It turns a project brief into effort-weighted tasks, tracks each member’s weekly capacity, flags overload, and proposes one-click rebalances. Each person sees one priority task at a time in Focus Mode.' },
@@ -20,7 +21,8 @@ export default function Faq() {
   const t = useT();
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <section id="faq" aria-labelledby="faq-heading" className="mx-auto max-w-3xl px-4 py-24 sm:px-6">
+    <section id="faq" aria-labelledby="faq-heading" className="relative mx-auto max-w-3xl overflow-hidden px-4 py-24 sm:px-6">
+      <SectionAura variant="amber" />
       <h2 id="faq-heading" className="text-center font-display text-4xl font-extrabold tracking-[-0.05em] text-[var(--fg)] sm:text-6xl">
         {t('faq.title')}
       </h2>
@@ -35,7 +37,7 @@ export default function Faq() {
                     <span className="block font-mono text-[10px] font-semibold uppercase tracking-widest text-[var(--muted)]">{f.group}</span>
                     <span className="mt-0.5 block text-base font-semibold text-[var(--fg)]">{f.q}</span>
                   </span>
-                  <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[var(--border-hairline)] transition-all duration-300 ${isOpen ? 'rotate-45 bg-[var(--accent)]' : ''}`}>
+                  <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[var(--border-hairline)] transition-all duration-300 ${isOpen ? 'rotate-45 bg-[var(--accent)] text-white' : ''}`}>
                     <Plus className="h-4 w-4" aria-hidden="true" />
                   </span>
                 </button>

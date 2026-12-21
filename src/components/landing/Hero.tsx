@@ -78,7 +78,7 @@ export default function Hero() {
           Say your project brief out loud. EquiTask turns it into capacity-weighted tasks, spots overload before deadlines slip, and gives everyone one calm thing to do next.
         </p>
         <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:justify-center lg:justify-start">
-          <Link href="/login?mode=signup" className="group inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-[var(--btn)] px-7 text-base font-semibold text-white shadow-lg shadow-indigo-900/40 hover:bg-[var(--btn-hover)]">
+          <Link href="/onboarding" className="group inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-[var(--btn)] px-7 text-base font-semibold text-white shadow-lg shadow-indigo-900/40 hover:bg-[var(--btn-hover)]">
             Try for free <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
           </Link>
           <button type="button" onClick={startDemo} className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full border border-[var(--border-hairline)] bg-[var(--card)] px-7 text-base font-semibold text-[var(--fg)] hover:bg-[var(--sunken)]">

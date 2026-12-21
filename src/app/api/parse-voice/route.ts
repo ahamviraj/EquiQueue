@@ -38,7 +38,7 @@ function normalizeIsoDate(value: unknown, fallback: string): string {
     return fallback;
   }
   const parsed = new Date(`${match[1]}T00:00:00.000Z`);
-  if (Number.isNaN(parsed.getTime())) {
+  if (Number.isNaN(parsed.getTime()) || toIsoDate(parsed) !== match[1]) {
     return fallback;
   }
   return match[1];
@@ -184,7 +184,7 @@ function parseTranscriptFallback(transcript: string): ParsedVoiceData {
     titleCandidate.length >= 4 ? titleCandidate : 'Student Team Web Project';
 
   const memberPattern =
-    /\b([A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)\b([^.!?\n]{0,60}?)\b(\d+(?:\.\d+)?)\s*(?:h|hr|hrs|hours)\b/gi;
+    /\b([A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)\b([^.!?\n]{0,60}?)\b(\d+(?:\.\d+)?)\s*(?:[Hh](?:rs?|ours?)?|[Hh][Rr][Ss]?|[Hh][Oo][Uu][Rr][Ss]?)\b/g;
   const parsedMembers: ParsedMember[] = [];
   const seenNames = new Set<string>();
 

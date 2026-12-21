@@ -381,4 +381,41 @@ describe('EquiTask Fairness Engine', () => {
       score: 45,
     });
   });
+
+  it('guards NaN and Infinity in estimatedHours and weeklyFreeHours without propagating into utilization or fairnessScore', () => {
+    const members = [
+      makeMember({ id: 'm-nan', name: 'NaN Free', weeklyFreeHours: Number.NaN }),
+      makeMember({ id: 'm-inf', name: 'Inf Free', weeklyFreeHours: Number.POSITIVE_INFINITY }),
+      makeMember({ id: 'm-ok', name: 'Valid', weeklyFreeHours: 10 }),
+    ];
+
+    const tasks: TaskItem[] = [
+      makeTask({ id: 't-nan', assigneeId: 'm-ok', estimatedHours: Number.NaN, status: 'todo' }),
+      makeTask({ id: 't-inf', assigneeId: 'm-ok', estimatedHours: Number.POSITIVE_INFINITY, status: 'in_progress' }),
+      makeTask({ id: 't-valid', assigneeId: 'm-ok', estimatedHours: 5, status: 'todo' }),
+      makeTask({ id: 't-done-nan', assigneeId: 'm-nan', estimatedHours: Number.NaN, status: 'done' }),
+    ];
+
+    const summary = calculateFairnessSummary(members, tasks);
+    assert.equal(Number.isFinite(summary.fairnessScore), true);
+    assert.equal(Number.isFinite(summary.avgUtilization), true);
+    assert.equal(Number.isFinite(summary.maxUtilization), true);
+
+    const okUtil = summary.members.find((m) => m.memberId === 'm-ok');
+    assert.equal(okUtil?.assignedHours, 5);
+    assert.equal(okUtil?.utilization, 0.5);
+
+    const nanUtil = summary.members.find((m) => m.memberId === 'm-nan');
+    assert.equal(nanUtil?.weeklyFreeHours, 0);
+    assert.equal(nanUtil?.utilization, 0);
+
+    const scope = checkScopeShield(members, tasks);
+    assert.equal(Number.isFinite(scope.totalAssignedHours), true);
+    assert.equal(Number.isFinite(scope.totalFreeHours), true);
+    assert.equal(scope.totalAssignedHours, 5);
+    assert.equal(scope.totalFreeHours, 10);
+
+    const receipt = buildContributionReceipt(members, tasks);
+    assert.equal(receipt[0]?.verifiedHours, 0);
+  });
 });

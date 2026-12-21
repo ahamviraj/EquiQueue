@@ -15,6 +15,7 @@ import {
   Wrench,
   Zap,
 } from 'lucide-react';
+import SectionAura from './SectionAura';
 
 const INPUT_CARDS = [
   {
@@ -106,8 +107,9 @@ export default function SystemDiagram() {
     <section
       id="how"
       aria-labelledby="system-heading"
-      className="mx-auto max-w-6xl scroll-mt-20 px-4 py-20 sm:px-6"
+      className="relative mx-auto max-w-6xl scroll-mt-20 overflow-hidden px-4 py-20 sm:px-6"
     >
+      <SectionAura variant="violet" />
       <div className="mx-auto max-w-2xl text-center">
         <h2
           id="system-heading"

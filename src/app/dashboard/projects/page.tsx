@@ -1,7 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useState, type FormEvent } from 'react';
+import { Suspense, useEffect, useState, type FormEvent } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { CalendarDays, Plus, Sparkles, Users, X } from 'lucide-react';
 import { useRoom } from '@/lib/useRoom';
 import VoiceOnboarding from '@/components/VoiceOnboarding';
@@ -13,8 +14,10 @@ function defaultDeadline(): string {
   return d.toISOString().slice(0, 10);
 }
 
-export default function ProjectsPage() {
+function ProjectsContent() {
   const { room, createProject, persist } = useRoom();
+  const searchParams = useSearchParams();
+  const router = useRouter();
   const [open, setOpen] = useState(false);
   const [tab, setTab] = useState<'quick' | 'voice'>('quick');
   const [title, setTitle] = useState('');
@@ -22,6 +25,14 @@ export default function ProjectsPage() {
   const [deadline, setDeadline] = useState(defaultDeadline);
   const [leaderName, setLeaderName] = useState('');
   const [createdTitle, setCreatedTitle] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (searchParams.get('new') === '1') {
+      setTab('quick');
+      setOpen(true);
+      router.replace('/dashboard/projects');
+    }
+  }, [searchParams, router]);
 
   useEffect(() => {
     if (!open) return;
@@ -119,7 +130,7 @@ export default function ProjectsPage() {
           }}
           className="fixed inset-0 z-[90] flex items-end justify-center overflow-y-auto bg-black/60 p-3 backdrop-blur-sm sm:items-center"
         >
-          <div className="relative my-auto w-full max-w-2xl rounded-3xl border border-[var(--border-hairline)] bg-[var(--card)] p-6 shadow-2xl">
+          <div className={`relative my-auto max-h-[90dvh] w-full overflow-y-auto rounded-3xl border border-[var(--border-hairline)] bg-[var(--card)] p-6 shadow-2xl ${tab === 'voice' ? 'max-w-3xl' : 'max-w-2xl'}`}>
             <button
               type="button"
               onClick={() => setOpen(false)}
@@ -223,14 +234,14 @@ export default function ProjectsPage() {
                 </div>
               </form>
             ) : (
-              <div className="mt-5 max-h-[70vh] overflow-y-auto pr-1">
+              <div className="mt-5">
                 <VoiceOnboarding
+                  compact
                   onComplete={(nextRoom) => {
                     persist(nextRoom);
                     setCreatedTitle(nextRoom.projectTitle);
                     setOpen(false);
                   }}
-                  onCancel={() => setOpen(false)}
                 />
               </div>
             )}
@@ -238,5 +249,13 @@ export default function ProjectsPage() {
         </div>
       ) : null}
     </>
+  );
+}
+
+export default function ProjectsPage() {
+  return (
+    <Suspense fallback={<p className="text-sm text-[var(--muted)]">Loading…</p>}>
+      <ProjectsContent />
+    </Suspense>
   );
 }
