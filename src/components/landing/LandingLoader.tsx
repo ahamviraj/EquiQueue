@@ -45,7 +45,7 @@ export default function LandingLoader({ onComplete }: { onComplete: () => void }
         animate={{ scaleX: 1 }}
         transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
         onAnimationComplete={completeOnce}
-        className="h-[2px] w-full origin-left bg-[#D94814]"
+        className="h-[2px] w-full origin-left bg-[#D4F25A]"
       />
       <motion.div
         initial={{ opacity: 0.6, scale: 0.94 }}
@@ -55,7 +55,7 @@ export default function LandingLoader({ onComplete }: { onComplete: () => void }
       >
         <EquiTaskMark size={20} />
         <span className="font-mono text-[11px] font-medium tracking-tight text-[#52525B]">
-          CALIBRATING STUDIO
+          BALANCING THE TEAM
         </span>
       </motion.div>
     </motion.div>

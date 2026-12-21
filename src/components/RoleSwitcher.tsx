@@ -25,7 +25,7 @@ export default function RoleSwitcher({
   return (
     <nav
       aria-label="Role switcher"
-      className="flex items-center gap-1 overflow-x-auto rounded-xl border border-[rgba(17,19,21,0.10)] bg-[#F7F6F2] p-1"
+      className="flex items-center gap-1 overflow-x-auto rounded-xl border border-[var(--border-hairline)] bg-[var(--sunken)] p-1"
     >
       {members.map((member) => {
         const isActive = member.id === activeMemberId;
@@ -39,8 +39,8 @@ export default function RoleSwitcher({
             aria-pressed={isActive}
             className={`inline-flex min-h-[40px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold transition-all sm:text-sm ${
               isActive
-                ? 'bg-[#111315] text-white shadow-sm'
-                : 'text-[#52525B] hover:bg-white hover:text-[#111315]'
+                ? 'bg-[var(--btn)] text-white shadow-sm'
+                : 'text-[var(--muted)] hover:bg-[var(--card)] hover:text-[var(--fg)]'
             }`}
           >
             {isLeader ? (

@@ -76,17 +76,17 @@ export default function FocusTaskCard({
 
   if (!priorityTask) {
     return (
-      <section className="rounded-2xl border border-[rgba(17,19,21,0.10)] bg-white p-6 shadow-sm">
+      <section className="rounded-3xl border border-[var(--border-hairline)] bg-[var(--card)] p-6 shadow-sm">
         <div className="flex items-start justify-between gap-4">
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">
               <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
               Focus Queue Clear
             </span>
-            <h2 className="mt-3 font-display text-xl font-bold tracking-tight text-[#111315]">
+            <h2 className="mt-3 font-display text-xl font-bold tracking-tight text-[var(--fg)]">
               Nice work, {member.name.split(' ')[0]}! All active tasks are cleared.
             </h2>
-            <p className="mt-1.5 text-sm text-[#52525B]">
+            <p className="mt-1.5 text-sm text-[var(--muted)]">
               {pendingReviewCount > 0
                 ? `${pendingReviewCount} task${pendingReviewCount > 1 ? 's' : ''} awaiting Leader verification · ${doneCount} verified.`
                 : `${doneCount} task${doneCount === 1 ? '' : 's'} verified and scored on the MVP leaderboard.`}
@@ -104,14 +104,14 @@ export default function FocusTaskCard({
   const rewardPoints = priorityTask.points ?? 20;
 
   return (
-    <section className="rounded-2xl border border-[rgba(17,19,21,0.10)] bg-white p-6 shadow-sm">
+    <section className="rounded-3xl border border-[var(--border-hairline)] bg-[var(--card)] p-6 shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
           <span
             className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${
               isSwapRequested
                 ? 'bg-rose-50 text-rose-800'
-                : 'bg-[#FFF0EB] text-[#B83B0E]'
+                : 'bg-[var(--accent-soft)] text-[var(--accent-soft-fg)]'
             }`}
           >
             {isSwapRequested ? (
@@ -123,28 +123,28 @@ export default function FocusTaskCard({
           </span>
 
           {priorityTask.requiredSkill && (
-            <span className="rounded-md bg-[#F7F6F2] px-2.5 py-1 text-xs font-medium text-[#111315]">
+            <span className="rounded-md bg-[var(--sunken)] px-2.5 py-1 text-xs font-medium text-[var(--fg)]">
               {priorityTask.requiredSkill}
             </span>
           )}
 
-          <span className="inline-flex items-center gap-1 rounded-md bg-[#F7F6F2] px-2.5 py-1 text-xs font-medium tabular-nums text-[#111315]">
-            <Clock className="h-3 w-3 text-[#52525B]" aria-hidden="true" />
+          <span className="inline-flex items-center gap-1 rounded-md bg-[var(--sunken)] px-2.5 py-1 text-xs font-medium tabular-nums text-[var(--fg)]">
+            <Clock className="h-3 w-3 text-[var(--muted)]" aria-hidden="true" />
             {priorityTask.estimatedHours}h · {formatComplexity(priorityTask.complexity)}
           </span>
         </div>
 
-        <span className="inline-flex items-center gap-1 text-xs font-medium tabular-nums text-[#52525B]">
+        <span className="inline-flex items-center gap-1 text-xs font-medium tabular-nums text-[var(--muted)]">
           <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
           Due {priorityTask.dueDate}
         </span>
       </div>
 
       <div className="mt-4">
-        <h2 className="font-display text-xl font-bold tracking-tight text-[#111315]">
+        <h2 className="font-display text-xl font-bold tracking-tight text-[var(--fg)]">
           {priorityTask.title}
         </h2>
-        <p className="mt-1.5 text-sm leading-relaxed text-[#52525B]">
+        <p className="mt-1.5 text-sm leading-relaxed text-[var(--muted)]">
           {priorityTask.description}
         </p>
       </div>
@@ -160,7 +160,7 @@ export default function FocusTaskCard({
           +{rewardPoints} MVP pts upon Leader verification
         </p>
         {queuedCount > 0 && (
-          <p className="text-xs text-[#52525B]">
+          <p className="text-xs text-[var(--muted)]">
             ({queuedCount} more queued — hidden to keep focus)
           </p>
         )}
@@ -172,7 +172,7 @@ export default function FocusTaskCard({
             type="button"
             disabled={isRebalancing}
             onClick={() => onMarkDone(priorityTask.id)}
-            className="inline-flex min-h-[40px] flex-1 items-center justify-center gap-2 rounded-xl bg-[#111315] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#B83B0E] disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex min-h-[40px] flex-1 items-center justify-center gap-2 rounded-xl bg-[var(--btn)] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[var(--btn-hover)] hover:text-[var(--accent-text)] disabled:cursor-not-allowed disabled:opacity-60"
           >
             <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
             Mark Done (Verify)
@@ -195,7 +195,7 @@ export default function FocusTaskCard({
           onChange={(event) => setSwapNote(event.target.value)}
           placeholder="Optional swap note (e.g., exam tomorrow — or click Request Help directly)"
           aria-label="Optional swap note"
-          className="w-full rounded-xl border border-[rgba(17,19,21,0.10)] bg-[#F7F6F2] px-3 py-2 text-xs text-[#111315] placeholder:text-[#52525B] focus:border-[#D94814] focus:bg-white focus:outline-none"
+          className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--sunken)] px-3 py-2 text-xs text-[var(--fg)] placeholder:text-[var(--muted)] focus:border-[var(--accent)] focus:bg-[var(--card)] focus:outline-none"
         />
       </div>
     </section>

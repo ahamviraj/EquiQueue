@@ -1,9 +1,6 @@
 'use client';
 
-import { useId } from 'react';
-
 export default function EquiTaskMark({ size = 28 }: { size?: number }) {
-  const gradId = `equitask-grad-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
   return (
     <svg
       width={size}
@@ -14,23 +11,10 @@ export default function EquiTaskMark({ size = 28 }: { size?: number }) {
       aria-hidden="true"
       className="shrink-0"
     >
-      <defs>
-        <linearGradient
-          id={gradId}
-          x1="0"
-          y1="0"
-          x2="28"
-          y2="28"
-          gradientUnits="userSpaceOnUse"
-        >
-          <stop stopColor="#D94814" />
-          <stop offset="1" stopColor="#111315" />
-        </linearGradient>
-      </defs>
-      <rect width="28" height="28" rx="8" fill={`url(#${gradId})`} />
+      <rect width="28" height="28" rx="8" fill="#111315" />
       <path
         d="M7 10.5H21M14 10.5V20M8.5 16.5L11.5 19.5M19.5 16.5L16.5 19.5"
-        stroke="white"
+        stroke="#D4F25A"
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"

@@ -114,7 +114,7 @@ export function createDemoRoomState(): RoomState {
       {
         id: 't-5',
         title: 'Pitch Deck & Demo Script',
-        description: 'Draft the 3-minute hackathon pitch narrative and live walkthrough script.',
+        description: 'Draft the 3-minute pitch narrative and live walkthrough script.',
         estimatedHours: 3.5,
         complexity: 'medium',
         requiredSkill: 'Pitch',

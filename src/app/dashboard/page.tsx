@@ -1,0 +1,117 @@
+'use client';
+
+import Link from 'next/link';
+import { useMemo } from 'react';
+import { ArrowRight, Crown } from 'lucide-react';
+import { useRoom } from '@/lib/useRoom';
+import { useUser } from '@/lib/session';
+import { PROJECTS } from '@/lib/projects-data';
+import { BarChart, Progress, Ring, Sparkline } from '@/components/dashboard/Charts';
+import { Avatar, Card, FileList, KpiCard, PageTitle, StatusBadge, taskPct, withLiveProgress } from '@/components/dashboard/parts';
+
+export default function OverviewPage() {
+  const { room, fairness } = useRoom();
+  const user = useUser();
+
+  const weekly = useMemo(() => {
+    if (!room) return [];
+    const byDay = new Map<string, { a: number; b: number }>();
+    [...room.tasks].sort((x, y) => x.dueDate.localeCompare(y.dueDate)).forEach((t) => {
+      const cur = byDay.get(t.dueDate) ?? { a: 0, b: 0 };
+      cur.a += t.estimatedHours;
+      if (t.status === 'done' || t.status === 'pending_review') cur.b += t.estimatedHours;
+      byDay.set(t.dueDate, cur);
+    });
+    return [...byDay.entries()].map(([d, v]) => ({ label: d.slice(5).replace('-', '/'), a: Math.round(v.a * 10) / 10, b: Math.round(v.b * 10) / 10 }));
+  }, [room]);
+
+  if (!room || !fairness) return <p className="text-sm text-[var(--muted)]">Loading…</p>;
+
+  const done = room.tasks.filter((t) => t.status === 'done').length;
+  const total = room.tasks.length;
+  const donePct = total ? Math.round((done / total) * 100) : 0;
+  const hours = room.tasks.reduce((s, t) => s + t.estimatedHours, 0);
+  const pendingReview = room.tasks.filter((t) => t.status === 'pending_review').length;
+  const tone = fairness.fairnessScore >= 85 ? 'ok' : fairness.fairnessScore >= 70 ? 'warn' : 'bad';
+  const projects = withLiveProgress(room.tasks, room.projectTitle);
+  const upcoming = [...room.tasks].filter((t) => t.status !== 'done').sort((a, b) => a.dueDate.localeCompare(b.dueDate)).slice(0, 5);
+  const hour = new Date().getHours();
+  const greet = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
+
+  return (
+    <>
+      <PageTitle
+        title={`${greet}, ${user?.firstName || 'there'} 👋`}
+        sub={`Fairness ${fairness.fairnessScore}% · ${fairness.overloadedCount} member${fairness.overloadedCount === 1 ? '' : 's'} overloaded · ${pendingReview} task${pendingReview === 1 ? '' : 's'} awaiting review`}
+        right={<Link href="/dashboard/team" className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[var(--btn)] px-5 text-sm font-semibold text-white hover:bg-[var(--btn-hover)]">Open team balance <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>}
+      />
+
+      <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
+        <KpiCard label="Tasks completed" value={`${done}/${total}`} sub={`${donePct}% of the plan`}><div className="mt-3"><Progress pct={donePct} label="Tasks completed" /></div></KpiCard>
+        <KpiCard label="Planned hours" value={`${hours}h`} sub="Across all members"><div className="mt-2"><Sparkline values={weekly.map((w) => w.a)} color="#818CF8" /></div></KpiCard>
+        <KpiCard label="Fairness score" value={`${fairness.fairnessScore}%`} tone={tone} sub={`Avg utilization ${Math.round(fairness.avgUtilization * 100)}%`} />
+        <KpiCard label="Deadline" value={room.deadline.slice(5).replace('-', '/')} sub={room.projectTitle.split(/[:\u2014-]/)[0].trim()} />
+      </div>
+
+      <div className="mt-4 grid gap-4 lg:grid-cols-3">
+        <Card title="Workload by due date" className="lg:col-span-2" action={<span className="flex items-center gap-3 text-[11px] text-[var(--muted)]"><span className="flex items-center gap-1"><i className="h-2 w-2 rounded-sm bg-[var(--accent)]" />Planned</span><span className="flex items-center gap-1"><i className="h-2 w-2 rounded-sm bg-emerald-400" />Done</span></span>}>
+          <BarChart data={weekly} />
+        </Card>
+        <Card title="Team utilization">
+          <div className="flex items-center gap-4">
+            <Ring pct={donePct} color="#10B981" label="Project completion" />
+            <p className="text-sm text-[var(--muted)]">Project completion<br /><span className="text-xs">{done} of {total} tasks verified</span></p>
+          </div>
+          <ul className="mt-5 space-y-3">
+            {fairness.members.map((m) => {
+              const pct = Math.round(m.utilization * 100);
+              const color = m.isOverloaded ? '#F43F5E' : m.isApproachingCapacity ? '#F59E0B' : '#10B981';
+              return (<li key={m.memberId}><div className="mb-1 flex justify-between text-xs"><span className="font-semibold text-[var(--fg)]">{m.name.split(' ')[0]}</span><span className="tabular-nums text-[var(--muted)]">{m.assignedHours}/{m.weeklyFreeHours}h · {pct}%</span></div><Progress pct={Math.min(pct, 100)} color={color} label={`${m.name} utilization`} /></li>);
+            })}
+          </ul>
+        </Card>
+      </div>
+
+      <div className="mt-4 grid gap-4 lg:grid-cols-3">
+        <Card title="Task list" className="lg:col-span-2" action={<Link href="/dashboard/tasks" className="text-xs font-semibold text-[var(--accent-text)] hover:underline">View all</Link>}>
+          <ul className="divide-y divide-[var(--border-hairline)]">
+            {upcoming.map((t) => (
+              <li key={t.id} className="py-3">
+                <div className="flex items-center gap-3">
+                  <Avatar member={room.members.find((m) => m.id === t.assigneeId)} />
+                  <div className="min-w-0 flex-1"><p className="truncate text-sm font-semibold text-[var(--fg)]">{t.title}</p><p className="text-xs text-[var(--muted)]">{t.estimatedHours}h · due {t.dueDate.slice(5)}</p></div>
+                  <StatusBadge status={t.status} />
+                </div>
+                <div className="mt-2 pl-10"><Progress pct={taskPct(t.status)} label={`${t.title} progress`} /></div>
+              </li>
+            ))}
+          </ul>
+        </Card>
+        <div className="space-y-4">
+          <Card title="Projects" action={<Link href="/dashboard/projects" className="text-xs font-semibold text-[var(--accent-text)] hover:underline">View all</Link>}>
+            <ul className="space-y-4">
+              {projects.map((p) => (
+                <li key={p.id}><Link href={`/dashboard/projects/${p.id}`} className="block rounded-xl hover:bg-[var(--sunken)]">
+                  <div className="flex items-center justify-between text-sm"><span className="flex items-center gap-2 font-semibold text-[var(--fg)]"><i className="h-2.5 w-2.5 rounded-full" style={{ background: p.color }} />{p.name}</span><span className="tabular-nums text-xs text-[var(--muted)]">{p.progress}%</span></div>
+                  <div className="mt-2"><Progress pct={p.progress} color={p.color} label={`${p.name} progress`} /></div>
+                </Link></li>
+              ))}
+            </ul>
+          </Card>
+        </div>
+      </div>
+
+      <div className="mt-4 grid gap-4 lg:grid-cols-3">
+        <Card title="Project files · CampusPulse" className="lg:col-span-2"><FileList files={PROJECTS[0].files} /></Card>
+        {user?.plan === 'free' ? (
+          <section className="rounded-3xl bg-gradient-to-br from-indigo-600 to-violet-700 p-6 text-white">
+            <Crown className="h-7 w-7 text-amber-300" aria-hidden="true" />
+            <h2 className="mt-3 font-display text-xl font-extrabold tracking-[-0.03em]">Upgrade your plan</h2>
+            <p className="mt-2 text-sm text-white/80">You&rsquo;re on Free: 1 room, 4 members, 3 AI rebalances a month. Standard unlocks voice onboarding, unlimited rebalances and 25 GB of synced files.</p>
+            <Link href="/dashboard/billing" className="mt-4 inline-flex min-h-[44px] items-center rounded-full bg-white px-5 text-sm font-bold text-indigo-700 hover:bg-indigo-50">Compare plans</Link>
+          </section>
+        ) : null}
+      </div>
+    </>
+  );
+}

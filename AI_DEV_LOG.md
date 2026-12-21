@@ -198,4 +198,37 @@
   * Confirmed `.env`, `my-team/`, and OS metadata remain excluded via `.gitignore`.
   * Pushed `5439002..bcd4d2c main -> main` to `https://github.com/ahamviraj/EquiTask.git`, triggering Vercel's automated production build & deployment.
 
+---
+
+## Entry 20 — Backfill of Unlogged Git Hygiene & Repo Cleanup Chat Turns (`2026-12-21 06:18 IST`)
+* **User Prompt / Intent:** Audited this conversation for any unlogged interactions and backfilled two `2026-12-19` Git hygiene actions that were not yet recorded in `AI_DEV_LOG.md`:
+  1. **`2026-12-19 19:31 IST` — `.gitignore` Path Fix & Assets/Subagents Push (`fdc75fc`):** Caught that `.gitignore` referenced `my-team/viraj/devInfo.txt` and `my-team/viraj/TEAM_PROFILE.md` while the actual private files lived at `my-team/devInfo.txt`, `my-team/TEAM_PROFILE.md`, and `my-team/AKIHSNAV.png`. With user confirmation, updated `.gitignore` to exclude those exact paths and committed/pushed 16 files (`assets/`, `ui-inspiration.html`, `my-team/subagents/`, `.gitignore`, `AI_DEV_LOG.md`) to `origin/main`.
+  2. **`2026-12-19 19:34 IST` — Untrack `pre-start/` from GitHub (`2d8eaa4`):** Removed `pre-start/` (`ATLAS_SLIDES.pdf`, `README.md`, `banner.webp`, `banner2.webp`, `problem_statement.pdf`) from Git index tracking via `git rm -r --cached pre-start` and pushed to `origin/main` while preserving the local `pre-start/` directory on disk.
+* **Verification Check:** Confirmed all other turns in this chat (`4a8fecf` / `a3afdf3` in Entry 9, `63f6910` in Entry 14, and `5439002` in Entry 17) were already logged.
+
+---
+
+## Entry 21 — External Claude Web Redesign & Multi-Page Architecture Session (`chat_with_claude.md`) (`2026-12-21 06:20 IST`)
+* **User Prompt / Intent:** Imported and logged the 4-iteration external design & code session conducted with Claude Free Web (documented in `chat_with_claude.md`, packaged in `ATLAS-redesign.zip`).
+* **Iteration Summary:**
+  1. **Ink + Lime Landing & Workspace Redesign:** Switched accent from terracotta to ink black + lime (`#D4F25A`) on warm off-white, inspired by Abdullah, Notion, Congrue, and Plastic references (hero preview, keyword strip, dark `By Hand ↔ With EquiTask AI` section, inputs → AI → outputs diagram, how-it-works cards, lime feature grid, giant wordmark CTA). Typecheck passed and browser checked on desktop/phone; `next build` skipped in sandbox (no Google Fonts access).
+  2. **Responsive Onboarding Form & Animations:** Converted onboarding modal to a two-column desktop layout (voice/brief/dates left, Team Capacity + Generate right) with wider Role/Name inputs, slide/fade transitions across modal, columns, team members, error banner, workspace views, and chat, plus `useReducedMotion()` support. Verified at `1600×960` and `390px` with typecheck passing.
+  3. **Enhancement Checklist v1:** Added left/right split navbar with Privacy Policy, Cookie Consent banner (`Accept all` / `Necessary only` / `Customize`), dot-and-ring custom cursor, blur-to-visible scroll reveals, 4-step `DemoTour.tsx`, Join Today + platform tiles, floating accessibility panel (light/dark filter, text size, high contrast, spacing, cursor), language selector (EN/HI/ES/FR), Help Desk (local + GitHub issue link), illustrative world map, FAQ accordion, browser-only newsletter, and 6-column footer; disabled Next.js dev badge in `next.config.ts`. Hit Claude free usage limit during final dark-mode check.
+  4. **Multi-Page Dark-Default Architecture:** Rebuilt as a multi-route Next.js App Router app with Dark Mode default, animated grid background, 3-state SVG cursor (`pointer`/`hand`/`text`), cogwheel-and-wrench accessibility icon, `/assets` branding (ATLAS hackathon text removed), hero demo video placeholder, animated `User needs → AI ← Balances` diagram, server-network world map, fictional partner brands (`GUGLE`, `Microwshoft`, `Appel`, `Amazoon`, `Metta`, `Netflicks`), fake OS download buttons, `/login` demo panel (`demo@equitask.example` / `demo1234`), full-screen 3-step onboarding (replacing the old `VoiceOnboarding` component; `/api/parse-voice` left unused), redesigned dashboard (left nav + mobile bottom tabs, analytics charts/rings, task/project lists, simulated file sync, autosaving notes, team fairness/rebalance/leaderboard/chat), `/pricing` (Free / Standard / Pro + demo upgrade), and `/features`, `/download`, `/privacy`, `/terms`.
+* **Verification & Caveats Noted:** Typecheck, build (with stubbed Google Fonts in sandbox), and local `200` route checks passed; visuals, mobile touch targets, and accessibility were not browser-verified in the sandbox and require local `npm install && npm run dev` inspection.
+
+---
+
+## Entry 22 — Frontend Replacement (`ATLAS-redesign`) & GitHub Push (`2026-12-21 06:29 IST`)
+* **User Prompt / Intent:** Replaced the root frontend with the multi-page `ATLAS-redesign` implementation without modifying `ATLAS-redesign/` itself, verified the build/types/tests, logged the work, and pushed to `ahamviraj/EquiTask`.
+* **Files Replaced & Audited:**
+  * Copied `ATLAS-redesign/src/*` → `src/` (multi-page App Router routes `/`, `/dashboard/*`, `/login`, `/onboarding`, `/pricing`, `/features`, `/download`, `/privacy`, `/terms`; `chrome/`, `dashboard/`, `landing/`, `site/`, and `ui/` components; `lib/` helpers), `ATLAS-redesign/public/*` → `public/`, and `ATLAS-redesign/next.config.ts` → `next.config.ts` (`devIndicators: false`).
+  * Included `chat_with_claude.md`, `docs/`, `inspirations/` (replacing deleted `assets/inspirations/`), `.gitignore` (excluding `ATLAS-redesign/`), and `AI_DEV_LOG.md` (Entries 20–22).
+* **Verification Check:**
+  * `npx tsc --noEmit`: Passed (`0` errors).
+  * `npm run build`: Passed (`next build` succeeded, `20/20` static pages generated).
+  * `npm test`: `14/14` core engine and API route tests (`tests/fairness.test.ts`, `tests/sprint2.test.ts`) passed; `8` legacy Warm Studio Light assertions in `tests/design-tokens.test.ts` and `tests/landing-components.test.ts` fail as expected because they target the superseded terracotta design tokens.
+
+
+
 

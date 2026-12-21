@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import {
   AlertCircle,
   Calendar,
@@ -572,7 +573,7 @@ export default function VoiceOnboarding({
   };
 
   return (
-    <div className="w-full max-w-4xl mx-auto bg-white border border-[rgba(17,19,21,0.10)] rounded-2xl shadow-sm p-5 sm:p-6 text-[#111315]">
+    <div className="w-full mx-auto bg-white border border-[rgba(17,19,21,0.10)] rounded-3xl shadow-xl p-5 sm:p-8 text-[#111315]">
       {/* Header */}
       <div className="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-[rgba(17,19,21,0.08)]">
         <div>
@@ -586,7 +587,7 @@ export default function VoiceOnboarding({
               </span>
             )}
             {aiSource === 'gemini' && (
-              <span className="inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-full bg-[#FFF0EB] text-[#B83B0E] border border-[#D94814]/25">
+              <span className="inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-full bg-[#F0FAC8] text-[#4A5E00] border border-[#9DBE16]/25">
                 <Sparkles className="w-3.5 h-3.5" />
                 Gemini AI
               </span>
@@ -615,8 +616,16 @@ export default function VoiceOnboarding({
         )}
       </div>
 
+      {/* Structured Editable Form */}
+      <form onSubmit={handleGeneratePlan} className="mt-6 grid gap-8 lg:grid-cols-12">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
+          className="space-y-5 lg:col-span-5"
+        >
       {/* Voice Capture + Sample Script Section */}
-      <div className="mt-5 rounded-2xl border border-[rgba(17,19,21,0.10)] bg-[#F7F6F2]/70 p-4 sm:p-5">
+      <div className="rounded-3xl border border-[rgba(17,19,21,0.10)] bg-[#F7F6F2]/70 p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
           <div className="flex items-center gap-2">
             {micStatus === 'listening' && (
@@ -644,7 +653,7 @@ export default function VoiceOnboarding({
               type="button"
               onClick={handleTrySampleScript}
               disabled={isParsing || isGenerating}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-semibold rounded-xl bg-[#111315] hover:bg-[#B83B0E] text-white shadow-sm disabled:opacity-60 transition-colors"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-semibold rounded-xl bg-[#111315] hover:bg-[#111315] text-[#D4F25A] shadow-sm disabled:opacity-60 transition-colors"
             >
               {isParsing ? (
                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -691,7 +700,7 @@ export default function VoiceOnboarding({
             setTranscript(e.target.value);
           }}
           placeholder="Click 'Try Sample Voice Script' for a 1-click demo, use your mic, or type your team & project brief here..."
-          className="w-full rounded-xl border border-[rgba(17,19,21,0.10)] bg-white px-3.5 py-2.5 text-sm text-[#111315] placeholder:text-[#52525B] focus:outline-none focus:ring-2 focus:ring-[#D94814]/40"
+          className="w-full rounded-xl border border-[rgba(17,19,21,0.10)] bg-white px-3.5 py-2.5 text-sm text-[#111315] placeholder:text-[#52525B] focus:outline-none focus:ring-2 focus:ring-[#9DBE16]/40"
         />
 
         <div className="mt-3 flex justify-end">
@@ -699,7 +708,7 @@ export default function VoiceOnboarding({
             type="button"
             onClick={() => runParseVoice(transcript)}
             disabled={isParsing || isGenerating || !transcript.trim()}
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold rounded-xl bg-[#FFF0EB] text-[#B83B0E] border border-[#D94814]/25 hover:bg-[#FFF0EB]/80 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold rounded-xl bg-[#F0FAC8] text-[#4A5E00] border border-[#9DBE16]/25 hover:bg-[#F0FAC8]/80 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
           >
             {isParsing ? (
               <Loader2 className="w-4 h-4 animate-spin" />
@@ -712,18 +721,23 @@ export default function VoiceOnboarding({
       </div>
 
       {/* Error Alert */}
+      <AnimatePresence>
       {errorMessage && (
-        <div
+        <motion.div
+          initial={{ opacity: 0, y: -10, height: 0 }}
+          animate={{ opacity: 1, y: 0, height: 'auto' }}
+          exit={{ opacity: 0, y: -10, height: 0 }}
           role="alert"
-          className="mt-4 flex items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800"
+          className="overflow-hidden mt-4 flex items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800"
         >
           <AlertCircle className="w-4 h-4 mt-0.5 shrink-0 text-rose-600" />
           <span>{errorMessage}</span>
-        </div>
+        </motion.div>
       )}
+      </AnimatePresence>
 
-      {/* Structured Editable Form */}
-      <form onSubmit={handleGeneratePlan} className="mt-6 space-y-5">
+
+
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="sm:col-span-2">
             <label
@@ -739,7 +753,7 @@ export default function VoiceOnboarding({
               value={projectTitle}
               onChange={(e) => setProjectTitle(e.target.value)}
               placeholder="e.g. EcoTrack — Campus Recycling & Smart Bin Finder"
-              className="w-full rounded-xl border border-[rgba(17,19,21,0.10)] bg-white px-3.5 py-2.5 text-sm text-[#111315] placeholder:text-[#52525B] focus:outline-none focus:ring-2 focus:ring-[#D94814]/40"
+              className="w-full rounded-xl border border-[rgba(17,19,21,0.10)] bg-white px-3.5 py-2.5 text-sm text-[#111315] placeholder:text-[#52525B] focus:outline-none focus:ring-2 focus:ring-[#9DBE16]/40"
             />
           </div>
 
@@ -756,7 +770,7 @@ export default function VoiceOnboarding({
               value={projectBrief}
               onChange={(e) => setProjectBrief(e.target.value)}
               placeholder="Summarize core features, target users, and hackathon deliverables..."
-              className="w-full rounded-xl border border-[rgba(17,19,21,0.10)] bg-white px-3.5 py-2.5 text-sm text-[#111315] placeholder:text-[#52525B] focus:outline-none focus:ring-2 focus:ring-[#D94814]/40"
+              className="w-full rounded-xl border border-[rgba(17,19,21,0.10)] bg-white px-3.5 py-2.5 text-sm text-[#111315] placeholder:text-[#52525B] focus:outline-none focus:ring-2 focus:ring-[#9DBE16]/40"
             />
           </div>
 
@@ -773,7 +787,7 @@ export default function VoiceOnboarding({
               type="date"
               value={beginDate}
               onChange={(e) => setBeginDate(e.target.value)}
-              className="w-full rounded-xl border border-[rgba(17,19,21,0.10)] bg-white px-3.5 py-2.5 text-sm tabular-nums text-[#111315] focus:outline-none focus:ring-2 focus:ring-[#D94814]/40"
+              className="w-full rounded-xl border border-[rgba(17,19,21,0.10)] bg-white px-3.5 py-2.5 text-sm tabular-nums text-[#111315] focus:outline-none focus:ring-2 focus:ring-[#9DBE16]/40"
             />
           </div>
 
@@ -790,16 +804,25 @@ export default function VoiceOnboarding({
               type="date"
               value={deadline}
               onChange={(e) => setDeadline(e.target.value)}
-              className="w-full rounded-xl border border-[rgba(17,19,21,0.10)] bg-white px-3.5 py-2.5 text-sm tabular-nums text-[#111315] focus:outline-none focus:ring-2 focus:ring-[#D94814]/40"
+              className="w-full rounded-xl border border-[rgba(17,19,21,0.10)] bg-white px-3.5 py-2.5 text-sm tabular-nums text-[#111315] focus:outline-none focus:ring-2 focus:ring-[#9DBE16]/40"
             />
           </div>
         </div>
 
+
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+          className="space-y-5 lg:col-span-7"
+        >
         {/* Team Members Section */}
-        <div className="pt-2">
+        <div>
           <div className="flex items-center justify-between gap-2 mb-3">
             <div className="flex items-center gap-2">
-              <Users className="w-4 h-4 text-[#B83B0E]" />
+              <Users className="w-4 h-4 text-[#4A5E00]" />
               <h3 className="font-display text-sm font-bold text-[#111315]">
                 Team Capacity ({members.length} members)
               </h3>
@@ -815,13 +838,19 @@ export default function VoiceOnboarding({
           </div>
 
           <div className="space-y-3">
+            <AnimatePresence initial={false}>
             {members.map((member, index) => (
-              <div
+              <motion.div
+                layout
                 key={member.id}
-                className="rounded-2xl border border-[rgba(17,19,21,0.10)] bg-[#F7F6F2]/60 p-3.5 space-y-3"
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, x: -24, scale: 0.97 }}
+                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                className="rounded-3xl border border-[rgba(17,19,21,0.10)] bg-[#F7F6F2]/60 p-3.5 space-y-3"
               >
                 <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
-                  <div className="sm:col-span-4">
+                  <div className="sm:col-span-3">
                     <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#52525B] mb-1">
                       Name
                     </label>
@@ -831,11 +860,11 @@ export default function VoiceOnboarding({
                       value={member.name}
                       onChange={(e) => updateMember(member.id, 'name', e.target.value)}
                       placeholder={`Member ${index + 1}`}
-                      className="w-full rounded-xl border border-[rgba(17,19,21,0.10)] bg-white px-3 py-2 text-sm text-[#111315] focus:outline-none focus:ring-2 focus:ring-[#D94814]/40"
+                      className="w-full rounded-xl border border-[rgba(17,19,21,0.10)] bg-white px-3 py-2 text-sm text-[#111315] focus:outline-none focus:ring-2 focus:ring-[#9DBE16]/40"
                     />
                   </div>
 
-                  <div className="sm:col-span-2">
+                  <div className="sm:col-span-3">
                     <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#52525B] mb-1">
                       Role
                     </label>
@@ -848,7 +877,7 @@ export default function VoiceOnboarding({
                           e.target.value === 'leader' ? 'leader' : 'member'
                         )
                       }
-                      className="w-full rounded-xl border border-[rgba(17,19,21,0.10)] bg-white px-2.5 py-2 text-sm text-[#111315] focus:outline-none focus:ring-2 focus:ring-[#D94814]/40"
+                      className="w-full rounded-xl border border-[rgba(17,19,21,0.10)] bg-white px-2.5 py-2 text-sm text-[#111315] focus:outline-none focus:ring-2 focus:ring-[#9DBE16]/40"
                     >
                       <option value="leader">Leader</option>
                       <option value="member">Member</option>
@@ -864,7 +893,7 @@ export default function VoiceOnboarding({
                       value={member.designation}
                       onChange={(e) => updateMember(member.id, 'designation', e.target.value)}
                       placeholder="e.g. Frontend & UI"
-                      className="w-full rounded-xl border border-[rgba(17,19,21,0.10)] bg-white px-3 py-2 text-sm text-[#111315] focus:outline-none focus:ring-2 focus:ring-[#D94814]/40"
+                      className="w-full rounded-xl border border-[rgba(17,19,21,0.10)] bg-white px-3 py-2 text-sm text-[#111315] focus:outline-none focus:ring-2 focus:ring-[#9DBE16]/40"
                     />
                   </div>
 
@@ -886,7 +915,7 @@ export default function VoiceOnboarding({
                           Number.isFinite(parsed) && parsed >= 0 ? parsed : 0
                         );
                       }}
-                      className="w-full rounded-xl border border-[rgba(17,19,21,0.10)] bg-white px-3 py-2 text-sm tabular-nums text-[#111315] focus:outline-none focus:ring-2 focus:ring-[#D94814]/40"
+                      className="w-full rounded-xl border border-[rgba(17,19,21,0.10)] bg-white px-3 py-2 text-sm tabular-nums text-[#111315] focus:outline-none focus:ring-2 focus:ring-[#9DBE16]/40"
                     />
                   </div>
 
@@ -926,10 +955,12 @@ export default function VoiceOnboarding({
                     );
                   })}
                 </div>
-              </div>
+              </motion.div>
             ))}
+            </AnimatePresence>
           </div>
         </div>
+
 
         {/* Footer CTA */}
         <div className="pt-4 border-t border-[rgba(17,19,21,0.08)] flex flex-wrap items-center justify-between gap-3">
@@ -950,7 +981,7 @@ export default function VoiceOnboarding({
           <button
             type="submit"
             disabled={isGenerating || isParsing}
-            className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold bg-[#B83B0E] hover:bg-[#9E320C] text-white rounded-xl shadow-sm disabled:opacity-60 transition-colors"
+            className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold bg-[#111315] hover:bg-[#2B2F33] text-[#D4F25A] rounded-xl shadow-sm disabled:opacity-60 transition-colors"
           >
             {isGenerating ? (
               <>
@@ -965,6 +996,8 @@ export default function VoiceOnboarding({
             )}
           </button>
         </div>
+
+        </motion.div>
       </form>
     </div>
   );

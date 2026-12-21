@@ -1,77 +1,59 @@
 'use client';
 
 import { motion, useReducedMotion } from 'motion/react';
+import { Mic, Scale, Target } from 'lucide-react';
 
-interface FeatureStep {
-  code: string;
-  title: string;
-  description: string;
-}
-
-const FEATURE_STEPS: readonly FeatureStep[] = [
+const STEPS = [
   {
-    code: '01 · VOICE / BRIEF',
-    title: 'Capture team & hours in 30 seconds',
+    icon: Mic,
+    title: 'Say it, don’t type it',
     description:
-      'Speak or paste your capstone brief and member availability. EquiTask extracts roles, weekly hour caps, and deliverables automatically.',
+      'Speak your brief, deadline and weekly free hours. EquiTask extracts roles, hour caps and deliverables.',
   },
   {
-    code: '02 · AI FAIRNESS ENGINE',
-    title: 'Spot overload before burnout hits',
+    icon: Scale,
+    title: 'Spot overload early',
     description:
-      'Real-time utilization telemetry flags anyone above 100% capacity and proposes one-click task swaps that lift team fairness.',
+      'Live utilization flags anyone above 100% and proposes a one-click swap that lifts team fairness.',
   },
   {
-    code: '03 · FOCUS MODE',
-    title: 'Ship one calm task at a time',
+    icon: Target,
+    title: 'Ship one task at a time',
     description:
-      'Each student gets a distraction-free Focus Queue with built-in timer, blocker handoff, and instant room sync via 6-char code.',
+      'Each student sees a single priority task. Stuck? Request a swap and the AI rebalances the rest.',
   },
-];
+] as const;
 
 export default function FeatureSteps() {
-  const prefersReducedMotion = useReducedMotion();
-
+  const reduce = useReducedMotion();
   return (
-    <section aria-labelledby="feature-steps-heading" className="mx-auto max-w-5xl px-4 pb-16 sm:px-6">
-      <div className="mb-8 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#B83B0E]">
-            How EquiTask Works
-          </p>
-          <h2
-            id="feature-steps-heading"
-            className="mt-1 font-display text-2xl font-bold tracking-tight text-[#111315] sm:text-3xl"
-          >
-            From chaotic group chat to fair execution
-          </h2>
-        </div>
-      </div>
-
-      <div className="grid gap-4 md:grid-cols-3">
-        {FEATURE_STEPS.map((step, index) => (
+    <section aria-labelledby="steps-heading" className="mx-auto max-w-6xl px-4 pb-24 sm:px-6">
+      <h2
+        id="steps-heading"
+        className="text-center font-display text-4xl font-extrabold tracking-[-0.05em] text-[var(--fg)] sm:text-5xl"
+      >
+        How it works
+      </h2>
+      <div className="mt-12 grid gap-4 md:grid-cols-3">
+        {STEPS.map(({ icon: Icon, title, description }, i) => (
           <motion.article
-            key={step.code}
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
-            whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={
-              prefersReducedMotion
-                ? { duration: 0 }
-                : { duration: 0.45, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }
-            }
-            className="flex flex-col justify-between rounded-2xl border border-[var(--border-hairline)] bg-white p-6 shadow-sm transition-shadow hover:shadow-md"
+            data-keep
+            key={title}
+            initial={reduce ? false : { opacity: 0, y: 24 }}
+            whileInView={reduce ? undefined : { opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.5, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
+            className="group relative flex min-h-[320px] flex-col justify-between overflow-hidden rounded-3xl bg-[var(--btn)] p-7 text-white"
           >
+            <span className="font-display text-8xl font-extrabold leading-none tracking-[-0.06em] text-white/[0.06] transition-colors group-hover:text-[var(--accent-text)]/25">
+              0{i + 1}
+            </span>
             <div>
-              <span className="inline-flex rounded-full border border-[#D94814]/20 bg-[#FFF0EB] px-3 py-1 font-mono text-[11px] font-semibold tracking-tight text-[#B83B0E]">
-                {step.code}
+              <span className="mb-5 flex h-11 w-11 items-center justify-center rounded-full bg-[var(--accent)] text-white">
+                <Icon className="h-5 w-5" aria-hidden="true" />
               </span>
-              <h3 className="mt-4 font-display text-lg font-bold tracking-tight text-[#111315]">
-                {step.title}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#52525B]">
-                {step.description}
-              </p>
+              <h3 className="font-display text-2xl font-bold tracking-[-0.03em]">{title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-white/60">{description}</p>
             </div>
           </motion.article>
         ))}
