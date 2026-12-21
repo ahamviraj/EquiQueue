@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useMemo } from 'react';
-import { ArrowRight, Crown } from 'lucide-react';
+import { ArrowRight, GraduationCap } from 'lucide-react';
 import { useRoom } from '@/lib/useRoom';
 import { useUser } from '@/lib/session';
 import { PROJECTS } from '@/lib/projects-data';
@@ -10,7 +10,7 @@ import { BarChart, Progress, Ring, Sparkline } from '@/components/dashboard/Char
 import { Avatar, Card, FileList, KpiCard, PageTitle, StatusBadge, taskPct, withLiveProgress } from '@/components/dashboard/parts';
 
 export default function OverviewPage() {
-  const { room, fairness } = useRoom();
+  const { room, fairness, activeMember } = useRoom();
   const user = useUser();
 
   const weekly = useMemo(() => {
@@ -27,7 +27,7 @@ export default function OverviewPage() {
 
   if (!room || !fairness) return <p className="text-sm text-[var(--muted)]">Loading…</p>;
 
-  const done = room.tasks.filter((t) => t.status === 'done').length;
+  const done = room.tasks.filter((t) => t.status === 'done' && !t.deferred).length;
   const total = room.tasks.length;
   const donePct = total ? Math.round((done / total) * 100) : 0;
   const hours = room.tasks.reduce((s, t) => s + t.estimatedHours, 0);
@@ -41,7 +41,7 @@ export default function OverviewPage() {
   return (
     <>
       <PageTitle
-        title={`${greet}, ${user?.firstName || 'there'} 👋`}
+        title={`${greet}, ${activeMember?.name?.split(' ')[0] ?? user?.firstName ?? 'there'} 👋`}
         sub={`Fairness ${fairness.fairnessScore}% · ${fairness.overloadedCount} member${fairness.overloadedCount === 1 ? '' : 's'} overloaded · ${pendingReview} task${pendingReview === 1 ? '' : 's'} awaiting review`}
         right={<Link href="/dashboard/team" className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[var(--btn)] px-5 text-sm font-semibold text-white hover:bg-[var(--btn-hover)]">Open team balance <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>}
       />
@@ -103,14 +103,15 @@ export default function OverviewPage() {
 
       <div className="mt-4 grid gap-4 lg:grid-cols-3">
         <Card title="Project files · CampusPulse" className="lg:col-span-2"><FileList files={PROJECTS[0].files} /></Card>
-        {user?.plan === 'free' ? (
-          <section className="rounded-3xl bg-gradient-to-br from-indigo-600 to-violet-700 p-6 text-white">
-            <Crown className="h-7 w-7 text-amber-300" aria-hidden="true" />
-            <h2 className="mt-3 font-display text-xl font-extrabold tracking-[-0.03em]">Upgrade your plan</h2>
-            <p className="mt-2 text-sm text-white/80">You&rsquo;re on Free: 1 room, 4 members, 3 AI rebalances a month. Standard unlocks voice onboarding, unlimited rebalances and 25 GB of synced files.</p>
-            <Link href="/dashboard/billing" className="mt-4 inline-flex min-h-[44px] items-center rounded-full bg-white px-5 text-sm font-bold text-indigo-700 hover:bg-indigo-50">Compare plans</Link>
-          </section>
-        ) : null}
+        <section className="rounded-3xl border border-emerald-400/30 bg-gradient-to-br from-emerald-500/15 to-[var(--card)] p-6">
+          <GraduationCap className="h-7 w-7 text-emerald-300" aria-hidden="true" />
+          <h2 className="mt-3 font-display text-xl font-extrabold tracking-[-0.03em] text-[var(--fg)]">100% Free for Students</h2>
+          <p className="mt-2 text-sm text-[var(--muted)]">Grade 11–12 and university teams get full AI workload balancing, Scope-Shield, and verified contribution receipts upon showing a valid Student ID.</p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <Link href="/dashboard/team" className="inline-flex min-h-[44px] items-center rounded-full bg-[var(--btn)] px-5 text-sm font-bold text-white hover:bg-[var(--btn-hover)]">Open team balance</Link>
+            <Link href="/pricing" className="inline-flex min-h-[44px] items-center rounded-full border border-[var(--border-hairline)] px-4 text-sm font-semibold text-[var(--fg)] hover:border-[var(--accent)]">Student ID policy</Link>
+          </div>
+        </section>
       </div>
     </>
   );

@@ -48,7 +48,7 @@ export function Avatar({ member, size = 28 }: { member?: TeamMember; size?: numb
 
 /** Projects with live progress for the active room. */
 export function withLiveProgress(tasks: TaskItem[], title?: string): Project[] {
-  const done = tasks.filter((t) => t.status === 'done').length;
+  const done = tasks.filter((t) => t.status === 'done' && !t.deferred).length;
   const pct = tasks.length ? Math.round((done / tasks.length) * 100) : 0;
   return PROJECTS.map((p) => (p.live ? { ...p, progress: pct, name: title?.split(/[:\u2014-]/)[0].trim() || p.name } : p));
 }

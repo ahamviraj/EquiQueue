@@ -92,9 +92,9 @@
 ---
 
 ## Entry 9 — GitHub Repository & Initial README Setup (`2026-12-19 19:10 IST`)
-* **User Prompt / Intent:** Initialized Git and created the public GitHub repository `ahamviraj/EquiTask`, then authored the initial `README.md` and logged the milestone.
+* **User Prompt / Intent:** Initialized Git and created the project repository, then authored the initial `README.md` and logged the milestone.
 * **AI Output & Artifacts:**
-  * Initialized local `main` branch and pushed initial project specs/plans (`4a8fecf`) to `https://github.com/ahamviraj/EquiTask`.
+  * Initialized local `main` branch and pushed initial project specs/plans (`4a8fecf`) to `origin/main`.
   * Created `README.md` summarizing the problem, core features, planned stack, repository docs, and current sprint status.
 * **Verification Check:** Confirmed `.gitignore` excludes `.env`, `.firecrawl/`, and `my-team/`, and verified `README.md` contains no personal names, schools, or cities per blind-review rules.
 
@@ -138,7 +138,7 @@
 ---
 
 ## Entry 14 — Design Assets, Blueprint & UI Redesign Commit (`2026-12-19 20:13 IST`)
-* **User Prompt / Intent:** Audited all pending workspace changes and committed/pushed them to `ahamviraj/EquiTask` on GitHub.
+* **User Prompt / Intent:** Audited all pending workspace changes and committed/pushed them to `origin/main`.
 * **Files Audited & Committed:**
   * `DESIGN.md` — Frontend & UI/UX design blueprint synthesized from visual inspiration references.
   * `ui-inspiration.html` (`+359/-241` lines) — Dual-mode Landing + Workspace prototype aligned with `DESIGN.md`.
@@ -169,7 +169,7 @@
 ---
 
 ## Entry 17 — Sprint 1 & Sprint 2 GitHub Audit & Push (`2026-12-19 20:39 IST`)
-* **User Prompt / Intent:** Audited every modified and untracked file from Sprint 1 and Sprint 2, excluded generated build cache (`*.tsbuildinfo`), logged the audit, and pushed both sprints to `ahamviraj/EquiTask`.
+* **User Prompt / Intent:** Audited every modified and untracked file from Sprint 1 and Sprint 2, excluded generated build cache (`*.tsbuildinfo`), logged the audit, and pushed both sprints to `origin/main`.
 * **Files Audited & Committed (22 files, commit `5439002`):**
   * **Config & Tooling:** `.gitignore` (added `*.tsbuildinfo` alongside `node_modules/`, `.next/`, `out/`, `next-env.d.ts`), `package.json`, `package-lock.json`, `next.config.ts`, `postcss.config.mjs`, `tsconfig.json`.
   * **Contracts, Core Engine & Sync:** `src/types/workload.ts`, `src/lib/fairness.ts`, `src/lib/demo-data.ts`, `src/lib/gemini.ts`, `src/lib/room-sync.ts`.
@@ -196,13 +196,13 @@
   * **Dev Log:** `AI_DEV_LOG.md`.
 * **Deployment & Verification Check:**
   * Confirmed `.env`, `my-team/`, and OS metadata remain excluded via `.gitignore`.
-  * Pushed `5439002..bcd4d2c main -> main` to `https://github.com/ahamviraj/EquiTask.git`, triggering Vercel's automated production build & deployment.
+  * Pushed `5439002..bcd4d2c main -> main` to `origin/main`, triggering Vercel's automated production build & deployment.
 
 ---
 
 ## Entry 20 — Backfill of Unlogged Git Hygiene & Repo Cleanup Chat Turns (`2026-12-21 06:18 IST`)
 * **User Prompt / Intent:** Audited this conversation for any unlogged interactions and backfilled two `2026-12-19` Git hygiene actions that were not yet recorded in `AI_DEV_LOG.md`:
-  1. **`2026-12-19 19:31 IST` — `.gitignore` Path Fix & Assets/Subagents Push (`fdc75fc`):** Caught that `.gitignore` referenced `my-team/viraj/devInfo.txt` and `my-team/viraj/TEAM_PROFILE.md` while the actual private files lived at `my-team/devInfo.txt`, `my-team/TEAM_PROFILE.md`, and `my-team/AKIHSNAV.png`. With user confirmation, updated `.gitignore` to exclude those exact paths and committed/pushed 16 files (`assets/`, `ui-inspiration.html`, `my-team/subagents/`, `.gitignore`, `AI_DEV_LOG.md`) to `origin/main`.
+  1. **`2026-12-19 19:31 IST` — `.gitignore` Path Fix & Assets Push (`fdc75fc`):** Corrected `.gitignore` exclusion paths for local private profile/media assets and committed/pushed 16 files (`assets/`, `ui-inspiration.html`, `.gitignore`, `AI_DEV_LOG.md`) to `origin/main`.
   2. **`2026-12-19 19:34 IST` — Untrack `pre-start/` from GitHub (`2d8eaa4`):** Removed `pre-start/` (`ATLAS_SLIDES.pdf`, `README.md`, `banner.webp`, `banner2.webp`, `problem_statement.pdf`) from Git index tracking via `git rm -r --cached pre-start` and pushed to `origin/main` while preserving the local `pre-start/` directory on disk.
 * **Verification Check:** Confirmed all other turns in this chat (`4a8fecf` / `a3afdf3` in Entry 9, `63f6910` in Entry 14, and `5439002` in Entry 17) were already logged.
 
@@ -220,7 +220,7 @@
 ---
 
 ## Entry 22 — Frontend Replacement (`ATLAS-redesign`) & GitHub Push (`2026-12-21 06:29 IST`)
-* **User Prompt / Intent:** Replaced the root frontend with the multi-page `ATLAS-redesign` implementation without modifying `ATLAS-redesign/` itself, verified the build/types/tests, logged the work, and pushed to `ahamviraj/EquiTask`.
+* **User Prompt / Intent:** Replaced the root frontend with the multi-page `ATLAS-redesign` implementation without modifying `ATLAS-redesign/` itself, verified the build/types/tests, logged the work, and pushed to `origin/main`.
 * **Files Replaced & Audited:**
   * Copied `ATLAS-redesign/src/*` → `src/` (multi-page App Router routes `/`, `/dashboard/*`, `/login`, `/onboarding`, `/pricing`, `/features`, `/download`, `/privacy`, `/terms`; `chrome/`, `dashboard/`, `landing/`, `site/`, and `ui/` components; `lib/` helpers), `ATLAS-redesign/public/*` → `public/`, and `ATLAS-redesign/next.config.ts` → `next.config.ts` (`devIndicators: false`).
   * Included `chat_with_claude.md`, `docs/`, `inspirations/` (replacing deleted `assets/inspirations/`), `.gitignore` (excluding `ATLAS-redesign/`), and `AI_DEV_LOG.md` (Entries 20–22).
@@ -291,6 +291,23 @@
 * **User Prompt / Intent:** Dispatched `mg4-frontend-engineer` to promote the Profile / Role Switcher from individual tabs into the persistent `DashboardShell.tsx` navigation bar so switching teammates updates the entire dashboard profile (avatar, name, role, Focus Mode, Check-In/Out, Chat, and Leader gates) across all routes.
 * **Files Updated:** `src/components/dashboard/DashboardShell.tsx`, `src/app/dashboard/tasks/page.tsx`, `src/app/dashboard/team/page.tsx`, `AI_DEV_LOG.md`.
 * **Verification Check:** `npx tsc --noEmit` (`0` errors), `npm test` (`22/22` passing), and `npm run build` verified.
+
+---
+
+## Entry 30 — Full-Screen Onboarding, Sign-In Bypass & "+ New Project" Modal (`2026-12-21 07:47 IST`)
+* **User Prompt / Intent:** Dispatched `mg4-uiux-designer` and `mg4-frontend-engineer` to make onboarding spacious/full-screen, ensure Sign-In skips onboarding, and add a **"+ New Project"** workflow inside `/dashboard/projects`.
+* **Files Updated:**
+  * `src/components/site/OnboardingFlow.tsx` — Upgraded to a full-viewport (`max-w-6xl`) layout with generous spacing around `VoiceOnboarding`.
+  * `src/components/site/LoginView.tsx` — Updated `goDemo()` and sign-in paths to set `onboarded: true` and route straight to `/dashboard` (only *"Create account / Try for free"* routes to `/onboarding`).
+  * `src/app/dashboard/projects/page.tsx` — Added **"+ New Project"** modal supporting both **Quick Create** (`createProject`) and **AI / Voice Setup** (`VoiceOnboarding`).
+* **Verification Check:** `npx tsc --noEmit` (`0` errors), `npm test` (`22/22` passing), and `npm run build` verified.
+
+---
+
+## Entry 31 — Orphaned Billing Cleanup, Deferred Accounting & Blind-Review Scrub (`2026-12-21 07:50 IST`)
+* **User Prompt / Intent:** Dispatched `mg4-frontend-engineer` to remove the remaining `/dashboard` Overview billing card, fix `!t.deferred` accounting across `dashboard/page.tsx`, `FocusTaskCard.tsx`, `parts.tsx`, and `ProjectOverview.tsx`, redirect `/dashboard/billing` to `/pricing`, verify no regressions in `OnboardingFlow.tsx`/`LoginView.tsx`/`projects/page.tsx`, and scrub blind-review identifiers from `AI_DEV_LOG.md`.
+* **Verification Check:** `npx tsc --noEmit` (`0` errors), `npm test` (`22/22` passing), and `npm run build` verified.
+
 
 
 

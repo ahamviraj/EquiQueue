@@ -285,7 +285,10 @@ interface TaskMatrixProps {
   members: TeamMember[];
 }
 
-function getStatusPill(status: TaskStatus): { label: string; className: string } {
+function getStatusPill(status: TaskStatus, deferred?: boolean): { label: string; className: string } {
+  if (deferred) {
+    return { label: 'Deferred', className: 'bg-slate-500/15 text-slate-300' };
+  }
   switch (status) {
     case 'blocked':
       return { label: 'Swap Requested', className: 'bg-rose-500/15 text-rose-300' };
@@ -323,7 +326,7 @@ export function TaskMatrix({ tasks, members }: TaskMatrixProps) {
         <ul className="mt-3 divide-y divide-[var(--border-hairline)]">
           {tasks.map((task) => {
             const assigneeName = memberNameById.get(task.assigneeId) ?? 'Unassigned';
-            const pill = getStatusPill(task.status);
+            const pill = getStatusPill(task.status, task.deferred);
 
             return (
               <li

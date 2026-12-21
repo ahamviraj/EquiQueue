@@ -29,8 +29,9 @@ export default function LoginView() {
 
   const goDemo = () => {
     setBusy(true);
-    demoLogin();
-    window.setTimeout(() => router.push('/onboarding'), 350);
+    const u = demoLogin();
+    saveUser({ ...u, onboarded: true });
+    window.setTimeout(() => router.push('/dashboard'), 350);
   };
 
   const submit = (e: React.FormEvent) => {

@@ -65,7 +65,7 @@ export default function FocusTaskCard({
   const pendingReviewCount = memberTasks.filter(
     (task) => task.status === 'pending_review'
   ).length;
-  const doneCount = memberTasks.filter((task) => task.status === 'done').length;
+  const doneCount = memberTasks.filter((task) => task.status === 'done' && !task.deferred).length;
 
   const handleRequestSwap = () => {
     if (!priorityTask) return;
