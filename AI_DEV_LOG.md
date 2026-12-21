@@ -420,6 +420,12 @@
   * **Round 2 Faculty Evaluator (`atlas-faculty-judge-v2`):** `89 / 95`.
 * **Deliverables Synced:** `docs/EquiQueue_Problem_Understanding_and_Solution.pdf`, `docs/PITCH_DECK.html`, `docs/PITCH_VIDEO_SCRIPT.md`, `pitch_video/raw/`, `inspirations/ui-inspiration.html`, `.agents/skills/creative-video-director/SKILL.md`, and cleanup of `chat_with_claude.md` / root `ui-inspiration.html`.
 
+---
+
+## Entry 44 — Pitch Video Integration (`2026-12-21 11:54 IST`)
+* **User Prompt / Intent:** Added `pitch_video/pitch-video.mp4` (`17.5 MB`) and wired it to `public/pitch-video.mp4` and `src/components/landing/Hero.tsx` (`DemoVideoPlayer`) so visitors and judges can play the product walkthrough directly on the landing page.
+* **Verification Check:** Verified with `npm run typecheck`, `npm test`, and `npm run build`, then committed and pushed to GitHub.
+
 
 
 

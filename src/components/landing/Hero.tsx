@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowRight, Pause, Play, Sparkles } from 'lucide-react';
+import { ArrowRight, Play, Sparkles, X } from 'lucide-react';
 import { useStartDemo } from '@/components/site/useStartDemo';
 
 const MEMBERS = [
@@ -13,8 +13,8 @@ const MEMBERS = [
   { n: 'Alex', pct: 88, c: '#F59E0B' },
 ];
 
-/** Right-hand demo video placeholder. Swap the poster block for a <video> when a real file exists. */
-function DemoVideoPlaceholder() {
+/** Right-hand demo video player with animated poster preview. */
+function DemoVideoPlayer() {
   const [playing, setPlaying] = useState(false);
   return (
     <figure className="relative mx-auto w-full max-w-xl lg:max-w-none">
@@ -45,20 +45,36 @@ function DemoVideoPlaceholder() {
           </div>
           <AnimatePresence>
             {!playing ? (
-              <motion.button key="play" type="button" onClick={() => setPlaying(true)} exit={{ opacity: 0 }} aria-label="Play demo video (placeholder)" className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#111315]/60 backdrop-blur-[2px]">
+              <motion.button key="play" type="button" onClick={() => setPlaying(true)} exit={{ opacity: 0 }} aria-label="Play EquiQueue pitch video" className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#111315]/60 backdrop-blur-[2px]">
                 <span className="node-glow flex h-16 w-16 items-center justify-center rounded-full bg-[var(--btn)] text-white shadow-xl"><Play className="ml-1 h-7 w-7 fill-current" aria-hidden="true" /></span>
-                <span className="rounded-full bg-black/50 px-3 py-1 text-xs font-semibold text-white">Demo video · 1:30 (placeholder)</span>
+                <span className="rounded-full bg-black/55 px-3 py-1 text-xs font-semibold text-white">Watch pitch video</span>
               </motion.button>
             ) : (
-              <motion.div key="note" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#111315]/85 p-6 text-center">
-                <p className="text-sm font-semibold text-white">Placeholder only. No video file is attached yet.</p>
-                <button type="button" onClick={() => setPlaying(false)} className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/20 px-4 text-sm font-semibold text-white"><Pause className="h-4 w-4" aria-hidden="true" /> Close</button>
+              <motion.div key="video" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="absolute inset-0 bg-black">
+                <video
+                  src="/pitch-video.mp4"
+                  controls
+                  autoPlay
+                  playsInline
+                  preload="metadata"
+                  className="h-full w-full object-contain"
+                >
+                  Your browser does not support embedded video playback.
+                </video>
+                <button
+                  type="button"
+                  onClick={() => setPlaying(false)}
+                  aria-label="Close video player"
+                  className="absolute right-2.5 top-2.5 flex h-9 w-9 items-center justify-center rounded-full bg-black/70 text-white backdrop-blur hover:bg-black"
+                >
+                  <X className="h-4 w-4" aria-hidden="true" />
+                </button>
               </motion.div>
             )}
           </AnimatePresence>
         </div>
       </div>
-      <figcaption className="mt-3 text-center text-xs text-[var(--muted)]">Product walkthrough placeholder</figcaption>
+      <figcaption className="mt-3 text-center text-xs text-[var(--muted)]">EquiQueue product walkthrough</figcaption>
     </figure>
   );
 }
@@ -87,7 +103,7 @@ export default function Hero() {
         </div>
         <p className="mt-4 text-xs text-[var(--muted)]">No card needed. Demo data is sample content.</p>
       </div>
-      <DemoVideoPlaceholder />
+      <DemoVideoPlayer />
     </section>
   );
 }
