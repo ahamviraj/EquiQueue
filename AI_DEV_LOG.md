@@ -308,6 +308,15 @@
 * **User Prompt / Intent:** Dispatched `mg4-frontend-engineer` to remove the remaining `/dashboard` Overview billing card, fix `!t.deferred` accounting across `dashboard/page.tsx`, `FocusTaskCard.tsx`, `parts.tsx`, and `ProjectOverview.tsx`, redirect `/dashboard/billing` to `/pricing`, verify no regressions in `OnboardingFlow.tsx`/`LoginView.tsx`/`projects/page.tsx`, and scrub blind-review identifiers from `AI_DEV_LOG.md`.
 * **Verification Check:** `npx tsc --noEmit` (`0` errors), `npm test` (`22/22` passing), and `npm run build` verified.
 
+---
+
+## Entry 32 — Personalized Role-Scoped Dashboard Overview (`2026-12-21 08:06 IST`)
+* **User Prompt / Intent:** Dispatched `mg4-frontend-engineer` to personalize `src/app/dashboard/page.tsx` based on the active profile selected in the navbar Role Switcher.
+* **Implementation:**
+  * **Leader view (`role === 'leader'`):** Shows the full-project overview (all team tasks, team utilization, total planned/done hours, fairness score, and project deadline).
+  * **Teammate view (`role !== 'leader'`):** Scopes KPIs, `BarChart`, `Ring` capacity/MVP score card, and task list strictly to `activeMember`'s assigned non-deferred tasks (*what has been planned*, *what has been achieved*, *fairness score & personal utilization*, and *their next deadline*).
+* **Verification Check:** `npx tsc --noEmit` (`0` errors), `npm test` (`22/22` passing), and `npm run build` verified.
+
 
 
 
