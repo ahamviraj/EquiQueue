@@ -411,6 +411,15 @@
   * **Live Data & API Validation (`dashboard/page.tsx`, `projects/[id]/page.tsx`, `tasks/page.tsx`, `/api/rebalance/route.ts`, `tests/sprint2.test.ts`):** Wired live `room` fields into Overview and Project Detail, excluded deferred tasks from `TasksPage` completion `%`, and clamped/validated negative `estimatedHours` and task `status` in `/api/rebalance`.
 * **Verification Check:** Verified with `npm run typecheck`, `npm test` (`28/28` passing), and `npm run build` (`21/21` routes), followed by a targeted Playwright smoke test and final `hydratedRef` + `NewFileModal` `z-[90]` fix.
 
+---
+
+## Entry 43 — Judge Re-Scoring & Final Submission Deliverables (`2026-12-21 11:46 IST`)
+* **User Prompt / Intent:** Re-ran both judge subagents (`atlas-ai-judge-v2` and `atlas-faculty-judge-v2`) after the final fixes and committed the remaining pitch, PDF, inspiration, and skill assets to GitHub.
+* **Judge Scores (Commit `76d6448`, excl. 5-pt Video):**
+  * **Round 1 AI & Integrity Judge (`atlas-ai-judge-v2`):** `88 / 95` (`Clear`).
+  * **Round 2 Faculty Evaluator (`atlas-faculty-judge-v2`):** `89 / 95`.
+* **Deliverables Synced:** `docs/EquiQueue_Problem_Understanding_and_Solution.pdf`, `docs/PITCH_DECK.html`, `docs/PITCH_VIDEO_SCRIPT.md`, `pitch_video/raw/`, `inspirations/ui-inspiration.html`, `.agents/skills/creative-video-director/SKILL.md`, and cleanup of `chat_with_claude.md` / root `ui-inspiration.html`.
+
 
 
 

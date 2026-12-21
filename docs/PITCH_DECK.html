@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EquiQueue — Problem Understanding & Solution Deck</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <style>
+        /* Exact EquiQueue Warm Studio Light & Ink-Lime Design System (src/app/globals.css) */
+        :root {
+            --surface-canvas: #F7F6F2;
+            --surface-card: #FFFFFF;
+            --surface-sunken: #F0EFE9;
+            --surface-frame: #E6E5E0;
+            --surface-ink: #111315;
+            --text-primary: #111315;
+            --text-secondary: #52525B;
+            --brand-lime: #D4F25A;
+            --brand-lime-soft: #F0FAC8;
+            --brand-lime-deep: #4A5E00;
+            --semantic-emerald: #10B981;
+            --status-emerald: #047857;
+            --semantic-amber: #F59E0B;
+            --status-amber: #B45309;
+            --semantic-rose: #F43F5E;
+            --status-rose: #BE123C;
+            --border-hairline: rgba(17, 19, 21, 0.12);
+            --grid-line: rgba(17, 19, 21, 0.05);
+            --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+            --font-body: 'Inter', system-ui, sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: #E6E5E0;
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            overflow: hidden;
+            user-select: none;
+        }
+
+        /* 16:9 Presentation Frame */
+        .slide-deck {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            background: var(--surface-canvas);
+        }
+
+        @media (min-width: 769px) {
+            .slide-deck {
+                max-width: calc(100vh * 16 / 9);
+                max-height: calc(100vw * 9 / 16);
+                margin: auto;
+                position: absolute;
+                inset: 0;
+                border: 1px solid var(--border-hairline);
+                box-shadow: 0 24px 60px rgba(17, 19, 21, 0.14);
+            }
+        }
+
+        .slide {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: clamp(32px, 4.5vw, 64px);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            transform: translateY(8px);
+            background-color: var(--surface-canvas);
+            background-image:
+                linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+            background-size: 40px 40px;
+            overflow: hidden;
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .slide-content {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: clamp(14px, 2vh, 22px);
+        }
+
+        /* Editorial Kicker */
+        .kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: var(--font-mono);
+            font-size: clamp(11px, 1vw, 12px);
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--brand-lime-deep);
+            background: var(--brand-lime-soft);
+            border: 1px solid rgba(74, 94, 0, 0.22);
+            padding: 5px 12px;
+            border-radius: 999px;
+            width: fit-content;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-display);
+            letter-spacing: -0.025em;
+            color: var(--text-primary);
+        }
+
+        .hero-title {
+            font-size: clamp(42px, 5.8vw, 72px);
+            font-weight: 800;
+            line-height: 1.04;
+            color: var(--surface-ink);
+        }
+
+        .highlight-lime {
+            background: var(--brand-lime);
+            padding: 0 8px;
+            border-radius: 8px;
+            display: inline-block;
+        }
+
+        .slide-heading {
+            font-size: clamp(24px, 3.2vw, 42px);
+            font-weight: 800;
+            line-height: 1.14;
+            color: var(--surface-ink);
+        }
+
+        .slide-sub {
+            font-size: clamp(14px, 1.45vw, 18px);
+            color: var(--text-secondary);
+            line-height: 1.55;
+            max-width: 76ch;
+        }
+
+        /* Grid Helpers */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: clamp(14px, 1.8vw, 22px);
+            align-items: stretch;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: clamp(12px, 1.5vw, 18px);
+        }
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: clamp(12px, 1.4vw, 18px);
+        }
+
+        /* Clean Studio Cards */
+        .card {
+            background: var(--surface-card);
+            border: 1px solid var(--border-hairline);
+            border-radius: 16px;
+            padding: clamp(16px, 1.8vw, 24px);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            box-shadow: 0 2px 10px rgba(17, 19, 21, 0.03);
+        }
+        .card-ink {
+            background: var(--surface-ink);
+            color: #F7F6F2;
+            border-color: var(--surface-ink);
+        }
+        .card-ink .card-title { color: #F7F6F2; }
+        .card-ink .card-body { color: #D4D4D8; }
+
+        .card-sunken { background: var(--surface-sunken); }
+        .card-lime { background: var(--brand-lime-soft); border-color: rgba(74, 94, 0, 0.25); }
+        .card-rose { background: #FFF1F2; border-color: rgba(190, 18, 60, 0.22); }
+        .card-emerald { background: #ECFDF5; border-color: rgba(4, 120, 87, 0.22); }
+        .card-amber { background: #FFFBEB; border-color: rgba(180, 83, 9, 0.22); }
+
+        .card-title {
+            font-family: var(--font-display);
+            font-size: clamp(16px, 1.45vw, 19px);
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .card-body {
+            font-size: clamp(13px, 1.15vw, 15px);
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .stat-big {
+            font-family: var(--font-display);
+            font-size: clamp(28px, 3.4vw, 44px);
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .mono { font-family: var(--font-mono); }
+        .emerald { color: var(--status-emerald); }
+        .rose { color: var(--status-rose); }
+        .amber { color: var(--status-amber); }
+        .olive { color: var(--brand-lime-deep); }
+
+        .badge {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            width: fit-content;
+        }
+        .badge-lime { background: var(--brand-lime); color: var(--surface-ink); }
+        .badge-ink { background: var(--surface-ink); color: #F7F6F2; }
+        .badge-emerald { background: #D1FAE5; color: var(--status-emerald); }
+        .badge-rose { background: #FFE4E6; color: var(--status-rose); }
+        .badge-amber { background: #FEF3C7; color: var(--status-amber); }
+
+        /* Comparison Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: clamp(12px, 1.15vw, 14px);
+        }
+        th, td {
+            text-align: left;
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--border-hairline);
+        }
+        th {
+            font-family: var(--font-display);
+            color: var(--text-primary);
+            font-weight: 700;
+            background: var(--surface-sunken);
+        }
+        td { color: var(--text-secondary); }
+        tr.highlight-row td {
+            color: var(--surface-ink);
+            background: var(--brand-lime-soft);
+            font-weight: 600;
+        }
+
+        /* Progress Bar */
+        .bar-track {
+            width: 100%;
+            height: 10px;
+            background: rgba(17, 19, 21, 0.08);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .bar-fill { height: 100%; border-radius: 999px; }
+
+        /* Callout Strip */
+        .callout {
+            background: var(--surface-sunken);
+            border-left: 4px solid var(--surface-ink);
+            border-radius: 0 12px 12px 0;
+            padding: 14px 18px;
+            font-size: clamp(13px, 1.2vw, 15px);
+            color: var(--text-primary);
+            line-height: 1.5;
+        }
+
+        .chart-wrap {
+            position: relative;
+            width: 100%;
+            height: clamp(210px, 34vh, 290px);
+        }
+
+        /* Brand Corner Badge */
+        .brand-corner {
+            position: fixed;
+            top: 16px;
+            right: 22px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--border-hairline);
+            border-radius: 999px;
+            z-index: 900;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        .brand-corner img {
+            width: 18px;
+            height: 18px;
+            object-fit: contain;
+        }
+
+        .swatch-row { display: flex; gap: 8px; flex-wrap: wrap; }
+        .swatch {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 9px;
+            border-radius: 8px;
+            background: var(--surface-sunken);
+            border: 1px solid var(--border-hairline);
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--text-primary);
+        }
+        .swatch-dot { width: 13px; height: 13px; border-radius: 4px; }
+
+        /* Navigation */
+        .progress-bar {
+            position: fixed;
+            top: 0; left: 0;
+            height: 4px;
+            background: var(--surface-ink);
+            transition: width 0.3s ease;
+            z-index: 1000;
+        }
+        .nav-controls {
+            position: fixed;
+            bottom: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--border-hairline);
+            padding: 6px 14px;
+            border-radius: 999px;
+            box-shadow: 0 8px 24px rgba(17, 19, 21, 0.08);
+            z-index: 1000;
+        }
+        .nav-btn {
+            background: var(--surface-sunken);
+            border: 1px solid var(--border-hairline);
+            color: var(--text-primary);
+            width: 30px; height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 700;
+        }
+        .nav-btn:hover { background: var(--brand-lime); }
+        .slide-counter {
+            font-family: var(--font-mono);
+            color: var(--text-secondary);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+            .slide { overflow-y: auto; justify-content: flex-start; }
+        }
+
+        /* Print / Export to PDF: renders all 13 slides as clean landscape pages */
+        @media print {
+            @page { size: 1280px 720px; margin: 0; }
+            body {
+                overflow: visible !important;
+                background: var(--surface-canvas) !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .progress-bar, .nav-controls { display: none !important; }
+            .slide-deck {
+                width: 100% !important;
+                height: auto !important;
+                max-width: none !important;
+                max-height: none !important;
+                position: static !important;
+                overflow: visible !important;
+                border: none !important;
+                box-shadow: none !important;
+            }
+            .slide {
+                position: relative !important;
+                opacity: 1 !important;
+                visibility: visible !important;
+                transform: none !important;
+                width: 1280px !important;
+                height: 720px !important;
+                page-break-after: always;
+                break-after: page;
+            }
+            .slide:last-child { page-break-after: auto; break-after: auto; }
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+
+    <div class="brand-corner">
+        <img src="../public/icon.svg" alt="EquiQueue Icon">
+        <span>EQUIQUEUE · MG4</span>
+    </div>
+
+    <div class="slide-deck">
+
+        <!-- SLIDE 1: TITLE -->
+        <div class="slide active">
+            <div class="slide-content">
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap;">
+                    <div style="flex: 1; min-width: 300px; display: flex; flex-direction: column; gap: 16px;">
+                        <span class="kicker">ATLAS Hackathon 2026 · Topic MG4 · Team Workload Balancer</span>
+                        <div style="display: flex; align-items: center; gap: 16px;">
+                            <img src="../public/logo.svg" alt="EquiQueue Logo" style="height: clamp(44px, 5vw, 62px); width: auto;">
+                            <h1 class="hero-title">EquiQueue</h1>
+                        </div>
+                        <p style="font-family: var(--font-display); font-size: clamp(18px, 2vw, 24px); color: var(--surface-ink); font-weight: 700;">
+                            AI Workload Balancer &amp; Focus Coach for Student Teams
+                        </p>
+                        <p class="slide-sub">
+                            Turning messy project briefs and busy student schedules into fair, balanced teamwork—with zero login walls.
+                        </p>
+                        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px;">
+                            <span class="badge badge-lime">60-Second Live Demo</span>
+                            <span class="badge badge-ink">Voice-to-Plan AI</span>
+                            <span class="badge badge-emerald">Leader-Verified MVP</span>
+                        </div>
+                    </div>
+                    <div style="flex: 0 1 380px; display: flex; flex-direction: column; gap: 10px; align-items: center;">
+                        <img src="../public/banner.png" alt="EquiQueue Brand Banner" style="width: 100%; border-radius: 16px; border: 1px solid var(--border-hairline); box-shadow: 0 14px 36px rgba(17,19,21,0.12);">
+                        <span class="mono" style="font-size: 11px; color: var(--text-secondary);">Team AKIHSNAV · Solo Builder: Veeraj Dayal</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 2: THE PROBLEM -->
+        <div class="slide">
+            <div class="slide-content">
+                <span class="kicker">01 · Problem Understanding</span>
+                <h2 class="slide-heading">Student teams don’t miss deadlines from laziness.<br>They fail because <span class="highlight-lime">splitting tasks equally isn’t fair</span>.</h2>
+                <div class="grid-2">
+                    <div class="card card-rose">
+                        <span class="badge badge-rose">PROBLEM #1</span>
+                        <div class="card-title">Same Task Count ≠ Same Effort</div>
+                        <div class="card-body">Giving 4 students 2 tasks each looks fair on paper—until one person gets a 6-hour coding task while another gets a 30-minute slide.</div>
+                    </div>
+                    <div class="card card-amber">
+                        <span class="badge badge-amber">PROBLEM #2</span>
+                        <div class="card-title">Exams, Tuition &amp; Busy Days</div>
+                        <div class="card-body">Students have different free hours every week. Static to-do lists ignore who actually has time before the deadline.</div>
+                    </div>
+                    <div class="card card-amber">
+                        <span class="badge badge-amber">PROBLEM #3</span>
+                        <div class="card-title">Vague Assignment Prompts</div>
+                        <div class="card-body">Teams waste hours figuring out how to turn a 1-paragraph teacher prompt into clear, step-by-step subtasks.</div>
+                    </div>
+                    <div class="card card-rose">
+                        <span class="badge badge-rose">PROBLEM #4</span>
+                        <div class="card-title">Silent Last-Minute Panic</div>
+                        <div class="card-body">When one teammate gets stuck, they stay quiet until the night before submission—forcing everyone else to rush.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 3: RESEARCH & REAL-WORLD EVIDENCE -->
+        <div class="slide">
+            <div class="slide-content">
+                <span class="kicker">02 · Why This Matters</span>
+                <h2 class="slide-heading">Backed by Real Student &amp; Teamwork Research</h2>
+                <div class="grid-3">
+                    <div class="card">
+                        <div class="stat-big rose">80 / 20</div>
+                        <div class="card-title">One Person Carries the Group</div>
+                        <div class="card-body">Students routinely report one teammate doing ~80% of a 4-person project with no clear record of who did what.</div>
+                    </div>
+                    <div class="card">
+                        <div class="stat-big olive">Checkpoints</div>
+                        <div class="card-title">How to Stop Free-Riding</div>
+                        <div class="card-body">Education research (Aggarwal &amp; O’Brien, 2008) shows free-riding drops sharply when teams have quick, verified progress checkpoints.</div>
+                    </div>
+                    <div class="card">
+                        <div class="stat-big amber">Hidden Overload</div>
+                        <div class="card-title">Healthy Totals Hide Burnout</div>
+                        <div class="card-body">A project can look "on track" overall while one student is quietly buried under more hours than they have free that week.</div>
+                    </div>
+                </div>
+                <div class="callout">
+                    <strong>Key Takeaway:</strong> Passive boards like Trello or Notion just hold sticky notes. Student teams need a tool that actually <strong>plans, checks capacity, and steps in when someone is stuck</strong>.
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 4: THE SOLUTION -->
+        <div class="slide">
+            <div class="slide-content">
+                <span class="kicker">03 · Proposed Solution</span>
+                <h2 class="slide-heading">EquiQueue: Your AI Teammate for Fair Work</h2>
+                <p class="slide-sub">Instead of making students guess who should do what, EquiQueue handles the planning, spots overload early, and keeps everyone focused.</p>
+                <div class="grid-4">
+                    <div class="card card-lime">
+                        <span class="mono olive" style="font-weight:700;">01 · SPEAK IT</span>
+                        <div class="card-title">Voice-to-Plan</div>
+                        <div class="card-body">Speak or type your project idea, team skills, and weekly free hours. No account needed.</div>
+                    </div>
+                    <div class="card">
+                        <span class="mono" style="font-weight:700;">02 · BALANCE IT</span>
+                        <div class="card-title">Capacity Matching</div>
+                        <div class="card-body">Breaks the project into timed subtasks matched to each student’s actual free hours.</div>
+                    </div>
+                    <div class="card">
+                        <span class="mono" style="font-weight:700;">03 · FOCUS</span>
+                        <div class="card-title">One Task at a Time</div>
+                        <div class="card-body">Hides the noisy backlog so each student only sees their next priority task.</div>
+                    </div>
+                    <div class="card card-emerald">
+                        <span class="mono emerald" style="font-weight:700;">04 · SWAP &amp; VERIFY</span>
+                        <div class="card-title">1-Tap Rebalance</div>
+                        <div class="card-body">Stuck? Request a swap. Leader approves the new balance and verifies finished work.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 5: ZERO-LOGIN & VOICE ONBOARDING -->
+        <div class="slide">
+            <div class="slide-content">
+                <span class="kicker">04 · Zero-Friction Start</span>
+                <h2 class="slide-heading">From Spoken Idea to Live Team Room in 60 Seconds</h2>
+                <div class="grid-2">
+                    <div class="card">
+                        <span class="badge badge-ink">INSTANT ROOM SYNC</span>
+                        <div class="card-title">No Sign-Up Wall</div>
+                        <div class="card-body">
+                            Anyone can click <strong>Launch Live Demo</strong> right from the home page or share a 6-character room code like <span class="mono emerald" style="font-weight:700;">AT9X2K</span>.
+                        </div>
+                        <div class="callout" style="margin-top: 4px;">
+                            Includes a live <strong>Role Switcher</strong> so judges can test both the Team Leader and Member views in one click.
+                        </div>
+                    </div>
+                    <div class="card card-lime">
+                        <span class="badge badge-lime">VOICE-TO-ONBOARDING</span>
+                        <div class="card-title">Just Talk Through Your Plan</div>
+                        <div class="card-body">
+                            The leader speaks the project brief, deadlines, and each member’s busy days—AI fills out the entire team setup automatically.
+                        </div>
+                        <div class="card-body" style="color: var(--text-primary);">
+                            <strong>Reliable Fallback:</strong> Always includes manual editing and a <em>"Try Sample Voice Script"</em> button if a device has no mic.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 6: CAPACITY-BASED BALANCING (HUMAN EXPLANATION + CHART) -->
+        <div class="slide">
+            <div class="slide-content">
+                <span class="kicker">05 · Smart Workload Balancing</span>
+                <h2 class="slide-heading">Matching Work to Free Hours—Not Guesswork</h2>
+                <div class="grid-2">
+                    <div style="display: flex; flex-direction: column; gap: 14px; justify-content: center;">
+                        <div class="card card-rose">
+                            <div class="card-title">Spotting Overload Early</div>
+                            <div class="card-body">
+                                Suppose <strong>Leo Patel</strong> only has <strong>5 free hours</strong> this week because of exams, but gets assigned <strong>6.5 hours</strong> of work. EquiQueue immediately flags him in <strong class="rose">Red (130% Overloaded)</strong>.
+                            </div>
+                        </div>
+                        <div class="card card-emerald">
+                            <div class="card-title">How AI Fixes It (<span class="emerald">66% → 95% Balanced</span>)</div>
+                            <div class="card-body">
+                                Instead of overloading Leo, EquiQueue shifts unstarted tasks to teammates with open time—lifting overall team balance from <strong class="rose">~66%</strong> to <strong class="emerald">~95%</strong>.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Team Workload: Before vs. After Rebalance</div>
+                        <div class="chart-wrap">
+                            <canvas id="fairnessChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 7: FOCUS MODE VS LEADER VIEW -->
+        <div class="slide">
+            <div class="slide-content">
+                <span class="kicker">06 · Calm Student Experience</span>
+                <h2 class="slide-heading">Focus Mode for Students. Full View for Leaders.</h2>
+                <div class="grid-2">
+                    <div class="card card-ink">
+                        <span class="badge badge-lime">STUDENT FOCUS MODE</span>
+                        <div class="card-title">"One Task at a Time"</div>
+                        <div class="card-body">
+                            Long task lists cause procrastination. Each student only sees <strong>their single top-priority task</strong> until they finish it or ask for help.
+                        </div>
+                        <div style="margin-top: 6px; padding: 14px; border-radius: 12px; background: #1B1D1F; border: 1px solid rgba(212,242,90,0.35);">
+                            <div class="mono" style="font-size: 11px; color: #D4F25A;">YOUR CURRENT TASK · 2.5h EST</div>
+                            <div style="font-weight: 700; margin: 4px 0; color: #F7F6F2;">Build Responsive Navbar &amp; Demo CTA</div>
+                            <div style="display: flex; gap: 8px; margin-top: 10px;">
+                                <span class="badge badge-emerald">✓ Mark Done</span>
+                                <span class="badge badge-rose">⇄ Request Help / Swap</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <span class="badge badge-ink">LEADER DASHBOARD</span>
+                        <div class="card-title">Clear Progress at a Glance</div>
+                        <div class="card-body">
+                            While teammates stay focused, the Leader sees all subtasks, deadlines, team load bars, and live alerts in Room Chat.
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 6px;">
+                            <div>
+                                <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:4px;"><span><strong>Alex Rivera</strong> (Leader)</span><span class="emerald mono">75%</span></div>
+                                <div class="bar-track"><div class="bar-fill" style="width:75%; background:#10B981;"></div></div>
+                            </div>
+                            <div>
+                                <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:4px;"><span><strong>Maya Lin</strong> (Frontend)</span><span class="emerald mono">78%</span></div>
+                                <div class="bar-track"><div class="bar-fill" style="width:78%; background:#10B981;"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 8: BLOCKER FLOW & SWAP -->
+        <div class="slide">
+            <div class="slide-content">
+                <span class="kicker">07 · Handling Blockers</span>
+                <h2 class="slide-heading">Stuck on a Task? Swap in 1 Tap—Zero Chaos.</h2>
+                <div class="grid-3">
+                    <div class="card card-rose">
+                        <span class="mono rose" style="font-weight:700;">STEP 1 · ASK FOR HELP</span>
+                        <div class="card-title">Tap "Request Help / Swap"</div>
+                        <div class="card-body">A stuck student taps one button on their Focus card. EquiQueue posts an instant alert in Room Chat so nothing stays hidden.</div>
+                    </div>
+                    <div class="card card-lime">
+                        <span class="mono olive" style="font-weight:700;">STEP 2 · PREVIEW CHANGE</span>
+                        <div class="card-title">Before → After Preview</div>
+                        <div class="card-body">AI only moves <strong>unstarted tasks</strong> (never touching finished work) and shows the Leader the new balance (<span class="emerald mono">~66% → ~95%</span>).</div>
+                    </div>
+                    <div class="card card-emerald">
+                        <span class="mono emerald" style="font-weight:700;">STEP 3 · APPROVE</span>
+                        <div class="card-title">Leader Clicks Approve</div>
+                        <div class="card-body">With one click, the swap goes live and the stuck student immediately gets their next unblocked task.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 9: LEADER-VERIFIED MVP -->
+        <div class="slide">
+            <div class="slide-content">
+                <span class="kicker">08 · Fair Credit &amp; Accountability</span>
+                <h2 class="slide-heading">Verified Contributions &amp; MVP Leaderboard</h2>
+                <div class="grid-2">
+                    <div class="card">
+                        <div class="card-title">No Free-Riders Allowed</div>
+                        <div class="card-body">
+                            When a student marks a task as Done, it enters <strong>Pending Review</strong>. Points on the leaderboard <strong>only unlock after the Leader verifies the work</strong>.
+                        </div>
+                        <div class="callout">
+                            Everyone gets fair, transparent credit for what they actually completed and verified.
+                        </div>
+                    </div>
+                    <div class="card card-emerald">
+                        <span class="badge badge-emerald">MVP LEADERBOARD</span>
+                        <div style="display:flex; flex-direction:column; gap:10px; margin-top:4px;">
+                            <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 12px; background:#FFFFFF; border:1px solid var(--border-hairline); border-radius:10px;">
+                                <span><strong>1. Maya Lin</strong> · Frontend &amp; UI</span>
+                                <span class="mono emerald" style="font-weight:700;">30 PTS · VERIFIED</span>
+                            </div>
+                            <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 12px; background:#FFFFFF; border:1px solid var(--border-hairline); border-radius:10px;">
+                                <span><strong>2. Alex Rivera</strong> · Leader &amp; Product</span>
+                                <span class="mono emerald" style="font-weight:700;">20 PTS · VERIFIED</span>
+                            </div>
+                            <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 12px; background:#FFFFFF; border:1px solid var(--border-hairline); border-radius:10px;">
+                                <span><strong>3. Leo Patel</strong> · Backend &amp; Hosting</span>
+                                <span class="mono amber" style="font-weight:700;">15 PTS · 1 PENDING</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 10: COMPETITIVE LANDSCAPE -->
+        <div class="slide">
+            <div class="slide-content">
+                <span class="kicker">09 · Why EquiQueue Wins</span>
+                <h2 class="slide-heading">Built for Students—Not Corporate Managers</h2>
+                <div class="card" style="padding: 8px 14px;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Tool</th>
+                                <th>Instant Demo (No Login)</th>
+                                <th>Voice-to-Plan AI</th>
+                                <th>Focus Mode (1 Task)</th>
+                                <th>Before/After Rebalance</th>
+                                <th>Verified MVP Gate</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Trello / Notion</strong></td>
+                                <td>Account required</td>
+                                <td>No</td>
+                                <td>No (full board)</td>
+                                <td>Manual dragging</td>
+                                <td>No</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Monday / Wrike</strong></td>
+                                <td>Paid enterprise setup</td>
+                                <td>No</td>
+                                <td>No</td>
+                                <td>Complex PM charts</td>
+                                <td>No</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Taskade AI</strong></td>
+                                <td>Account required</td>
+                                <td>Text prompts</td>
+                                <td>No (full list)</td>
+                                <td>No Fairness preview</td>
+                                <td>No</td>
+                            </tr>
+                            <tr class="highlight-row">
+                                <td><strong>EquiQueue (MG4)</strong></td>
+                                <td><span class="emerald">✓ 1-Click Launch</span></td>
+                                <td><span class="emerald">✓ Voice + Fallback</span></td>
+                                <td><span class="emerald">✓ 1 Active Task</span></td>
+                                <td><span class="emerald">✓ Live Preview</span></td>
+                                <td><span class="emerald">✓ Leader-Verified</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 11: TECH STACK & RELIABILITY -->
+        <div class="slide">
+            <div class="slide-content">
+                <span class="kicker">10 · Technical Approach</span>
+                <h2 class="slide-heading">Fast, Reliable Web Architecture with Built-In Fallbacks</h2>
+                <div class="grid-3">
+                    <div class="card">
+                        <span class="badge badge-ink">FRONTEND</span>
+                        <div class="card-title">Next.js 15 + React 19</div>
+                        <div class="card-body">Built with TypeScript, Tailwind CSS 4, Lucide icons, and smooth motion in a Warm Studio Light &amp; Ink-Lime interface.</div>
+                    </div>
+                    <div class="card card-lime">
+                        <span class="badge badge-lime">AI + FALLBACK</span>
+                        <div class="card-title">Gemini 2.5 Flash</div>
+                        <div class="card-body">Server-side AI routes parse voice briefs, plan tasks, and suggest swaps—with automatic offline fallback logic so the demo never breaks.</div>
+                    </div>
+                    <div class="card">
+                        <span class="badge badge-emerald">INSTANT SYNC</span>
+                        <div class="card-title">6-Char Room Sync</div>
+                        <div class="card-body">Room state persists locally and syncs across browser tabs in real time—making multi-role testing effortless.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 12: BRAND ASSETS & CREDITS -->
+        <div class="slide">
+            <div class="slide-content" style="gap: 22px;">
+                <span class="kicker">11 · Brand &amp; Credits</span>
+                <h2 class="slide-heading">Built by Team AKIHSNAV</h2>
+
+                <!-- Clean Full-Width Creator & Brand Strip -->
+                <div class="card card-lime" style="flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; padding: 22px 28px;">
+                    <div style="display: flex; align-items: center; gap: 16px;">
+                        <img src="../my-team/AKIHSNAV.png" alt="Team AKIHSNAV" style="width: 56px; height: 56px; border-radius: 14px; object-fit: cover; border: 1px solid rgba(17,19,21,0.15);">
+                        <div>
+                            <div style="font-family: var(--font-display); font-size: clamp(18px, 1.8vw, 22px); font-weight: 800; color: var(--surface-ink);">
+                                Veeraj Dayal <span style="font-weight: 500; color: var(--brand-lime-deep);">· Solo Builder</span>
+                            </div>
+                            <div class="card-body" style="color: var(--text-primary);">
+                                Designed, architected &amp; built end-to-end for ATLAS Hackathon 2026 (Topic MG4)
+                            </div>
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 14px; padding: 10px 16px; background: #FFFFFF; border-radius: 12px; border: 1px solid var(--border-hairline);">
+                        <img src="../public/logo.svg" alt="EquiQueue Logo" style="height: 32px; width: auto;">
+                        <span style="width: 1px; height: 24px; background: var(--border-hairline);"></span>
+                        <img src="../public/icon.svg" alt="EquiQueue Icon" style="height: 26px; width: auto;">
+                    </div>
+                </div>
+
+                <!-- Spacious 3-Column Attribution Row -->
+                <div class="grid-3">
+                    <div class="card" style="justify-content: space-between;">
+                        <div class="card-title">Visual System</div>
+                        <div class="swatch-row">
+                            <span class="swatch"><span class="swatch-dot" style="background:#F7F6F2; border:1px solid #CBD5E1;"></span>#F7F6F2</span>
+                            <span class="swatch"><span class="swatch-dot" style="background:#111315;"></span>#111315</span>
+                            <span class="swatch"><span class="swatch-dot" style="background:#D4F25A; border:1px solid #A3E635;"></span>#D4F25A</span>
+                            <span class="swatch"><span class="swatch-dot" style="background:#10B981;"></span>#10B981</span>
+                        </div>
+                        <div class="card-body mono" style="font-size: 12px;">Plus Jakarta Sans · Inter</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Research Basis</div>
+                        <div class="card-body">
+                            Aggarwal &amp; O’Brien (2008, ERIC EJ816378)<br>
+                            Perron (2011, ERIC EJ948969)<br>
+                            KPI Tree Workload Balance Index
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Technology Credits</div>
+                        <div class="card-body">
+                            Next.js 15 · React 19 · Tailwind CSS 4<br>
+                            Google Gemini 2.5 Flash · Web Speech API<br>
+                            Chart.js · Lucide Icons
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 13: LIVE DEMO FLOW & CTA -->
+        <div class="slide">
+            <div class="slide-content" style="align-items: center; text-align: center;">
+                <span class="kicker">12 · 60-Second Judge Walkthrough</span>
+                <h2 class="hero-title" style="font-size: clamp(34px, 4.6vw, 58px);">Fair, Verifiable Teamwork.</h2>
+                <p class="slide-sub" style="text-align: center;">
+                    Try the complete workflow in under 60 seconds—no account or setup required.
+                </p>
+                <div class="grid-4" style="width: 100%; text-align: left;">
+                    <div class="card card-lime">
+                        <div class="mono olive" style="font-weight:700;">01 · 0:05</div>
+                        <div class="card-title">Launch Demo</div>
+                        <div class="card-body">1-click from <span class="mono">/</span> into Room <span class="mono">AT9X2K</span>.</div>
+                    </div>
+                    <div class="card">
+                        <div class="mono" style="font-weight:700;">02 · 0:20</div>
+                        <div class="card-title">Spot Overload</div>
+                        <div class="card-body">See Leo flagged at <span class="rose">130%</span> before work piles up.</div>
+                    </div>
+                    <div class="card card-emerald">
+                        <div class="mono emerald" style="font-weight:700;">03 · 0:40</div>
+                        <div class="card-title">Swap &amp; Approve</div>
+                        <div class="card-body">Team balance jumps <span class="emerald mono">~66% → ~95%</span>.</div>
+                    </div>
+                    <div class="card card-emerald">
+                        <div class="mono emerald" style="font-weight:700;">04 · 0:55</div>
+                        <div class="card-title">Verify &amp; MVP</div>
+                        <div class="card-body">Leader verifies work → MVP score updates.</div>
+                    </div>
+                </div>
+                <p class="mono" style="color: var(--text-secondary); font-size: 13px; margin-top: 8px;">
+                    EquiQueue · Team AKIHSNAV (Veeraj Dayal) · ATLAS Hackathon 2026 (MG4)
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="nav-controls">
+        <button class="nav-btn" onclick="prevSlide()" aria-label="Previous slide">←</button>
+        <span class="slide-counter"><span id="current">1</span> / <span id="total">13</span></span>
+        <button class="nav-btn" onclick="nextSlide()" aria-label="Next slide">→</button>
+    </div>
+
+    <script>
+        let current = 1;
+        const slides = document.querySelectorAll('.slide');
+        const total = slides.length;
+        document.getElementById('total').textContent = total;
+
+        function showSlide(n) {
+            if (n < 1) n = 1;
+            if (n > total) n = total;
+            current = n;
+            slides.forEach((s, i) => s.classList.toggle('active', i === n - 1));
+            document.getElementById('current').textContent = n;
+            document.getElementById('progressBar').style.width = (n / total * 100) + '%';
+        }
+
+        function nextSlide() { showSlide(current + 1); }
+        function prevSlide() { showSlide(current - 1); }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); nextSlide(); }
+            if (e.key === 'ArrowLeft') { e.preventDefault(); prevSlide(); }
+            if (e.key.toLowerCase() === 'f') {
+                if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+                else document.exitFullscreen?.();
+            }
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.nav-controls')) nextSlide();
+        });
+
+        showSlide(1);
+
+        // Chart.js Capacity Comparison on Slide 6 (Light Theme)
+        const ctx = document.getElementById('fairnessChart');
+        if (ctx) {
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Alex Rivera', 'Leo Patel (Stuck)', 'Maya Lin', 'Sam Chen'],
+                    datasets: [
+                        {
+                            label: 'Before Rebalance (~66% Balance)',
+                            data: [62, 130, 67, 56],
+                            backgroundColor: ['#111315', '#F43F5E', '#111315', '#111315'],
+                            borderRadius: 6
+                        },
+                        {
+                            label: 'After AI Rebalance (~95% Balance)',
+                            data: [75, 80, 78, 76],
+                            backgroundColor: '#10B981',
+                            borderRadius: 6
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            labels: { color: '#111315', font: { family: 'Inter', size: 12, weight: '600' } }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: { color: 'rgba(17,19,21,0.06)' },
+                            ticks: { color: '#52525B', font: { family: 'Inter', size: 11 } }
+                        },
+                        y: {
+                            beginAtZero: true,
+                            max: 150,
+                            grid: { color: 'rgba(17,19,21,0.06)' },
+                            ticks: {
+                                color: '#52525B',
+                                font: { family: 'JetBrains Mono', size: 11 },
+                                callback: (v) => v + '%'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
