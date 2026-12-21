@@ -8,7 +8,7 @@ import { Eye, EyeOff, KeyRound, Loader2, Play } from 'lucide-react';
 import Logo from '@/components/ui/Logo';
 import { DEMO_CREDENTIALS, DEMO_PROFILE, demoLogin, saveUser, type DemoUser } from '@/lib/session';
 
-const ACCOUNTS_KEY = 'equitask-accounts';
+const ACCOUNTS_KEY = 'equiqueue-accounts';
 type Account = { email: string; password: string };
 
 function readAccounts(): Account[] {
@@ -63,7 +63,7 @@ export default function LoginView() {
 
   return (
     <div className="mx-auto grid min-h-dvh max-w-5xl items-center gap-8 px-4 py-8 lg:grid-cols-[1.1fr_1fr]">
-      <div className="rounded-3xl border border-[var(--border-hairline)] bg-[var(--card)] p-6 shadow-2xl shadow-indigo-950/30 sm:p-9">
+      <div className="rounded-3xl border border-[var(--border-hairline)] bg-[var(--card)] p-6 shadow-2xl shadow-black/15 sm:p-9">
         <Logo />
         <div role="tablist" aria-label="Sign in or create account" className="mt-7 grid grid-cols-2 rounded-full bg-[var(--sunken)] p-1">
           {(['signin', 'signup'] as const).map((m) => (

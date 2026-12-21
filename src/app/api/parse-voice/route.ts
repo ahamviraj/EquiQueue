@@ -279,7 +279,7 @@ export async function POST(request: Request) {
 
   const todayIso = toIsoDate(new Date());
   const prompt = [
-    'You are an academic project planner for EquiTask.',
+    'You are an academic project planner for EquiQueue.',
     `Today's ISO date is ${todayIso}.`,
     'Extract structured project setup JSON from the following student team transcript.',
     'Return ONLY valid JSON matching this exact shape:',

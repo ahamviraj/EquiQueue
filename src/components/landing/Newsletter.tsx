@@ -17,9 +17,9 @@ export default function Newsletter() {
       return;
     }
     try {
-      const list = JSON.parse(window.localStorage.getItem('equitask-newsletter') ?? '[]') as string[];
+      const list = JSON.parse(window.localStorage.getItem('equiqueue-newsletter') ?? '[]') as string[];
       if (!list.includes(email.trim())) list.push(email.trim());
-      window.localStorage.setItem('equitask-newsletter', JSON.stringify(list));
+      window.localStorage.setItem('equiqueue-newsletter', JSON.stringify(list));
     } catch {
       /* ignore */
     }

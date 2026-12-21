@@ -6,8 +6,8 @@ import { applyRebalanceProposal, calculateFairnessSummary, generateRebalanceProp
 import { generateRoomCode, getOrCreateDemoRoom, loadRoomState, resetDemoRoom, saveRoomState, subscribeToRoom } from '@/lib/room-sync';
 import type { ChatMessage, FairnessSummary, RebalanceProposal, RoomState, TeamMember } from '@/types/workload';
 
-const ACTIVE_KEY = 'equitask-active-room';
-const ACTIVE_MEMBER_KEY = 'equitask-active-member';
+const ACTIVE_KEY = 'equiqueue-active-room';
+const ACTIVE_MEMBER_KEY = 'equiqueue-active-member';
 
 function msg(senderId: string, senderName: string, text: string, type: ChatMessage['type']): ChatMessage {
   return { id: `msg-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, senderId, senderName, text, type, timestamp: new Date().toISOString() };
@@ -150,8 +150,8 @@ export function RoomProvider({ children }: { children: ReactNode }) {
         proposal = generateRebalanceProposal(target.members, target.tasks, blockedTaskId, reason);
       }
       const notice = proposal
-        ? msg('ai-coach', 'EquiTask AI', `Proposed rebalance (${proposal.fairnessBefore}% → ${proposal.fairnessAfter}% fairness): ${proposal.reason}`, 'rebalance_notice')
-        : msg('ai-coach', 'EquiTask AI', 'Team workload is already balanced. No beneficial task swap needed right now.', 'rebalance_notice');
+        ? msg('ai-coach', 'EquiQueue AI', `Proposed rebalance (${proposal.fairnessBefore}% → ${proposal.fairnessAfter}% fairness): ${proposal.reason}`, 'rebalance_notice')
+        : msg('ai-coach', 'EquiQueue AI', 'Team workload is already balanced. No beneficial task swap needed right now.', 'rebalance_notice');
       const latest = roomRef.current;
       if (!latest || latest.roomCode !== target.roomCode) {
         return;
@@ -170,7 +170,7 @@ export function RoomProvider({ children }: { children: ReactNode }) {
     const updated: RoomState = {
       ...room,
       tasks: room.tasks.map((x) => (x.id === taskId ? { ...x, status: 'blocked' as const, blockedReason: why } : x)),
-      messages: [...room.messages, msg('ai-coach', 'EquiTask AI', `${activeMember.name} requested a swap on "${t.title}" (${why}). Computing capacity-safe reassignment...`, 'ai_alert')],
+      messages: [...room.messages, msg('ai-coach', 'EquiQueue AI', `${activeMember.name} requested a swap on "${t.title}" (${why}). Computing capacity-safe reassignment...`, 'ai_alert')],
     };
     persist(updated);
     await propose(updated, taskId, why);
@@ -183,7 +183,7 @@ export function RoomProvider({ children }: { children: ReactNode }) {
   const approve = () => {
     if (!room?.activeProposal) return;
     const p = room.activeProposal;
-    persist({ ...room, tasks: applyRebalanceProposal(room.tasks, p), activeProposal: null, messages: [...room.messages, msg('ai-coach', 'EquiTask AI', `Leader approved rebalance: fairness improved from ${p.fairnessBefore}% to ${p.fairnessAfter}%.`, 'rebalance_notice')] });
+    persist({ ...room, tasks: applyRebalanceProposal(room.tasks, p), activeProposal: null, messages: [...room.messages, msg('ai-coach', 'EquiQueue AI', `Leader approved rebalance: fairness improved from ${p.fairnessBefore}% to ${p.fairnessAfter}%.`, 'rebalance_notice')] });
   };
 
   const reject = () => {
@@ -200,7 +200,7 @@ export function RoomProvider({ children }: { children: ReactNode }) {
       ...room,
       members: room.members.map((m) => (m.id === t.assigneeId ? { ...m, score: m.score + pts } : m)),
       tasks: room.tasks.map((x) => (x.id === taskId ? { ...x, status: 'done' as const } : x)),
-      messages: [...room.messages, msg('ai-coach', 'EquiTask AI', `Leader verified "${t.title}". ${who} earned +${pts} MVP pts!`, 'rebalance_notice')],
+      messages: [...room.messages, msg('ai-coach', 'EquiQueue AI', `Leader verified "${t.title}". ${who} earned +${pts} MVP pts!`, 'rebalance_notice')],
     });
   };
 
@@ -242,7 +242,7 @@ export function RoomProvider({ children }: { children: ReactNode }) {
     persist({
       ...room,
       activeProposal: proposal ?? room.activeProposal,
-      messages: [...room.messages, msg('ai-coach', 'EquiTask AI', alertText, 'ai_alert')],
+      messages: [...room.messages, msg('ai-coach', 'EquiQueue AI', alertText, 'ai_alert')],
     });
   };
 
@@ -257,7 +257,7 @@ export function RoomProvider({ children }: { children: ReactNode }) {
       ),
       messages: [
         ...room.messages,
-        msg('ai-coach', 'EquiTask AI', `Scope-Shield: Deferred "${t.title}" to protect team capacity.`, 'ai_alert'),
+        msg('ai-coach', 'EquiQueue AI', `Scope-Shield: Deferred "${t.title}" to protect team capacity.`, 'ai_alert'),
       ],
     });
   };

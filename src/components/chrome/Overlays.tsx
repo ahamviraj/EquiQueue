@@ -14,8 +14,8 @@ export default function Overlays() {
       const d = (e as CustomEvent<OverlayId>).detail;
       if (d === 'privacy' || d === 'terms' || d === 'account') setId(d);
     };
-    window.addEventListener('equitask:overlay', on);
-    return () => window.removeEventListener('equitask:overlay', on);
+    window.addEventListener('equiqueue:overlay', on);
+    return () => window.removeEventListener('equiqueue:overlay', on);
   }, []);
   const close = () => setId(null);
 
@@ -35,12 +35,12 @@ export default function Overlays() {
       </Modal>
       <Modal open={id === 'terms'} title="Terms & Conditions" onClose={close} wide>
         <p className="font-mono text-[11px] text-[var(--muted)]">Last updated 20 Dec 2026 ·  build</p>
-        <P>EquiTask is provided as is, as a demo product. AI suggestions are advice, and the team leader decides what to approve.</P>
+        <P>EquiQueue is provided as is, as a demo product. AI suggestions are advice, and the team leader decides what to approve.</P>
         <P>Don&rsquo;t use it to store sensitive data or to harass others. Features may change or be removed without notice.</P>
         <p className="mt-5 rounded-2xl bg-[var(--sunken)] p-3 text-xs text-[var(--muted)]">Placeholder terms. Replace with reviewed terms before public launch.</p>
       </Modal>
       <Modal open={id === 'account'} title="My Account" onClose={close}>
-        <P>EquiTask is zero-login: there are no accounts yet. Your rooms are saved in this browser, and anyone with the 6-character code can join.</P>
+        <P>EquiQueue is zero-login: there are no accounts yet. Your rooms are saved in this browser, and anyone with the 6-character code can join.</P>
         <P>Accounts and cloud sync are on the roadmap. Until then, use <strong className="text-[var(--fg)]">Get Started</strong> to open a demo room in one click.</P>
         <button type="button" onClick={close} className="mt-5 w-full rounded-full bg-[var(--btn)] px-4 py-3 text-sm font-semibold text-white">Got it</button>
       </Modal>

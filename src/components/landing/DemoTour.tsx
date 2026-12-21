@@ -11,7 +11,7 @@ import SectionAura from './SectionAura';
 const DEMO_VIDEO_SRC: string | null = null;
 
 const SCENES = [
-  { tag: '01 · Brief', title: 'Say the brief out loud', text: 'Voice or text. EquiTask pulls out deliverables, deadline, roles and weekly free hours.' },
+  { tag: '01 · Brief', title: 'Say the brief out loud', text: 'Voice or text. EquiQueue pulls out deliverables, deadline, roles and weekly free hours.' },
   { tag: '02 · Plan', title: 'Get effort-weighted tasks', text: 'Tasks are sized in hours and matched to each member’s skills and capacity.' },
   { tag: '03 · Overload', title: 'See trouble before it hits', text: 'Anyone above 100% of their free hours lights up, with the fairness score beside it.' },
   { tag: '04 · Rebalance', title: 'Approve one swap', text: 'AI shows a before → after diff. The leader approves it in a single click.' },

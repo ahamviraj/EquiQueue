@@ -84,7 +84,7 @@ export default function PricingView({ embedded = false }: { embedded?: boolean }
                 100% Free for Students (Show Your Student ID)
               </h2>
               <p className="mt-1 max-w-2xl text-sm text-[var(--muted)]">
-                EquiTask is completely free for Grade 11–12 and university students upon showing a valid student ID — giving every student team full capacity balancing without paywalled tools or credit cards.
+                EquiQueue is completely free for Grade 11–12 and university students upon showing a valid student ID — giving every student team full capacity balancing without paywalled tools or credit cards.
               </p>
             </div>
           </div>
@@ -112,7 +112,7 @@ export default function PricingView({ embedded = false }: { embedded?: boolean }
           const price = annual ? p.annual : p.monthly;
           const isCurrent = current === p.id;
           return (
-            <motion.article key={p.id} whileHover={{ y: -4 }} className={`relative flex flex-col rounded-3xl border p-6 ${p.popular ? 'border-[var(--accent)] bg-[var(--card)] shadow-xl shadow-indigo-900/30' : 'border-[var(--border-hairline)] bg-[var(--card)]'}`}>
+            <motion.article key={p.id} whileHover={{ y: -4 }} className={`relative flex flex-col rounded-3xl border p-6 ${p.popular ? 'border-[var(--accent)] bg-[var(--card)] shadow-xl shadow-black/15' : 'border-[var(--border-hairline)] bg-[var(--card)]'}`}>
               {p.popular ? <span className="absolute -top-3 left-6 inline-flex items-center gap-1 rounded-full bg-[var(--btn)] px-3 py-1 text-xs font-bold text-white"><Sparkles className="h-3 w-3" aria-hidden="true" /> Most popular</span> : null}
               <div className="flex items-center gap-3">
                 <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--accent-soft)] text-[var(--accent-text)]">{p.id === 'free' ? <Rocket className="h-5 w-5" aria-hidden="true" /> : <Crown className="h-5 w-5" aria-hidden="true" />}</span>

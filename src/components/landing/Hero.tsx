@@ -18,11 +18,11 @@ function DemoVideoPlaceholder() {
   const [playing, setPlaying] = useState(false);
   return (
     <figure className="relative mx-auto w-full max-w-xl lg:max-w-none">
-      <div className="absolute -inset-4 -z-10 rounded-[2.5rem] bg-gradient-to-br from-indigo-500/30 via-violet-500/20 to-emerald-400/20 blur-2xl" aria-hidden="true" />
-      <div className="overflow-hidden rounded-3xl border border-[var(--border-hairline)] bg-[var(--panel)] shadow-2xl shadow-indigo-950/40">
+      <div className="absolute -inset-4 -z-10 rounded-[2.5rem] bg-gradient-to-br from-[#D4F25A]/35 via-emerald-400/20 to-[#111315]/10 blur-2xl" aria-hidden="true" />
+      <div className="overflow-hidden rounded-3xl border border-[var(--border-hairline)] bg-[var(--panel)] shadow-2xl shadow-black/20">
         <div className="flex items-center gap-1.5 border-b border-white/10 px-4 py-2.5" aria-hidden="true">
           <span className="h-2.5 w-2.5 rounded-full bg-[#F43F5E]" /><span className="h-2.5 w-2.5 rounded-full bg-[#F59E0B]" /><span className="h-2.5 w-2.5 rounded-full bg-[#10B981]" />
-          <span className="ml-3 truncate rounded-full bg-white/10 px-3 py-0.5 font-mono text-[11px] text-white/60">equitask.example/demo</span>
+          <span className="ml-3 truncate rounded-full bg-white/10 px-3 py-0.5 font-mono text-[11px] text-white/60">equiqueue.example/demo</span>
         </div>
         <div className="relative aspect-video">
           <div className="absolute inset-0 grid grid-cols-[1fr_1.1fr] gap-3 p-4 sm:p-5" aria-hidden="true">
@@ -39,18 +39,18 @@ function DemoVideoPlaceholder() {
             </div>
             <div className="space-y-2 rounded-2xl bg-white/[0.04] p-3">
               <p className="text-[11px] font-semibold text-white/70">Focus task</p>
-              <div className="rounded-xl bg-indigo-500/20 p-2.5"><p className="text-[11px] font-bold text-white">Interactive map polish</p><p className="mt-0.5 text-[10px] text-white/60">3h · due Mon</p></div>
+              <div className="rounded-xl bg-[#D4F25A]/15 p-2.5"><p className="text-[11px] font-bold text-white">Interactive map polish</p><p className="mt-0.5 text-[10px] text-white/60">3h · due Mon</p></div>
               <div className="flex items-center gap-1.5 rounded-xl bg-emerald-500/15 p-2 text-[10px] font-semibold text-emerald-300"><Sparkles className="h-3 w-3" /> Rebalance: 66% → 95%</div>
             </div>
           </div>
           <AnimatePresence>
             {!playing ? (
-              <motion.button key="play" type="button" onClick={() => setPlaying(true)} exit={{ opacity: 0 }} aria-label="Play demo video (placeholder)" className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#070A16]/55 backdrop-blur-[2px]">
+              <motion.button key="play" type="button" onClick={() => setPlaying(true)} exit={{ opacity: 0 }} aria-label="Play demo video (placeholder)" className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#111315]/60 backdrop-blur-[2px]">
                 <span className="node-glow flex h-16 w-16 items-center justify-center rounded-full bg-[var(--btn)] text-white shadow-xl"><Play className="ml-1 h-7 w-7 fill-current" aria-hidden="true" /></span>
                 <span className="rounded-full bg-black/50 px-3 py-1 text-xs font-semibold text-white">Demo video · 1:30 (placeholder)</span>
               </motion.button>
             ) : (
-              <motion.div key="note" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#070A16]/80 p-6 text-center">
+              <motion.div key="note" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#111315]/85 p-6 text-center">
                 <p className="text-sm font-semibold text-white">Placeholder only. No video file is attached yet.</p>
                 <button type="button" onClick={() => setPlaying(false)} className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/20 px-4 text-sm font-semibold text-white"><Pause className="h-4 w-4" aria-hidden="true" /> Close</button>
               </motion.div>
@@ -75,10 +75,10 @@ export default function Hero() {
           Team workloads, <span className="text-gradient">fairly balanced.</span>
         </h1>
         <p className="mx-auto mt-5 max-w-lg text-base leading-relaxed text-[var(--muted)] sm:text-lg lg:mx-0">
-          Say your project brief out loud. EquiTask turns it into capacity-weighted tasks, spots overload before deadlines slip, and gives everyone one calm thing to do next.
+          Say your project brief out loud. EquiQueue turns it into capacity-weighted tasks, spots overload before deadlines slip, and gives everyone one calm thing to do next.
         </p>
         <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:justify-center lg:justify-start">
-          <Link href="/onboarding" className="group inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-[var(--btn)] px-7 text-base font-semibold text-white shadow-lg shadow-indigo-900/40 hover:bg-[var(--btn-hover)]">
+          <Link href="/onboarding" className="group inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-[var(--btn)] px-7 text-base font-semibold text-white shadow-lg shadow-black/20 hover:bg-[var(--btn-hover)]">
             Try for free <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
           </Link>
           <button type="button" onClick={startDemo} className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full border border-[var(--border-hairline)] bg-[var(--card)] px-7 text-base font-semibold text-[var(--fg)] hover:bg-[var(--sunken)]">

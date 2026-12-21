@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: 'Features' };
 export default function FeaturesPage() {
   return (
     <PageShell>
-      <PageHeader title="Everything a team needs to stay fair" intro="EquiTask plans the work, watches capacity, and rebalances when someone gets stuck." />
+      <PageHeader title="Everything a team needs to stay fair" intro="EquiQueue plans the work, watches capacity, and rebalances when someone gets stuck." />
       <div className="mx-auto max-w-6xl px-4 pb-16 sm:px-6"><FeatureGrid /></div>
       <section className="mx-auto max-w-3xl px-4 pb-24 text-center sm:px-6">
         <h2 className="font-display text-2xl font-extrabold tracking-[-0.03em] text-[var(--fg)] sm:text-3xl">See it with sample data</h2>

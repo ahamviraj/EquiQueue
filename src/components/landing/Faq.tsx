@@ -7,11 +7,11 @@ import { useT } from '@/components/chrome/useT';
 import SectionAura from './SectionAura';
 
 const FAQS = [
-  { group: 'Product', q: 'What does EquiTask do?', a: 'It turns a project brief into effort-weighted tasks, tracks each member’s weekly capacity, flags overload, and proposes one-click rebalances. Each person sees one priority task at a time in Focus Mode.' },
+  { group: 'Product', q: 'What does EquiQueue do?', a: 'It turns a project brief into effort-weighted tasks, tracks each member’s weekly capacity, flags overload, and proposes one-click rebalances. Each person sees one priority task at a time in Focus Mode.' },
   { group: 'Product', q: 'How is the fairness score calculated?', a: 'Utilization is assigned hours ÷ free hours for each member. The score compares the average and the maximum, so one overloaded member pulls it down. The formulas are in RESEARCH.md in the repo.' },
   { group: 'Features', q: 'Do I need a microphone?', a: 'No. Voice onboarding has a Try Sample Voice Script button and a full manual form. Live voice input uses your browser’s speech API, which works best in Chromium-based browsers.' },
   { group: 'Features', q: 'How do rooms and the 6-character code work?', a: 'A room is saved in your browser and syncs across tabs on that device. Anyone on the same browser profile can join with the code. Cross-device sync needs a server, which is on the roadmap.' },
-  { group: 'Pricing', q: 'How much does it cost?', a: 'You can try EquiTask for free with one project room. Paid plans (Standard and Pro) add more rooms, members, files and AI rebalances. See the Pricing page.' },
+  { group: 'Pricing', q: 'How much does it cost?', a: 'You can try EquiQueue for free with one project room. Paid plans (Standard and Pro) add more rooms, members, files and AI rebalances. See the Pricing page.' },
   { group: 'Compatibility', q: 'Which devices and browsers work?', a: 'Any modern browser on Windows, macOS, Linux, iOS and Android. There is nothing to install.' },
   { group: 'Support', q: 'Where do I report a problem?', a: 'Use the bug button at the bottom-right of any page to send a report.' },
   { group: 'Privacy', q: 'Where is my data stored?', a: 'In your browser. AI features send only the text you submit to the Gemini API. See the Privacy Policy for details.' },

@@ -5,14 +5,15 @@ import { readFileSync } from 'node:fs';
 const globalsCss = readFileSync(new URL('../src/app/globals.css', import.meta.url), 'utf8');
 const layoutTsx = readFileSync(new URL('../src/app/layout.tsx', import.meta.url), 'utf8');
 
-describe('EquiTask dark-default design tokens & typography', () => {
-  it('globals.css defines dark-default palette tokens, light-theme overrides, display font token, and .site-grid', () => {
+describe('EquiQueue Warm Studio Light & Ink-Lime design tokens & typography', () => {
+  it('globals.css defines Warm Studio Light palette tokens, dark-theme overrides, display font token, and .site-grid', () => {
     const requiredTokens = [
-      'html[data-theme="dark"]',
       'html[data-theme="light"]',
-      '#070A16',
-      '#0E1330',
-      '#4F46E5',
+      'html[data-theme="dark"]',
+      '#F7F6F2',
+      '#111315',
+      '#D4F25A',
+      '#4A5E00',
       '#10B981',
       '#F59E0B',
       '#F43F5E',
@@ -28,7 +29,7 @@ describe('EquiTask dark-default design tokens & typography', () => {
     }
   });
 
-  it('layout.tsx loads Plus_Jakarta_Sans, Inter, and JetBrains_Mono with dark default theme', () => {
+  it('layout.tsx loads Plus_Jakarta_Sans, Inter, and JetBrains_Mono with light default theme', () => {
     assert.ok(
       layoutTsx.includes('Plus_Jakarta_Sans'),
       'Expected src/app/layout.tsx to import and configure Plus_Jakarta_Sans',
@@ -38,8 +39,8 @@ describe('EquiTask dark-default design tokens & typography', () => {
       'Expected src/app/layout.tsx to bind --font-display',
     );
     assert.ok(
-      layoutTsx.includes('data-theme="dark"'),
-      'Expected src/app/layout.tsx html element to default to data-theme="dark"',
+      layoutTsx.includes('data-theme="light"'),
+      'Expected src/app/layout.tsx html element to default to data-theme="light"',
     );
   });
 });

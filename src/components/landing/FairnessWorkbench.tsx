@@ -131,7 +131,7 @@ export default function FairnessWorkbench({ onLaunchDemo }: FairnessWorkbenchPro
               {(
                 [
                   { id: 'before', label: 'By Hand' },
-                  { id: 'after', label: 'With EquiTask AI' },
+                  { id: 'after', label: 'With EquiQueue AI' },
                 ] as const
               ).map((option) => {
                 const isActive = mode === option.id;

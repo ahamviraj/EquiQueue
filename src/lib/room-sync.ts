@@ -3,7 +3,7 @@ import type { RoomState } from '@/types/workload';
 
 const ROOM_CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const ROOM_CODE_LENGTH = 6;
-const ROOM_PREFIX = 'equitask_room_';
+const ROOM_PREFIX = 'equiqueue_room_';
 
 function normalizeRoomCode(roomCode: string): string {
   return roomCode.trim().toUpperCase();

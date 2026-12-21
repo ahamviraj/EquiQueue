@@ -370,7 +370,7 @@ export async function POST(request: Request) {
   }));
 
   const prompt = [
-    'You are an academic project planner for EquiTask.',
+    'You are an academic project planner for EquiQueue.',
     `Project Title: ${projectTitle}`,
     `Project Brief: ${projectBrief || projectTitle}`,
     `Timeline: ${beginDate} to ${deadline}`,

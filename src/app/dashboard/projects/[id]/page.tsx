@@ -10,7 +10,7 @@ import { Progress, Ring } from '@/components/dashboard/Charts';
 import { Card, FileList, PageTitle, StatusBadge, withLiveProgress } from '@/components/dashboard/parts';
 
 function Notes({ id, initial }: { id: string; initial: string }) {
-  const key = `equitask-notes-${id}`;
+  const key = `equiqueue-notes-${id}`;
   const [text, setText] = useState(initial);
   const [state, setState] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle');
   const loaded = useRef(false);

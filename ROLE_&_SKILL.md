@@ -1,4 +1,4 @@
-# Roles & Skills Blueprint — EquiTask (MG4)
+# Roles & Skills Blueprint — EquiQueue (MG4)
 **Subtitle:** *AI Workload Balancer & Focus Coach for Student Teams*  
 **Perspective:** Expert Tech Project Manager  
 **Inputs:** `PROJECT_SPEC.md` + `RESEARCH.md`  

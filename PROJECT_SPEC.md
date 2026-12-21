@@ -1,4 +1,4 @@
-# EquiTask — AI Workload Balancer & Focus Coach for Student Teams
+# EquiQueue — AI Workload Balancer & Focus Coach for Student Teams
 
 **Hackathon:** ATLAS Hackathon 2026: Prompt to Product  
 **Topic Code:** `MG4` — Management (*Team Workload Balancer*)  
@@ -79,7 +79,7 @@ Student project teams (Grades 11–12) routinely split work unevenly and miss de
 * **"What-If Member Unavailable?" Simulator:** 1-click toggle to simulate a member having an exam or absence, previewing the AI rebalance diff *before* a crisis hits.
 * **Neutral Contribution Receipt:** 1-click exportable/printable proof card showing each member's Verified Hours, Tasks Approved, Swaps Helped, and Final Fairness Score.
 * **Scope-Shield (Anti-Overwork Guardrail):** When total task hours exceed combined Weekly Free Hours before the deadline, AI flags the deficit and suggests trimming `low`-complexity tasks instead of silently overloading students.
-* **Free for Students (Student ID Policy):** Product & PR commitment that EquiTask is **100% free for students** upon showing a valid student ID (removing the enterprise paywall barrier).
+* **Free for Students (Student ID Policy):** Product & PR commitment that EquiQueue is **100% free for students** upon showing a valid student ID (removing the enterprise paywall barrier).
 * **Live Gemini AI Wiring:** Configured via `GEMINI_API_KEY` in `.env` (local) and Vercel environment variables, consumed server-side by `src/lib/gemini.ts` (`gemini-2.5-flash`) across `/api/parse-voice`, `/api/decompose-plan`, and `/api/rebalance`.
 
 ---

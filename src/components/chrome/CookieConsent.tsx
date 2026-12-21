@@ -20,8 +20,8 @@ export default function CookieConsent() {
         setCustomizing(true);
       }
     };
-    window.addEventListener('equitask:overlay', onOpen);
-    return () => window.removeEventListener('equitask:overlay', onOpen);
+    window.addEventListener('equiqueue:overlay', onOpen);
+    return () => window.removeEventListener('equiqueue:overlay', onOpen);
   }, [consentPreferences]);
 
   const decide = (preferences: boolean) => {
@@ -52,7 +52,7 @@ export default function CookieConsent() {
                   Your privacy, your call
                 </p>
                 <p className="mt-1 text-sm leading-relaxed text-[var(--muted)]">
-                  EquiTask uses browser storage to keep your rooms working. With your OK we also remember
+                  EquiQueue uses browser storage to keep your rooms working. With your OK we also remember
                   your language and accessibility settings. We run no ads or analytics.{' '}
                   <button type="button" onClick={() => openOverlay('privacy')} className="font-semibold text-[var(--fg)] underline underline-offset-2">
                     Privacy Policy
@@ -94,7 +94,7 @@ export default function CookieConsent() {
           <div className="flex items-start justify-between gap-4 rounded-2xl border border-[var(--border-hairline)] p-4 opacity-60">
             <div>
               <p className="text-sm font-semibold text-[var(--fg)]">Analytics &amp; advertising</p>
-              <p className="mt-0.5 text-xs text-[var(--muted)]">Not used by EquiTask.</p>
+              <p className="mt-0.5 text-xs text-[var(--muted)]">Not used by EquiQueue.</p>
             </div>
             <span className="rounded-full bg-[var(--sunken)] px-2.5 py-1 font-mono text-[11px] font-semibold text-[var(--muted)]">None</span>
           </div>

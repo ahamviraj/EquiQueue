@@ -383,6 +383,15 @@
   * **API & Math (`mg4-ai-architect`):** Added calendar-date validation and element-shape 400 guards in `/api/decompose-plan` & `/api/rebalance`, fixed `/api/parse-voice` `/gi` prose regex & rollover date guard, added `safeHours()` `Number.isFinite` guards in `fairness.ts`, and added regression tests in `tests/fairness.test.ts` & `tests/sprint2.test.ts`.
 * **Verification Check:** `npx tsc --noEmit` (`0` errors), `npm test` (`27/27` passing across 4 suites), and `npm run build` verified.
 
+---
+
+## Entry 40 — Rebrand to EquiQueue & Warm Studio Light + Ink + Lime Design System (`2026-12-21 10:38 IST`)
+* **User Prompt / Intent:** Rebranded the application from EquiTask to **EquiQueue** (after verifying name availability), redesigned all brand assets (`icon.svg`, `logo.svg`, `logo.png`, `icon.ico`, `Logo.tsx`), and adopted the Warm Studio Light (`#F7F6F2` / `#FFFFFF` / `#E6E5E0`) + Ink Black (`#111315`) + Electric Lime (`#D4F25A` / `#4A5E00`) color palette with matching Charcoal (`#111315` / `#1B1D1F` / `#D4F25A`) dark mode.
+* **Key Changes Applied:**
+  * **Brand Identity & Assets:** Updated `public/icon.svg`, `public/logo.svg`, `public/logo.png` (512×512), `public/icon.ico` (64×64), `src/components/ui/Logo.tsx`, `src/app/layout.tsx`, `src/lib/prefs.ts` (`equiqueue-prefs`), `package.json`, and 45 source, test, and documentation files.
+  * **Color System (`globals.css`, `layout.tsx`, `tests/design-tokens.test.ts` + 13 UI modules):** Switched default `data-theme="light"` to Warm Studio Light + Ink + Electric Lime, updated `.text-gradient`, `.site-grid`, custom cursors, and replaced legacy indigo/violet utility classes across `Hero.tsx`, `FeatureSteps.tsx`, `FeatureGrid.tsx`, `SystemDiagram.tsx`, `SectionAura.tsx`, `DashboardShell.tsx`, `parts.tsx`, `VoiceOnboarding.tsx`, `LoginView.tsx`, `PricingView.tsx`, `HelpDesk.tsx`, `demo-data.ts`, and `projects-data.ts`.
+* **Verification Check:** Verified with `npm run typecheck`, `npm test`, and `npm run build`.
+
 
 
 

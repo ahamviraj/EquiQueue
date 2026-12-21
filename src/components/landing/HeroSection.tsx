@@ -94,7 +94,7 @@ function ProductPreview({ onLaunchDemo }: { onLaunchDemo: () => void }) {
             <span className="animate-pulse-ring absolute inset-0 rounded-full bg-[#D4F25A]" aria-hidden="true" />
             <Sparkles className="relative h-3 w-3 text-[#111315]" aria-hidden="true" />
           </span>
-          <span className="text-xs font-bold text-[#111315]">EquiTask AI</span>
+          <span className="text-xs font-bold text-[#111315]">EquiQueue AI</span>
         </div>
         <p className="mt-2.5 font-mono text-[11px] leading-relaxed text-[#52525B]">
           Leo is at 130%. Move &ldquo;Deploy API&rdquo; to Sam for <span className="font-bold text-[#111315]">+29% fairness</span>?

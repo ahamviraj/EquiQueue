@@ -40,7 +40,7 @@ function makeTask(overrides: Partial<TaskItem> = {}): TaskItem {
   };
 }
 
-describe('EquiTask Fairness Engine', () => {
+describe('EquiQueue Fairness Engine', () => {
   it('demo room baseline: 4 members, initial fairness 66, 1 overloaded, rebalance raises fairnessAfter to 95 with 0 overloaded', () => {
     const room = createDemoRoomState();
 

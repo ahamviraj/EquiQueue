@@ -1,7 +1,7 @@
-# EquiTask — Frontend & UI/UX Design Blueprint (`DESIGN.md`)
+# EquiQueue — Frontend & UI/UX Design Blueprint (`DESIGN.md`)
 
-> **Project:** **EquiTask** — *AI Workload Balancer & Focus Coach for Student Teams* (`ATLAS Hackathon 2026 · MG4`)  
-> **Goal:** A first-time judge understands **EquiTask** in **3 seconds** and completes the end-to-end flow (*Demo → Focus Mode → Swap → Leader Approve → Verify → MVP Score*) in **under 60 seconds**.
+> **Project:** **EquiQueue** — *AI Workload Balancer & Focus Coach for Student Teams* (`ATLAS Hackathon 2026 · MG4`)  
+> **Goal:** A first-time judge understands **EquiQueue** in **3 seconds** and completes the end-to-end flow (*Demo → Focus Mode → Swap → Leader Approve → Verify → MVP Score*) in **under 60 seconds**.
 
 ---
 

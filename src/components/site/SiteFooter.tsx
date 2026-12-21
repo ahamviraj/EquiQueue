@@ -29,7 +29,7 @@ export default function SiteFooter() {
         ))}
       </div>
       <div className="relative z-10 border-t border-white/10 px-4 py-5 text-center text-xs text-white/50 sm:px-6">
-        <p>© 2026 EquiTask. Demo product: companies, downloads, prices and sample users shown here are fictional and not real services.</p>
+        <p>© 2026 EquiQueue. Demo product: companies, downloads, prices and sample users shown here are fictional and not real services.</p>
       </div>
     </footer>
   );

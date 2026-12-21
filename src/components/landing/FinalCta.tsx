@@ -24,11 +24,11 @@ export default function FinalCta({ onLaunchDemo }: { onLaunchDemo: () => void })
           aria-hidden="true"
           className="mt-14 select-none translate-y-[0.18em] font-display text-[22vw] font-extrabold leading-[0.8] tracking-[-0.07em] text-white/[0.08] lg:text-[240px]"
         >
-          EquiTask
+          EquiQueue
         </p>
       </div>
       <p className="mt-4 text-center font-mono text-xs text-[#52525B]">
-        © 2026 EquiTask · ATLAS Hackathon · MG4
+        © 2026 EquiQueue · ATLAS Hackathon · MG4
       </p>
     </footer>
   );

@@ -39,7 +39,7 @@ export default function LandingNav({ onLaunchDemo }: LandingNavProps) {
         <div className="flex items-center gap-2">
           <a href="#top" className="mr-2 flex items-center gap-2.5">
             <EquiTaskMark size={28} />
-            <span className="font-display text-lg font-extrabold tracking-[-0.04em] text-[#111315]">EquiTask</span>
+            <span className="font-display text-lg font-extrabold tracking-[-0.04em] text-[#111315]">EquiQueue</span>
           </a>
           <div className="hidden items-center xl:flex">
             {primary.map((l) => (

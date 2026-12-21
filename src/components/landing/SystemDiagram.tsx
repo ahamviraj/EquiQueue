@@ -22,7 +22,7 @@ const INPUT_CARDS = [
     icon: Mic,
     title: 'Voice Brief',
     sub: 'Spoken or typed prompt',
-    iconClass: 'bg-indigo-500/15 text-indigo-400 border-indigo-500/25',
+    iconClass: 'bg-[var(--brand-lime-soft)] text-[var(--brand-lime-deep)] border-[#4A5E00]/25',
     dotColor: '#6366F1',
   },
   {
@@ -43,7 +43,7 @@ const INPUT_CARDS = [
     icon: Wrench,
     title: 'Team Skills',
     sub: 'Frontend, Backend, Pitch',
-    iconClass: 'bg-violet-500/15 text-violet-400 border-violet-500/25',
+    iconClass: 'bg-emerald-500/15 text-emerald-500 border-emerald-500/25',
     dotColor: '#8B5CF6',
   },
   {
@@ -63,9 +63,9 @@ const OUTPUT_QUADRANTS = [
   {
     title: 'Focus Queue',
     icons: [Zap, CheckCircle2],
-    tileClass: 'bg-indigo-500/15 text-indigo-400 border-indigo-500/25',
+    tileClass: 'bg-[var(--brand-lime-soft)] text-[var(--brand-lime-deep)] border-[#4A5E00]/25',
     bars: [
-      { width: '88%', color: 'bg-indigo-500/75' },
+      { width: '88%', color: 'bg-[#4A5E00]/80' },
       { width: '64%', color: 'bg-blue-500/60' },
       { width: '48%', color: 'bg-[var(--track)]' },
     ],
@@ -77,7 +77,7 @@ const OUTPUT_QUADRANTS = [
     bars: [
       { width: '76%', color: 'bg-emerald-500/80' },
       { width: '82%', color: 'bg-amber-500/80' },
-      { width: '70%', color: 'bg-indigo-500/70' },
+      { width: '70%', color: 'bg-[#4A5E00]/70' },
     ],
   },
   {
@@ -87,7 +87,7 @@ const OUTPUT_QUADRANTS = [
     bars: [
       { width: '92%', color: 'bg-rose-500/70' },
       { width: '72%', color: 'bg-emerald-500/80' },
-      { width: '58%', color: 'bg-violet-500/70' },
+      { width: '58%', color: 'bg-emerald-500/70' },
     ],
   },
   {
@@ -153,7 +153,7 @@ export default function SystemDiagram() {
           ))}
         </ul>
 
-        {/* Center Zone: Radial SVG Fan-In / Fan-Out + Circular EquiTask AI Hub */}
+        {/* Center Zone: Radial SVG Fan-In / Fan-Out + Circular EquiQueue AI Hub */}
         <div className="relative flex flex-col items-center justify-center lg:h-[360px]">
           <div
             aria-hidden="true"
@@ -229,13 +229,13 @@ export default function SystemDiagram() {
             })}
           </svg>
 
-          <div className="node-glow relative z-10 flex h-28 w-28 shrink-0 flex-col items-center justify-center rounded-full border border-[var(--accent)]/60 bg-gradient-to-br from-indigo-500 to-violet-600 text-white shadow-xl shadow-indigo-900/40">
+          <div className="node-glow relative z-10 flex h-28 w-28 shrink-0 flex-col items-center justify-center rounded-full border border-[var(--accent)]/60 bg-gradient-to-br from-[#111315] to-[#3F6212] text-white shadow-xl shadow-black/20">
             <Sparkles className="h-6 w-6" aria-hidden="true" />
             <span className="mt-0.5 font-display text-xl font-extrabold leading-none">
               AI
             </span>
             <span className="mt-1 text-[10px] font-semibold text-white/85">
-              EquiTask
+              EquiQueue
             </span>
           </div>
 
@@ -245,11 +245,11 @@ export default function SystemDiagram() {
           />
         </div>
 
-        {/* Right Zone: EquiTask OS 2x2 Quadrant Card */}
+        {/* Right Zone: EquiQueue OS 2x2 Quadrant Card */}
         <div className="rounded-3xl border border-[var(--border-hairline)] bg-[var(--card)] p-6 shadow-sm sm:p-7">
           <div className="flex items-center justify-between gap-2">
             <h3 className="font-display text-2xl font-extrabold tracking-tight text-[var(--fg)]">
-              EquiTask OS
+              EquiQueue OS
             </h3>
             <span className="rounded-full border border-emerald-500/30 bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-400">
               Balanced plan

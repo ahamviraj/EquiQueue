@@ -3,7 +3,7 @@ import type { RoomState } from '@/types/workload';
 export const DEMO_ROOM_CODE = 'AT9X2K';
 
 /**
- * Creates a fresh, deterministic synthetic demo RoomState for EquiTask.
+ * Creates a fresh, deterministic synthetic demo RoomState for EquiQueue.
  * Initial fairness sits around 66% with 1 overloaded member (Leo Patel at 130%),
  * and running generateRebalanceProposal() lifts fairness to ~95%.
  */
@@ -28,7 +28,7 @@ export function createDemoRoomState(): RoomState {
         weeklyFreeHours: 8,
         busyDays: ['Tue'],
         score: 20,
-        avatarColor: '#4F46E5',
+        avatarColor: '#4A5E00',
       },
       {
         id: 'm-a',
@@ -204,7 +204,7 @@ export function createDemoRoomState(): RoomState {
       {
         id: 'msg-3',
         senderId: 'system-ai',
-        senderName: 'EquiTask Fairness Engine',
+        senderName: 'EquiQueue Fairness Engine',
         text: 'Fairness alert: Leo Patel is overloaded (6.5h / 5h free). Sam Chen has 4.5h of spare capacity — run Rebalance Team to review a proposed shift.',
         type: 'ai_alert',
         timestamp: '2026-12-19T14:25:00.000Z',

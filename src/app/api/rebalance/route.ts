@@ -239,7 +239,7 @@ export async function POST(request: Request) {
   }
 
   const prompt = [
-    'You are the EquiTask Workload Rebalancer.',
+    'You are the EquiQueue Workload Rebalancer.',
     `Current Team Fairness Summary: ${JSON.stringify(currentSummary)}`,
     `Movable Tasks (ONLY move from this list): ${JSON.stringify(movableTasks)}`,
     blockedTaskId ? `Priority: Reassign blocked task "${blockedTaskId}" to a less-loaded member.` : '',

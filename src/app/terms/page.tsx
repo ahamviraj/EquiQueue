@@ -10,7 +10,7 @@ export default function Page() {
       <article className="mx-auto max-w-3xl px-4 pb-24 sm:px-6">
         <section className="mt-8">
           <h2 className="font-display text-xl font-bold tracking-[-0.02em] text-[var(--fg)]">Demo product</h2>
-          <p className="mt-2 text-sm leading-relaxed text-[var(--muted)] sm:text-base">EquiTask is provided as is, as a demo product. Features, plans, prices and integrations shown are fictional and may change or be removed without notice.</p>
+          <p className="mt-2 text-sm leading-relaxed text-[var(--muted)] sm:text-base">EquiQueue is provided as is, as a demo product. Features, plans, prices and integrations shown are fictional and may change or be removed without notice.</p>
         </section>
         <section className="mt-8">
           <h2 className="font-display text-xl font-bold tracking-[-0.02em] text-[var(--fg)]">AI suggestions</h2>
@@ -18,7 +18,7 @@ export default function Page() {
         </section>
         <section className="mt-8">
           <h2 className="font-display text-xl font-bold tracking-[-0.02em] text-[var(--fg)]">Acceptable use</h2>
-          <p className="mt-2 text-sm leading-relaxed text-[var(--muted)] sm:text-base">Do not use EquiTask to store sensitive data, to harass others, or to try to break the service.</p>
+          <p className="mt-2 text-sm leading-relaxed text-[var(--muted)] sm:text-base">Do not use EquiQueue to store sensitive data, to harass others, or to try to break the service.</p>
         </section>
         <section className="mt-8">
           <h2 className="font-display text-xl font-bold tracking-[-0.02em] text-[var(--fg)]">Plans and billing</h2>

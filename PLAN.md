@@ -1,4 +1,4 @@
-# EquiTask — Master Execution Plan
+# EquiQueue — Master Execution Plan
 **Subtitle:** *AI Workload Balancer & Focus Coach for Student Teams* (`MG4`)  
 **Target Completion:** Before **9:00 AM IST, 21 Dec 2026** *(build freeze; ~3-hour buffer before 11:59 AM IST submission deadline)*  
 **Owner:** Project Manager Assistant + Specialist Subagents

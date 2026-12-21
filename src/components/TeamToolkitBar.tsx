@@ -71,8 +71,8 @@ function formatReceiptText(
   projectTitle?: string
 ): string {
   const header = projectTitle
-    ? `EquiTask Contribution Receipt — ${projectTitle}`
-    : 'EquiTask Contribution Receipt';
+    ? `EquiQueue Contribution Receipt — ${projectTitle}`
+    : 'EquiQueue Contribution Receipt';
   const lines = [
     header,
     `Team Fairness Score: ${Math.round(fairnessScore)}%`,

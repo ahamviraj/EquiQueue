@@ -1,4 +1,4 @@
-# Research & Evidence — EquiTask (MG4)
+# Research & Evidence — EquiQueue (MG4)
 **Subtitle:** *AI Workload Balancer & Focus Coach for Student Teams*  
 **Topic:** `MG4` — Management (*Team Workload Balancer*)  
 **Purpose:** Documented real-world problems, academic & industry evidence, competitor/similar-project gap analysis, mathematical fairness modeling, and technical requirements gathered via Firecrawl web research.

@@ -5,7 +5,7 @@ import { openOverlay } from '@/lib/prefs';
 import { useT } from '@/components/chrome/useT';
 import EquiTaskMark from './EquiTaskMark';
 
-const REPO = 'https://github.com/ahamviraj/EquiTask';
+const REPO = 'https://github.com/ahamviraj/EquiQueue';
 
 interface SiteFooterProps {
   onLaunchDemo: () => void;
@@ -24,11 +24,11 @@ export default function SiteFooter({ onLaunchDemo, onOpenVoiceOnboarding }: Site
           <div className="lg:col-span-4">
             <div className="flex items-center gap-2.5">
               <EquiTaskMark size={32} />
-              <span className="font-display text-2xl font-extrabold tracking-[-0.04em] text-white">EquiTask</span>
+              <span className="font-display text-2xl font-extrabold tracking-[-0.04em] text-white">EquiQueue</span>
             </div>
             <p className="mt-2 font-mono text-xs font-semibold text-[#D4F25A]">AI Workload Balancer &amp; Focus Coach</p>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/60">
-              EquiTask helps student teams split work by effort and capacity, not by task count, and keeps everyone focused on one next step.
+              EquiQueue helps student teams split work by effort and capacity, not by task count, and keeps everyone focused on one next step.
             </p>
           </div>
 
@@ -74,7 +74,7 @@ export default function SiteFooter({ onLaunchDemo, onOpenVoiceOnboarding }: Site
         </div>
 
         <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-white/10 pt-6 sm:flex-row sm:items-center">
-          <p className="font-mono text-xs text-white/40">© 2026 EquiTask · ATLAS Hackathon · MG4</p>
+          <p className="font-mono text-xs text-white/40">© 2026 EquiQueue · ATLAS Hackathon · MG4</p>
           <ul className="flex flex-wrap gap-x-5 gap-y-2" aria-label={t('footer.legal')}>
             <li><button type="button" onClick={() => openOverlay('privacy')} className={link}>Privacy Policy</button></li>
             <li><button type="button" onClick={() => openOverlay('terms')} className={link}>Terms &amp; Conditions</button></li>
@@ -83,7 +83,7 @@ export default function SiteFooter({ onLaunchDemo, onOpenVoiceOnboarding }: Site
         </div>
 
         <p aria-hidden="true" className="mt-8 select-none translate-y-[0.2em] text-center font-display text-[22vw] font-extrabold leading-[0.8] tracking-[-0.07em] text-white/[0.07] lg:text-[240px]">
-          EquiTask
+          EquiQueue
         </p>
       </div>
     </footer>

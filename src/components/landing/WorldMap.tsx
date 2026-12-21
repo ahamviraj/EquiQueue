@@ -44,7 +44,7 @@ export default function WorldMap() {
           {t('map.title')}
         </h2>
         <p className="mt-4 text-base text-[#52525B]">
-          EquiTask runs in any browser, so a team in Mumbai and one in São Paulo use the same room code.
+          EquiQueue runs in any browser, so a team in Mumbai and one in São Paulo use the same room code.
         </p>
       </div>
 

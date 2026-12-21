@@ -58,7 +58,7 @@ export default function JoinToday({ onLaunchDemo, onOpenVoiceOnboarding }: { onL
             <p className="font-display text-xl font-extrabold tracking-[-0.03em] text-white">For schools, clubs &amp; organizations</p>
             <p className="mt-1 text-sm text-white/60">Shared dashboards, exports and single sign-on are planned. Tell us what your group needs.</p>
           </div>
-          <a href="https://github.com/ahamviraj/EquiTask/issues/new" target="_blank" rel="noreferrer" className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-[#111315] hover:bg-[#D4F25A]">
+          <a href="https://github.com/ahamviraj/EquiQueue/issues/new" target="_blank" rel="noreferrer" className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-[#111315] hover:bg-[#D4F25A]">
             Get in touch <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </a>
         </div>

@@ -4,9 +4,9 @@ import { ArrowRight, Globe, Laptop, Monitor, Smartphone, Tablet, Terminal } from
 import { useStartDemo } from '@/components/site/useStartDemo';
 
 export const PLATFORMS = [
-  { id: 'windows', name: 'Windows', icon: Monitor, file: 'EquiTask-Setup.exe', note: 'Windows 10 and 11' },
-  { id: 'macos', name: 'macOS', icon: Laptop, file: 'EquiTask.dmg', note: 'Apple silicon & Intel' },
-  { id: 'linux', name: 'Linux', icon: Terminal, file: 'equitask.AppImage', note: 'Ubuntu, Fedora, Arch' },
+  { id: 'windows', name: 'Windows', icon: Monitor, file: 'EquiQueue-Setup.exe', note: 'Windows 10 and 11' },
+  { id: 'macos', name: 'macOS', icon: Laptop, file: 'EquiQueue.dmg', note: 'Apple silicon & Intel' },
+  { id: 'linux', name: 'Linux', icon: Terminal, file: 'equiqueue.AppImage', note: 'Ubuntu, Fedora, Arch' },
   { id: 'ios', name: 'iOS', icon: Smartphone, file: 'App Store', note: 'iPhone & iPad' },
   { id: 'android', name: 'Android', icon: Tablet, file: 'Google Play', note: 'Android 9 and up' },
 ] as const;
@@ -51,7 +51,7 @@ export default function Downloads({ compact = false }: { compact?: boolean }) {
                 Available on Web for All
               </h3>
               <p className="mt-1 max-w-xl text-sm text-[var(--muted)]">
-                Launch EquiTask instantly in any desktop or mobile browser—zero installation required.
+                Launch EquiQueue instantly in any desktop or mobile browser—zero installation required.
               </p>
             </div>
           </div>

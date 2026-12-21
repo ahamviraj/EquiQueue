@@ -97,14 +97,14 @@ export default function DashboardShell({ children }: { children: ReactNode }) {
         <div className="px-2 py-2"><Logo /></div>
         <Link
           href="/dashboard/projects?new=1"
-          className="mt-4 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-2xl bg-[var(--btn)] px-4 text-sm font-semibold text-white shadow-lg shadow-indigo-900/30 hover:bg-[var(--btn-hover)]"
+          className="mt-4 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-2xl bg-[var(--btn)] px-4 text-sm font-semibold text-white shadow-lg shadow-black/15 hover:bg-[var(--btn-hover)]"
         >
           <Plus className="h-4 w-4" aria-hidden="true" />
           New Project
         </Link>
         <nav aria-label="Dashboard" className="mt-4 flex flex-1 flex-col gap-1">
           {NAV.map(({ href, label, icon: Icon }) => (
-            <Link key={href} href={href} aria-current={isActive(path, href) ? 'page' : undefined} className={`flex min-h-[44px] items-center gap-3 rounded-2xl px-3.5 text-sm font-semibold ${isActive(path, href) ? 'bg-[var(--btn)] text-white shadow-lg shadow-indigo-900/30' : 'text-[var(--muted)] hover:bg-[var(--sunken)] hover:text-[var(--fg)]'}`}>
+            <Link key={href} href={href} aria-current={isActive(path, href) ? 'page' : undefined} className={`flex min-h-[44px] items-center gap-3 rounded-2xl px-3.5 text-sm font-semibold ${isActive(path, href) ? 'bg-[var(--btn)] text-white shadow-lg shadow-black/15' : 'text-[var(--muted)] hover:bg-[var(--sunken)] hover:text-[var(--fg)]'}`}>
               <Icon className="h-[18px] w-[18px]" aria-hidden="true" />{label}
             </Link>
           ))}
@@ -149,7 +149,7 @@ export default function DashboardShell({ children }: { children: ReactNode }) {
             {fairness ? <span className={`hidden rounded-full px-3 py-1.5 text-xs font-bold tabular-nums md:inline-flex ${fairness.fairnessScore >= 85 ? 'bg-emerald-500/15 text-emerald-300' : fairness.fairnessScore >= 70 ? 'bg-amber-500/15 text-amber-300' : 'bg-rose-500/15 text-rose-300'}`}>Fairness {fairness.fairnessScore}%</span> : null}
             {room ? <span className="hidden rounded-full border border-[var(--border-hairline)] px-3 py-1.5 font-mono text-xs font-bold text-[var(--muted)] 2xl:inline-flex">ROOM {room.roomCode}</span> : null}
             <div ref={menuRef} className="relative">
-              <button type="button" onClick={() => setMenu((m) => !m)} aria-haspopup="menu" aria-expanded={menu} aria-label={`Account and profile menu (${displayName})`} className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 text-sm font-bold text-white ring-2 ring-[var(--border-hairline)]">{initials}</button>
+              <button type="button" onClick={() => setMenu((m) => !m)} aria-haspopup="menu" aria-expanded={menu} aria-label={`Account and profile menu (${displayName})`} className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-[#111315] to-[#3F6212] text-sm font-bold text-white ring-2 ring-[var(--border-hairline)]">{initials}</button>
               <AnimatePresence>
                 {menu ? (
                   <motion.div role="menu" initial={{ opacity: 0, y: -6, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0 }} className="absolute right-0 top-14 z-50 w-72 rounded-2xl border border-[var(--border-hairline)] bg-[var(--card)] p-2 shadow-2xl">

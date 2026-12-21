@@ -73,7 +73,7 @@ type SpeechRecognitionConstructor = new () => SpeechRecognitionInstance;
 const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] as const;
 
 const AVATAR_COLORS = [
-  '#4F46E5',
+  '#4A5E00',
   '#0D9488',
   '#EA580C',
   '#7C3AED',
@@ -547,7 +547,7 @@ export default function VoiceOnboarding({
       const welcomeMessage: ChatMessage = {
         id: `msg-welcome-${Date.now()}`,
         senderId: 'system-ai',
-        senderName: 'EquiTask Fairness Engine',
+        senderName: 'EquiQueue Fairness Engine',
         text: `Room ${roomCode} created for "${trimmedTitle}". Generated ${tasks.length} capacity-weighted tasks across ${validMembers.length} team members.`,
         type: 'ai_alert',
         timestamp: now,

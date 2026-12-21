@@ -16,7 +16,7 @@ export interface DemoUser {
   isDemo: boolean;
 }
 
-export const DEMO_CREDENTIALS = { email: 'demo@equitask.example', password: 'demo1234' } as const;
+export const DEMO_CREDENTIALS = { email: 'demo@equiqueue.example', password: 'demo1234' } as const;
 
 export const DEMO_PROFILE: Omit<DemoUser, 'plan' | 'onboarded' | 'isDemo' | 'email'> = {
   firstName: 'Alex',
@@ -27,7 +27,7 @@ export const DEMO_PROFILE: Omit<DemoUser, 'plan' | 'onboarded' | 'isDemo' | 'ema
   discovery: 'A friend or classmate',
 };
 
-const KEY = 'equitask-session';
+const KEY = 'equiqueue-session';
 const listeners = new Set<() => void>();
 let cache: string | null | undefined;
 

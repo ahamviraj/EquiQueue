@@ -8,8 +8,8 @@ export const FEATURES = [
     icon: Hash,
     title: 'Zero-friction rooms',
     text: 'Six characters and you’re in. Rooms sync across tabs with no setup.',
-    cardClass: 'bg-gradient-to-br from-indigo-500/15 via-[var(--card)] to-[var(--card)] border-indigo-500/30',
-    doodleClass: 'text-indigo-400',
+    cardClass: 'bg-gradient-to-br from-[#D4F25A]/20 via-[var(--card)] to-[var(--card)] border-[#4A5E00]/30',
+    doodleClass: 'text-[var(--brand-lime-deep)]',
   },
   {
     icon: Flag,
@@ -29,8 +29,8 @@ export const FEATURES = [
     icon: MessageSquare,
     title: 'Room chat + AI alerts',
     text: 'Blockers and rebalance notices appear inline, where the team already talks.',
-    cardClass: 'bg-gradient-to-br from-violet-500/15 via-[var(--card)] to-[var(--card)] border-violet-500/30',
-    doodleClass: 'text-violet-400',
+    cardClass: 'bg-gradient-to-br from-emerald-500/15 via-[var(--card)] to-[var(--card)] border-emerald-500/30',
+    doodleClass: 'text-emerald-500',
   },
   {
     icon: ShieldCheck,

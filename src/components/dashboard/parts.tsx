@@ -26,7 +26,7 @@ export function PageTitle({ title, sub, right }: { title: string; sub?: string; 
 
 const TASK_META: Record<TaskItem['status'], { label: string; cls: string }> = {
   todo: { label: 'To do', cls: 'bg-slate-500/20 text-slate-300' },
-  in_progress: { label: 'In progress', cls: 'bg-indigo-500/20 text-indigo-200' },
+  in_progress: { label: 'In progress', cls: 'bg-[var(--brand-lime-soft)] text-[var(--brand-lime-deep)]' },
   blocked: { label: 'Blocked', cls: 'bg-rose-500/15 text-rose-300' },
   pending_review: { label: 'Pending review', cls: 'bg-amber-500/15 text-amber-300' },
   done: { label: 'Done', cls: 'bg-emerald-500/15 text-emerald-300' },

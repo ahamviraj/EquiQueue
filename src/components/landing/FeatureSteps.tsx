@@ -9,8 +9,8 @@ const STEPS = [
     icon: Mic,
     title: 'Say it, don’t type it',
     description:
-      'Speak your brief, deadline and weekly free hours. EquiTask extracts roles, hour caps and deliverables.',
-    cardBg: 'bg-gradient-to-br from-indigo-600 to-violet-700',
+      'Speak your brief, deadline and weekly free hours. EquiQueue extracts roles, hour caps and deliverables.',
+    cardBg: 'bg-gradient-to-br from-[#111315] to-[#3F6212]',
   },
   {
     icon: Scale,

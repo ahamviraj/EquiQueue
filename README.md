@@ -1,4 +1,4 @@
-# EquiTask
+# EquiQueue
 
 **AI Workload Balancer & Focus Coach for Student Teams**
 
@@ -7,7 +7,7 @@
 
 ---
 
-## Why EquiTask?
+## Why EquiQueue?
 
 Student project teams (Grades 11–12) rarely miss deadlines from laziness—they miss them because of **coordination math**:
 
@@ -16,7 +16,7 @@ Student project teams (Grades 11–12) rarely miss deadlines from laziness—the
 * **Vague project briefs:** Teams struggle to turn a short prompt into concrete, dependency-aware subtasks.
 * **Silent overload spirals:** When one member gets stuck, they stay quiet until the final 24 hours—forcing teammates to absorb the rush.
 
-Passive Kanban boards (Trello, Notion, Jira) assume someone already knows how to decompose work, estimate hours, and manually rebalance. **EquiTask** uses AI as the central planning and rebalancing engine.
+Passive Kanban boards (Trello, Notion, Jira) assume someone already knows how to decompose work, estimate hours, and manually rebalance. **EquiQueue** uses AI as the central planning and rebalancing engine.
 
 ---
 

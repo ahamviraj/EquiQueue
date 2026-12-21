@@ -8,9 +8,9 @@ interface AuraPalette {
 
 const PALETTES: Record<AuraVariant, AuraPalette> = {
   indigo: {
-    primaryOrb: 'bg-indigo-500/30',
-    secondaryOrb: 'bg-violet-500/25',
-    ring: 'border-indigo-400/15',
+    primaryOrb: 'bg-[#D4F25A]/30',
+    secondaryOrb: 'bg-emerald-500/20',
+    ring: 'border-[#4A5E00]/15',
   },
   emerald: {
     primaryOrb: 'bg-emerald-500/30',
@@ -28,9 +28,9 @@ const PALETTES: Record<AuraVariant, AuraPalette> = {
     ring: 'border-amber-400/15',
   },
   violet: {
-    primaryOrb: 'bg-violet-500/30',
+    primaryOrb: 'bg-emerald-500/25',
     secondaryOrb: 'bg-fuchsia-500/20',
-    ring: 'border-violet-400/15',
+    ring: 'border-emerald-500/15',
   },
   sky: {
     primaryOrb: 'bg-sky-500/30',

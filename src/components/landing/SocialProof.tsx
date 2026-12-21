@@ -14,7 +14,7 @@ interface Partner { name: string; note: string; url?: string }
 const TESTIMONIALS: Testimonial[] = [];
 const PARTNERS: Partner[] = [{ name: 'ATLAS Hackathon 2026', note: 'Built for track MG4 · Management' }];
 
-const REPO = 'https://github.com/ahamviraj/EquiTask';
+const REPO = 'https://github.com/ahamviraj/EquiQueue';
 
 export default function SocialProof() {
   const t = useT();

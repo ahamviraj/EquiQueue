@@ -13,7 +13,7 @@ const BRANDS: { name: string; icon: ReactNode }[] = [
 export default function Collaborators() {
   return (
     <section aria-labelledby="collab-heading" className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-      <h2 id="collab-heading" className="text-center text-sm font-semibold text-[var(--muted)]">Teams at these (fictional) companies collaborate on EquiTask</h2>
+      <h2 id="collab-heading" className="text-center text-sm font-semibold text-[var(--muted)]">Teams at these (fictional) companies collaborate on EquiQueue</h2>
       <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
         {BRANDS.map((b) => (
           <li key={b.name} className="flex min-h-[64px] items-center justify-center gap-2.5 rounded-2xl border border-[var(--border-hairline)] bg-[var(--card)] px-3 py-3 hover:border-[var(--accent)]">

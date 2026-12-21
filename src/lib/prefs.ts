@@ -19,7 +19,7 @@ export interface Prefs {
 }
 
 export const DEFAULT_PREFS: Prefs = {
-  theme: 'dark',
+  theme: 'light',
   textStep: 0,
   reduceMotion: false,
   highContrast: false,
@@ -31,8 +31,8 @@ export const DEFAULT_PREFS: Prefs = {
   consentPreferences: false,
 };
 
-const KEY = 'equitask-prefs';
-const CONSENT_KEY = 'equitask-consent';
+const KEY = 'equiqueue-prefs';
+const CONSENT_KEY = 'equiqueue-consent';
 let state: Prefs = DEFAULT_PREFS;
 const listeners = new Set<() => void>();
 
@@ -137,5 +137,5 @@ export function usePrefs(): Prefs {
 /** Tiny event bus so any component can open a global overlay. */
 export type OverlayId = 'privacy' | 'terms' | 'cookies' | 'account' | 'help';
 export function openOverlay(id: OverlayId) {
-  window.dispatchEvent(new CustomEvent('equitask:overlay', { detail: id }));
+  window.dispatchEvent(new CustomEvent('equiqueue:overlay', { detail: id }));
 }

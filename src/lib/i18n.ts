@@ -21,7 +21,7 @@ const EN: Dict = {
   'hero.b': 'fairly',
   'hero.c': 'balanced.',
   'hero.sub':
-    'Say your project brief out loud. EquiTask turns it into capacity-weighted tasks, spots overload before deadlines slip, and gives everyone one calm thing to do next.',
+    'Say your project brief out loud. EquiQueue turns it into capacity-weighted tasks, spots overload before deadlines slip, and gives everyone one calm thing to do next.',
   'cta.demo': 'Launch 1-Click Live Demo',
   'cta.voice': 'Create a room by voice',
   'cta.join': 'Join',
@@ -55,7 +55,7 @@ const HI: Dict = {
   'hero.b': 'निष्पक्ष',
   'hero.c': 'बँटवारा।',
   'hero.sub':
-    'अपना प्रोजेक्ट ब्रीफ़ बोलकर बताइए। EquiTask उसे क्षमता के हिसाब से कार्यों में बदलता है, डेडलाइन से पहले ओवरलोड पकड़ता है और हर सदस्य को अगला एक काम देता है।',
+    'अपना प्रोजेक्ट ब्रीफ़ बोलकर बताइए। EquiQueue उसे क्षमता के हिसाब से कार्यों में बदलता है, डेडलाइन से पहले ओवरलोड पकड़ता है और हर सदस्य को अगला एक काम देता है।',
   'cta.demo': 'एक-क्लिक लाइव डेमो',
   'cta.voice': 'आवाज़ से रूम बनाएँ',
   'cta.join': 'जुड़ें',
@@ -89,7 +89,7 @@ const ES: Dict = {
   'hero.b': 'justamente',
   'hero.c': 'repartida.',
   'hero.sub':
-    'Di tu proyecto en voz alta. EquiTask lo convierte en tareas según la capacidad, detecta la sobrecarga antes de los plazos y da a cada persona una sola tarea clara.',
+    'Di tu proyecto en voz alta. EquiQueue lo convierte en tareas según la capacidad, detecta la sobrecarga antes de los plazos y da a cada persona una sola tarea clara.',
   'cta.demo': 'Demo en vivo con 1 clic',
   'cta.voice': 'Crear sala por voz',
   'cta.join': 'Unirse',
@@ -123,7 +123,7 @@ const FR: Dict = {
   'hero.b': 'équitablement',
   'hero.c': 'répartie.',
   'hero.sub':
-    'Dites votre projet à voix haute. EquiTask le transforme en tâches selon la capacité, repère la surcharge avant les échéances et donne à chacun une seule tâche à la fois.',
+    'Dites votre projet à voix haute. EquiQueue le transforme en tâches selon la capacité, repère la surcharge avant les échéances et donne à chacun une seule tâche à la fois.',
   'cta.demo': 'Démo en direct en 1 clic',
   'cta.voice': 'Créer une salle à la voix',
   'cta.join': 'Rejoindre',

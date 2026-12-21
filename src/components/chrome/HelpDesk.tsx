@@ -29,9 +29,9 @@ export default function HelpDesk({ lift = false }: { lift?: boolean }) {
     setStatus('sending');
     window.setTimeout(() => {
       try {
-        const list = JSON.parse(window.localStorage.getItem('equitask-reports') ?? '[]') as unknown[];
+        const list = JSON.parse(window.localStorage.getItem('equiqueue-reports') ?? '[]') as unknown[];
         list.push({ category, message: text, page: window.location.pathname, at: new Date().toISOString() });
-        window.localStorage.setItem('equitask-reports', JSON.stringify(list.slice(-20)));
+        window.localStorage.setItem('equiqueue-reports', JSON.stringify(list.slice(-20)));
         setStatus('sent');
       } catch {
         setError('Could not save the report on this device (browser storage is blocked). Please try again.');
@@ -54,7 +54,7 @@ export default function HelpDesk({ lift = false }: { lift?: boolean }) {
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-label={t('help.title')}
-        className={`fixed right-3 z-[70] flex h-12 w-12 items-center justify-center rounded-full bg-[var(--btn)] text-white shadow-xl shadow-indigo-900/40 hover:scale-105 sm:right-4 ${lift ? 'bottom-[4.75rem] lg:bottom-4' : 'bottom-3 sm:bottom-4'}`}
+        className={`fixed right-3 z-[70] flex h-12 w-12 items-center justify-center rounded-full bg-[var(--btn)] text-white shadow-xl shadow-black/20 hover:scale-105 sm:right-4 ${lift ? 'bottom-[4.75rem] lg:bottom-4' : 'bottom-3 sm:bottom-4'}`}
       >
         {open ? <X className="h-5 w-5" aria-hidden="true" /> : <Bug className="h-5 w-5" aria-hidden="true" />}
       </button>
