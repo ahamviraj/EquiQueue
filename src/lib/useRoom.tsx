@@ -1,14 +1,79 @@
 'use client';
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { applyRebalanceProposal, calculateFairnessSummary, generateRebalanceProposal } from '@/lib/fairness';
+import { applyRebalanceProposal, calculateFairnessSummary, calculateMemberUtilization, generateRebalanceProposal } from '@/lib/fairness';
 import { generateRoomCode, getOrCreateDemoRoom, loadRoomState, resetDemoRoom, saveRoomState, subscribeToRoom } from '@/lib/room-sync';
-import type { ChatMessage, FairnessSummary, RebalanceProposal, RoomState, TeamMember } from '@/types/workload';
+import type { ChatMessage, FairnessSummary, RebalanceMove, RebalanceProposal, RoomState, TaskItem, TeamMember } from '@/types/workload';
 
 const ACTIVE_KEY = 'equitask-active-room';
 
 function msg(senderId: string, senderName: string, text: string, type: ChatMessage['type']): ChatMessage {
   return { id: `msg-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, senderId, senderName, text, type, timestamp: new Date().toISOString() };
+}
+
+function simulateMemberUnavailable(
+  members: TeamMember[],
+  tasks: TaskItem[],
+  memberId: string
+): RebalanceProposal | null {
+  const target = members.find((m) => m.id === memberId);
+  const available = members.filter((m) => m.id !== memberId);
+  if (!target || available.length === 0) return null;
+
+  const movable = tasks
+    .filter((t) => t.assigneeId === memberId && t.status !== 'done' && t.status !== 'pending_review' && !t.locked)
+    .sort((a, b) => b.estimatedHours - a.estimatedHours);
+  if (movable.length === 0) return null;
+
+  let workingTasks = tasks.map((t) => ({ ...t }));
+  const fairnessBefore = calculateFairnessSummary(members, workingTasks).fairnessScore;
+  const moves: RebalanceMove[] = [];
+
+  for (const task of movable) {
+    const candidates = available.map((candidate) => {
+      const nextTasks = workingTasks.map((t) => (t.id === task.id ? { ...t, assigneeId: candidate.id } : t));
+      const utilization = calculateMemberUtilization(candidate, nextTasks).utilization;
+      const skillMatch = Boolean(task.requiredSkill && candidate.designation.toLowerCase().includes(task.requiredSkill.toLowerCase()));
+      return { candidate, utilization, skillMatch };
+    });
+
+    candidates.sort((a, b) => {
+      const diff = a.utilization - b.utilization;
+      if (Math.abs(diff) <= 0.05 && a.skillMatch !== b.skillMatch) return a.skillMatch ? -1 : 1;
+      if (diff !== 0) return diff;
+      return b.candidate.weeklyFreeHours - a.candidate.weeklyFreeHours;
+    });
+
+    const recipient = candidates[0]?.candidate;
+    if (!recipient) continue;
+
+    moves.push({
+      taskId: task.id,
+      taskTitle: task.title,
+      estimatedHours: task.estimatedHours,
+      fromId: target.id,
+      fromName: target.name,
+      toId: recipient.id,
+      toName: recipient.name,
+    });
+    workingTasks = workingTasks.map((t) =>
+      t.id === task.id
+        ? { ...t, assigneeId: recipient.id, ...(t.status === 'blocked' ? { status: 'todo' as const, blockedReason: undefined } : {}) }
+        : t
+    );
+  }
+
+  if (moves.length === 0) return null;
+  const fairnessAfter = calculateFairnessSummary(available, workingTasks).fairnessScore;
+
+  return {
+    id: `prop-sim-${Date.now()}`,
+    reason: `What-If Simulation: ${target.name} unavailable — reassigned ${moves.length} task${moves.length === 1 ? '' : 's'} across remaining team.`,
+    moves,
+    fairnessBefore,
+    fairnessAfter,
+    createdAt: new Date().toISOString(),
+  };
 }
 
 interface RoomCtx {
@@ -28,6 +93,8 @@ interface RoomCtx {
   verify: (taskId: string) => void;
   send: (text: string) => void;
   switchToLeader: () => void;
+  toggleCheckIn: (memberId?: string) => void;
+  simulateUnavailable: (memberId: string) => void;
 }
 
 const Ctx = createContext<RoomCtx | null>(null);
@@ -183,8 +250,41 @@ export function RoomProvider({ children }: { children: ReactNode }) {
     if (room) setActiveMemberId(room.members.find((m) => m.role === 'leader')?.id ?? room.members[0].id);
   };
 
+  const toggleCheckIn = (memberId?: string) => {
+    if (!room) return;
+    const targetId = memberId ?? activeMemberId;
+    const target = room.members.find((m) => m.id === targetId);
+    if (!target) return;
+    const wasCheckedIn = Boolean((target as TeamMember & { checkedIn?: boolean }).checkedIn);
+    const nextCheckedIn = !wasCheckedIn;
+    const now = new Date().toISOString();
+    const statusText = nextCheckedIn ? `${target.name} checked in for a work session.` : `${target.name} checked out.`;
+    persist({
+      ...room,
+      members: room.members.map((m) =>
+        m.id === targetId ? ({ ...m, checkedIn: nextCheckedIn, lastCheckIn: now } as TeamMember) : m
+      ),
+      messages: [...room.messages, msg(target.id, target.name, statusText, 'user')],
+    });
+  };
+
+  const simulateUnavailable = (memberId: string) => {
+    if (!room) return;
+    const target = room.members.find((m) => m.id === memberId);
+    if (!target) return;
+    const proposal = simulateMemberUnavailable(room.members, room.tasks, memberId);
+    const alertText = proposal
+      ? `What-If Simulation: If ${target.name} is unavailable, ${proposal.moves.length} task${proposal.moves.length === 1 ? '' : 's'} can be reassigned (fairness ${proposal.fairnessBefore}% → ${proposal.fairnessAfter}%). Review the proposal to apply or dismiss.`
+      : `What-If Simulation: ${target.name} has no movable active tasks to reassign right now.`;
+    persist({
+      ...room,
+      activeProposal: proposal ?? room.activeProposal,
+      messages: [...room.messages, msg('ai-coach', 'EquiTask AI', alertText, 'ai_alert')],
+    });
+  };
+
   return (
-    <Ctx.Provider value={{ room, fairness, activeMember, setActiveMemberId, isRebalancing, persist, createProject, resetDemo, markDone, requestSwap, triggerRebalance, approve, reject, verify, send, switchToLeader }}>
+    <Ctx.Provider value={{ room, fairness, activeMember, setActiveMemberId, isRebalancing, persist, createProject, resetDemo, markDone, requestSwap, triggerRebalance, approve, reject, verify, send, switchToLeader, toggleCheckIn, simulateUnavailable }}>
       {children}
     </Ctx.Provider>
   );

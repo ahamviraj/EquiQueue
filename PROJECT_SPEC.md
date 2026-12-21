@@ -28,9 +28,9 @@ Student project teams (Grades 11–12) routinely split work unevenly and miss de
 ## 3. Core Features & User Flows
 
 ### 3.1 Room Access, Demo Mode & Role Switcher
-* **Create / Join Room:** Leader creates a room generating a unique **6-character alphanumeric code** (e.g., `AT9X2K`) to share and sync across team members.
-* **1-Click Live Demo Mode:** Prominently available on the landing screen—loads a realistic pre-populated 4-member Grade 11–12 project room immediately with no signup or password.
-* **Role Switcher Bar:** Instant switching between `Leader (Admin)` and `Member A / B / C` views so judges (or solo testers) can test the entire multi-member lifecycle in one tab.
+* **Create / Join Room:** Leader creates a room generating a unique **6-character alphanumeric code** (e.g., `AT9X2K`) via `src/lib/room-sync.ts` (`localStorage` + `BroadcastChannel`).
+* **1-Click Live Demo Mode:** Accessible directly from the landing page (`/`, `useStartDemo.ts`)—seeds a pre-populated 4-member synthetic project room and routes into `/dashboard` without requiring external account signup.
+* **Role Switcher & Multi-View Dashboard:** Workspace spans `/dashboard` (Overview), `/dashboard/tasks`, `/dashboard/projects`, `/dashboard/team`, `/dashboard/files`, and `/dashboard/billing` with instant role switching between Leader and Members.
 
 ### 3.2 AI Voice-to-Onboarding (with Fallbacks)
 * **Onboarding Inputs:**
@@ -74,6 +74,14 @@ Student project teams (Grades 11–12) routinely split work unevenly and miss de
 * **Verification Gate:** Scores/points are **only awarded after the Leader (Admin) reviews and approves** the completed task.
 * Displays a live **MVP Leaderboard** recognizing fair, verified contributions.
 
+### 3.8 Planned High-Impact Additions (Reddit/HN Gap-Driven)
+* **Check-In / Check-Out Presence (All Users Including Admin):** Every member and the Leader can check in when starting a work block and check out when stepping away (surfacing live availability in Room Chat and informing AI rebalancing).
+* **"What-If Member Unavailable?" Simulator:** 1-click toggle to simulate a member having an exam or absence, previewing the AI rebalance diff *before* a crisis hits.
+* **Neutral Contribution Receipt:** 1-click exportable/printable proof card showing each member's Verified Hours, Tasks Approved, Swaps Helped, and Final Fairness Score.
+* **Scope-Shield (Anti-Overwork Guardrail):** When total task hours exceed combined Weekly Free Hours before the deadline, AI flags the deficit and suggests trimming `low`-complexity tasks instead of silently overloading students.
+* **Free for Students (Student ID Policy):** Product & PR commitment that EquiTask is **100% free for students** upon showing a valid student ID (removing the enterprise paywall barrier).
+* **Live Gemini AI Wiring:** Configured via `GEMINI_API_KEY` in `.env` (local) and Vercel environment variables, consumed server-side by `src/lib/gemini.ts` (`gemini-2.5-flash`) across `/api/parse-voice`, `/api/decompose-plan`, and `/api/rebalance`.
+
 ---
 
 ## 4. 48-Hour Scope Guardrails (What We Deliberately Cut)
@@ -100,7 +108,8 @@ To guarantee zero bugs and high Prototype Quality within 48 hours:
 ---
 
 ## 6. Submission Deliverables Checklist
-- [ ] **Public Prototype Link** (opens without login, tested in incognito)
+- [x] **Core Prototype Built** (Next.js 15 App Router, `/api/parse-voice`, `/api/decompose-plan`, `/api/rebalance`, `src/lib/fairness.ts`, `tests/fairness.test.ts`, `tests/sprint2.test.ts`)
+- [ ] **Public Prototype Link** (deploy to Vercel/Netlify, verify zero-login access in incognito)
 - [ ] **PDF Document** (problem understanding, solution, prototype link, research/tests)
-- [ ] **AI & Development Log** (maintained *live* during the 48-hour build: prompts, iterations, verification checks, error handling)
+- [x] **AI & Development Log** (`AI_DEV_LOG.md` maintained live; final QA/deploy entries pending)
 - [ ] **Pitch Video** (strictly **60–90 seconds**, clear spoken narration + live demo)

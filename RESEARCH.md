@@ -77,3 +77,11 @@ Adapted from [KPI Tree's Workload Balance Index](https://kpitree.co/glossary/ope
 6. Digital Project Manager (2026). *10 Best AI Capacity Planning Software Reviewed*. https://thedigitalprojectmanager.com/tools/best-ai-capacity-planning-software/
 7. Google AI Studio. *Structured Outputs — Gemini API*. https://aistudio.google.com/docs/structured-output
 8. Next.js Docs. *API Routes & Server-Side Validation*. https://nextjs.org/docs/pages/building-your-application/routing/api-routes
+
+---
+
+## 6. Community & Forum Pain Points (Reddit & Hacker News, `2026-12-21`)
+* **80/20 Group Project Carry (`r/ASU`):** Students report carrying ~80% of 4-person group projects with no neutral proof of effort → motivates our **Neutral Contribution Receipt**.
+* **Top-Performer Burnout & Uneven Skills (`r/managers`, `r/projectmanagement`):** Reliable members absorb spillover until burnout → motivates our **"What-If Member Unavailable?" Simulator** and **Check-In / Check-Out Presence**.
+* **Paywalled Capacity Tools (`r/productivity`):** Students cannot afford paid workload tiers → motivates our **Free for Students (Student ID)** policy.
+* **AI Intensifying Work (`Hacker News` `item?id=46955703`):** AI tools often increase output quotas instead of protecting capacity → motivates our **Scope-Shield** guardrail.

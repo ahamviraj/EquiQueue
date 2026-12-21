@@ -1,8 +1,10 @@
 import type {
+  ContributionReceiptRow,
   FairnessSummary,
   MemberUtilization,
   RebalanceMove,
   RebalanceProposal,
+  ScopeShieldReport,
   TaskItem,
   TeamMember,
 } from '@/types/workload';
@@ -355,6 +357,136 @@ export function applyRebalanceProposal(
       ...(task.status === 'blocked'
         ? { status: 'todo' as const, blockedReason: undefined }
         : {}),
+    };
+  });
+}
+
+/**
+ * Simulates a team member becoming unavailable by reassigning ONLY their active
+ * unlocked tasks ('done', 'pending_review', and locked tasks are never moved)
+ * to remaining members using lowest-utilization matching.
+ */
+export function simulateMemberUnavailable(
+  members: TeamMember[],
+  tasks: TaskItem[],
+  unavailableMemberId: string
+): RebalanceProposal | null {
+  if (members.length < 2) {
+    return null;
+  }
+
+  const unavailableMember = members.find((member) => member.id === unavailableMemberId);
+  if (!unavailableMember) {
+    return null;
+  }
+
+  const remainingMembers = members.filter((member) => member.id !== unavailableMemberId);
+  if (remainingMembers.length === 0) {
+    return null;
+  }
+
+  const tasksToMove = tasks
+    .filter((task) => task.assigneeId === unavailableMemberId && isTaskMovable(task))
+    .sort((a, b) => b.estimatedHours - a.estimatedHours);
+
+  if (tasksToMove.length === 0) {
+    return null;
+  }
+
+  let workingTasks: TaskItem[] = tasks.map((task) => ({ ...task }));
+  const fairnessBefore = calculateFairnessSummary(members, workingTasks).fairnessScore;
+  const moves: RebalanceMove[] = [];
+
+  for (const task of tasksToMove) {
+    const recipient = findBestRecipient(members, workingTasks, task, unavailableMemberId);
+    if (!recipient) {
+      continue;
+    }
+
+    moves.push({
+      taskId: task.id,
+      taskTitle: task.title,
+      estimatedHours: task.estimatedHours,
+      fromId: unavailableMember.id,
+      fromName: unavailableMember.name,
+      toId: recipient.id,
+      toName: recipient.name,
+    });
+    workingTasks = simulateTaskMove(workingTasks, task.id, recipient.id);
+  }
+
+  if (moves.length === 0) {
+    return null;
+  }
+
+  const fairnessAfter = calculateFairnessSummary(remainingMembers, workingTasks).fairnessScore;
+
+  return {
+    id: `prop-unavail-${Date.now()}`,
+    reason: `Simulated ${unavailableMember.name} unavailable: reassigned ${moves.length} active task${moves.length === 1 ? '' : 's'} to remaining teammates (${fairnessBefore}% → ${fairnessAfter}% fairness).`,
+    moves,
+    fairnessBefore,
+    fairnessAfter,
+    createdAt: new Date().toISOString(),
+  };
+}
+
+/**
+ * Checks whether active remaining task hours exceed total team weekly free hours.
+ * When over scope, returns the hour deficit and active low-complexity tasks sorted by hours.
+ */
+export function checkScopeShield(
+  members: TeamMember[],
+  tasks: TaskItem[]
+): ScopeShieldReport {
+  const activeTasks = tasks.filter(isTaskActive);
+  const totalAssignedHours = roundToTwo(
+    activeTasks.reduce((sum, task) => sum + Math.max(0, task.estimatedHours), 0)
+  );
+  const totalFreeHours = roundToTwo(
+    members.reduce((sum, member) => sum + Math.max(0, member.weeklyFreeHours), 0)
+  );
+  const isOverScope = totalAssignedHours > totalFreeHours;
+  const deficitHours = isOverScope ? roundToTwo(totalAssignedHours - totalFreeHours) : 0;
+
+  const suggestedTrims = isOverScope
+    ? activeTasks
+        .filter((task) => task.complexity === 'low')
+        .sort((a, b) => a.estimatedHours - b.estimatedHours)
+    : [];
+
+  return {
+    totalAssignedHours,
+    totalFreeHours,
+    isOverScope,
+    deficitHours,
+    suggestedTrims,
+  };
+}
+
+/**
+ * Builds a per-member contribution receipt summarizing verified hours on 'done' tasks,
+ * completed vs. pending task counts, and current member score.
+ */
+export function buildContributionReceipt(
+  members: TeamMember[],
+  tasks: TaskItem[]
+): ContributionReceiptRow[] {
+  return members.map((member) => {
+    const memberTasks = tasks.filter((task) => task.assigneeId === member.id);
+    const doneTasks = memberTasks.filter((task) => task.status === 'done');
+    const verifiedHours = roundToTwo(
+      doneTasks.reduce((sum, task) => sum + Math.max(0, task.estimatedHours), 0)
+    );
+
+    return {
+      memberId: member.id,
+      name: member.name,
+      designation: member.designation,
+      verifiedHours,
+      tasksDone: doneTasks.length,
+      tasksPending: memberTasks.length - doneTasks.length,
+      score: member.score,
     };
   });
 }

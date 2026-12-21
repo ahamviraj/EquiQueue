@@ -32,7 +32,7 @@ export default function LandingPage() {
       <section aria-labelledby="dl-heading" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
         <div className="rounded-[2rem] border border-[var(--border-hairline)] bg-[var(--card)] p-6 sm:p-12">
           <h2 id="dl-heading" className="text-center font-display text-3xl font-extrabold tracking-[-0.045em] text-[var(--fg)] sm:text-5xl">Works on every device</h2>
-          <p className="mx-auto mt-3 max-w-xl text-center text-sm text-[var(--muted)]">Pick your platform. These are demo buttons: no installer exists, and the web app needs nothing installed.</p>
+          <p className="mx-auto mt-3 max-w-xl text-center text-sm text-[var(--muted)]">Use EquiTask directly in your browser—zero installation required.</p>
           <div className="mt-8"><Downloads compact /></div>
         </div>
       </section>

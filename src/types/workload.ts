@@ -11,6 +11,8 @@ export interface TeamMember {
   busyDays: string[];
   score: number;
   avatarColor?: string;
+  checkedIn?: boolean;
+  lastCheckIn?: string;
 }
 
 export interface TaskItem {
@@ -86,4 +88,22 @@ export interface FairnessSummary {
   maxUtilization: number;
   overloadedCount: number;
   members: MemberUtilization[];
+}
+
+export interface ScopeShieldReport {
+  totalAssignedHours: number;
+  totalFreeHours: number;
+  isOverScope: boolean;
+  deficitHours: number;
+  suggestedTrims: TaskItem[];
+}
+
+export interface ContributionReceiptRow {
+  memberId: string;
+  name: string;
+  designation: string;
+  verifiedHours: number;
+  tasksDone: number;
+  tasksPending: number;
+  score: number;
 }

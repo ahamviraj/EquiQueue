@@ -229,6 +229,40 @@
   * `npm run build`: Passed (`next build` succeeded, `20/20` static pages generated).
   * `npm test`: `14/14` core engine and API route tests (`tests/fairness.test.ts`, `tests/sprint2.test.ts`) passed; `8` legacy Warm Studio Light assertions in `tests/design-tokens.test.ts` and `tests/landing-components.test.ts` fail as expected because they target the superseded terracotta design tokens.
 
+---
+
+## Entry 23 — Documentation Sync & Test Suite Alignment (`2026-12-21 06:39 IST`)
+* **User Prompt / Intent:** Audited all core documentation (`README.md`, `PLAN.md`, `implementation_plan.md`, `DESIGN.md`, `PROJECT_SPEC.md`) against the current multi-page Next.js 15 web build, updated them to reflect implemented routes/contracts/status, reconciled `tests/design-tokens.test.ts` and `tests/landing-components.test.ts` with the dark-default design system, and verified typecheck/tests/build.
+* **Files Updated:**
+  * `README.md`, `PLAN.md`, `implementation_plan.md`, `DESIGN.md`, `PROJECT_SPEC.md`
+  * `tests/design-tokens.test.ts`, `tests/landing-components.test.ts`, `AI_DEV_LOG.md`
+
+---
+
+## Entry 24 — UX Fixes, Reddit/HN Gap Research & New Feature Specs (`2026-12-21 07:06 IST`)
+* **User Prompt / Intent:** Implemented UX fixes (`DashboardShell.tsx` zero-login demo auto-init, `useStartDemo.ts` direct `/dashboard/team` routing, `OnboardingFlow.tsx` wired to `VoiceOnboarding.tsx`, `team/page.tsx` unified with `FocusTaskCard`), ran Firecrawl Reddit/HN gap research, and documented 5 new features + live `GEMINI_API_KEY` (`.env` & Vercel) configuration.
+* **New Features Documented (`PROJECT_SPEC.md`, `RESEARCH.md`, `PLAN.md`):**
+  1. Check-In / Check-Out Presence (all users including Admin)
+  2. "What-If Member Unavailable?" Simulator
+  3. Neutral Contribution Receipt (exportable proof)
+  4. Scope-Shield (anti-overwork guardrail)
+  5. Free for Students via Student ID (PR/pricing policy)
+* **Verification Check:** `npm run typecheck`, `npm test` (`19/19` passing), and `npm run build` (`20/20` routes) passed prior to doc additions.
+
+---
+
+## Entry 25 — Parallel Subagent Sprint 4 Feature Delivery (`2026-12-21 07:11 IST`)
+* **User Prompt / Intent:** Orchestrated 4 specialist subagents in parallel to implement the Sprint 4 differentiator features across types, fairness math, room state, UI components, and pricing policy.
+* **Subagent Deliverables:**
+  * **`mg4-ai-architect`:** Extended `src/types/workload.ts` (`checkedIn`, `lastCheckIn`, `ScopeShieldReport`, `ContributionReceiptRow`), implemented `simulateMemberUnavailable`, `checkScopeShield`, and `buildContributionReceipt` in `src/lib/fairness.ts`, and added 3 unit tests in `tests/fairness.test.ts`.
+  * **`mg4-voice-state-specialist`:** Added `toggleCheckIn` (with Room Chat session status log) and `simulateUnavailable` (generating a `RebalanceProposal` + AI alert) to `src/lib/useRoom.tsx`.
+  * **`mg4-uiux-designer`:** Created `src/components/TeamToolkitBar.tsx` featuring the Check-In/Check-Out toggle, "What-If Member Unavailable?" simulator, Scope-Shield guardrail banner, and accessible Neutral Contribution Receipt modal (Copy Summary + Print/Save PDF).
+  * **`mg4-frontend-engineer`:** Added the *"100% Free for Students (Show Your Student ID)"* banner to `src/components/site/PricingView.tsx` and wired `<TeamToolkitBar />` into `src/app/dashboard/team/page.tsx`.
+* **Verification Check:** `npm run typecheck` (`tsc --noEmit`) passed (`0` errors), `npm test` passed (`22/22` tests across 4 suites), and `npm run build` executed to verify production compilation.
+
+
+
+
 
 
 

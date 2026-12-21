@@ -3,9 +3,12 @@ import assert from 'node:assert/strict';
 
 import {
   applyRebalanceProposal,
+  buildContributionReceipt,
   calculateFairnessSummary,
   calculateMemberUtilization,
+  checkScopeShield,
   generateRebalanceProposal,
+  simulateMemberUnavailable,
 } from '../src/lib/fairness.ts';
 import { createDemoRoomState } from '../src/lib/demo-data.ts';
 import type { TaskItem, TeamMember } from '../src/types/workload.ts';
@@ -212,5 +215,169 @@ describe('EquiTask Fairness Engine', () => {
     assert.equal(updatedBlocked.assigneeId, blockedMove.toId);
     assert.equal(updatedBlocked.status, 'todo');
     assert.equal(updatedBlocked.blockedReason, undefined);
+  });
+
+  it('simulateMemberUnavailable: reassigns only active unlocked tasks via lowest-utilization matching without mutating inputs', () => {
+    const members = [
+      makeMember({ id: 'm-out', name: 'Absent', weeklyFreeHours: 10 }),
+      makeMember({ id: 'm-busy', name: 'Busy', weeklyFreeHours: 10 }),
+      makeMember({ id: 'm-free', name: 'Free', weeklyFreeHours: 10 }),
+    ];
+
+    const originalTasks: TaskItem[] = [
+      makeTask({
+        id: 't-done',
+        title: 'Done Task',
+        assigneeId: 'm-out',
+        estimatedHours: 4,
+        status: 'done',
+      }),
+      makeTask({
+        id: 't-review',
+        title: 'Review Task',
+        assigneeId: 'm-out',
+        estimatedHours: 3,
+        status: 'pending_review',
+      }),
+      makeTask({
+        id: 't-locked',
+        title: 'Locked Task',
+        assigneeId: 'm-out',
+        estimatedHours: 2,
+        status: 'in_progress',
+        locked: true,
+      }),
+      makeTask({
+        id: 't-active-1',
+        title: 'Active 1',
+        assigneeId: 'm-out',
+        estimatedHours: 4,
+        status: 'todo',
+      }),
+      makeTask({
+        id: 't-active-2',
+        title: 'Active 2',
+        assigneeId: 'm-out',
+        estimatedHours: 2,
+        status: 'blocked',
+        blockedReason: 'Sick day',
+      }),
+      makeTask({
+        id: 't-busy-existing',
+        title: 'Busy Existing',
+        assigneeId: 'm-busy',
+        estimatedHours: 6,
+        status: 'in_progress',
+      }),
+    ];
+
+    const snapshot = structuredClone(originalTasks);
+    const proposal = simulateMemberUnavailable(members, originalTasks, 'm-out');
+
+    assert.deepEqual(originalTasks, snapshot);
+    assert.ok(proposal, 'Expected proposal for unavailable member');
+    assert.equal(proposal.moves.length, 2);
+    assert.ok(proposal.reason.includes('Absent'));
+    assert.equal(typeof proposal.fairnessBefore, 'number');
+    assert.equal(typeof proposal.fairnessAfter, 'number');
+
+    const movedIds = new Set(proposal.moves.map((m) => m.taskId));
+    assert.equal(movedIds.has('t-done'), false);
+    assert.equal(movedIds.has('t-review'), false);
+    assert.equal(movedIds.has('t-locked'), false);
+    assert.equal(movedIds.has('t-active-1'), true);
+    assert.equal(movedIds.has('t-active-2'), true);
+
+    // m-free started at 0h/10h (0.0) while m-busy started at 6h/10h (0.6),
+    // so both t-active-1 (4h -> 0.4) and t-active-2 (2h -> 0.6) should land on m-free.
+    const move1 = proposal.moves.find((m) => m.taskId === 't-active-1');
+    const move2 = proposal.moves.find((m) => m.taskId === 't-active-2');
+    assert.equal(move1?.toId, 'm-free');
+    assert.equal(move2?.toId, 'm-free');
+
+    // Edge cases: unknown member, single member, or no movable tasks return null
+    assert.equal(simulateMemberUnavailable(members, originalTasks, 'm-unknown'), null);
+    assert.equal(simulateMemberUnavailable([members[0]], originalTasks, 'm-out'), null);
+    const onlyUnmovable = originalTasks.filter(
+      (t) => t.id !== 't-active-1' && t.id !== 't-active-2'
+    );
+    assert.equal(simulateMemberUnavailable(members, onlyUnmovable, 'm-out'), null);
+  });
+
+  it('checkScopeShield: detects under-scope vs over-scope and returns active low-complexity suggestedTrims sorted by hours', () => {
+    const members = [
+      makeMember({ id: 'm-1', weeklyFreeHours: 6 }),
+      makeMember({ id: 'm-2', weeklyFreeHours: 6 }),
+    ];
+
+    const underScopeTasks: TaskItem[] = [
+      makeTask({ id: 't-1', estimatedHours: 5, complexity: 'low', status: 'todo' }),
+      makeTask({ id: 't-2', estimatedHours: 4, complexity: 'high', status: 'in_progress' }),
+      makeTask({ id: 't-done', estimatedHours: 10, complexity: 'low', status: 'done' }),
+    ];
+
+    const okReport = checkScopeShield(members, underScopeTasks);
+    assert.equal(okReport.totalAssignedHours, 9);
+    assert.equal(okReport.totalFreeHours, 12);
+    assert.equal(okReport.isOverScope, false);
+    assert.equal(okReport.deficitHours, 0);
+    assert.deepEqual(okReport.suggestedTrims, []);
+
+    const overScopeTasks: TaskItem[] = [
+      makeTask({ id: 't-high', estimatedHours: 8, complexity: 'high', status: 'todo' }),
+      makeTask({ id: 't-low-big', estimatedHours: 5, complexity: 'low', status: 'in_progress' }),
+      makeTask({ id: 't-low-small', estimatedHours: 2, complexity: 'low', status: 'todo' }),
+      makeTask({ id: 't-low-mid', estimatedHours: 3, complexity: 'low', status: 'blocked' }),
+      makeTask({ id: 't-low-done', estimatedHours: 1, complexity: 'low', status: 'done' }),
+      makeTask({ id: 't-low-review', estimatedHours: 1, complexity: 'low', status: 'pending_review' }),
+    ];
+
+    const overReport = checkScopeShield(members, overScopeTasks);
+    assert.equal(overReport.totalAssignedHours, 18);
+    assert.equal(overReport.totalFreeHours, 12);
+    assert.equal(overReport.isOverScope, true);
+    assert.equal(overReport.deficitHours, 6);
+    assert.deepEqual(
+      overReport.suggestedTrims.map((t) => t.id),
+      ['t-low-small', 't-low-mid', 't-low-big']
+    );
+  });
+
+  it('buildContributionReceipt: summarizes verifiedHours on done tasks, tasksDone, tasksPending, and score per member', () => {
+    const members = [
+      makeMember({ id: 'm-1', name: 'Alice', designation: 'Frontend', score: 120 }),
+      makeMember({ id: 'm-2', name: 'Bob', designation: 'Backend', score: 45 }),
+    ];
+
+    const tasks: TaskItem[] = [
+      makeTask({ id: 't-1', assigneeId: 'm-1', estimatedHours: 3.5, status: 'done' }),
+      makeTask({ id: 't-2', assigneeId: 'm-1', estimatedHours: 2.5, status: 'done' }),
+      makeTask({ id: 't-3', assigneeId: 'm-1', estimatedHours: 4, status: 'pending_review' }),
+      makeTask({ id: 't-4', assigneeId: 'm-1', estimatedHours: 2, status: 'in_progress' }),
+      makeTask({ id: 't-5', assigneeId: 'm-2', estimatedHours: 5, status: 'todo' }),
+    ];
+
+    const receipt = buildContributionReceipt(members, tasks);
+    assert.equal(receipt.length, 2);
+
+    assert.deepEqual(receipt[0], {
+      memberId: 'm-1',
+      name: 'Alice',
+      designation: 'Frontend',
+      verifiedHours: 6,
+      tasksDone: 2,
+      tasksPending: 2,
+      score: 120,
+    });
+
+    assert.deepEqual(receipt[1], {
+      memberId: 'm-2',
+      name: 'Bob',
+      designation: 'Backend',
+      verifiedHours: 0,
+      tasksDone: 0,
+      tasksPending: 1,
+      score: 45,
+    });
   });
 });

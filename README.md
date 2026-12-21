@@ -20,35 +20,44 @@ Passive Kanban boards (Trello, Notion, Jira) assume someone already knows how to
 
 ---
 
-## Core Features
+## Implemented Features
 
-1. **Zero-Login Access & 1-Click Live Demo**
-   * Opens immediately with a **1-Click Live Demo Room** and **Role Switcher** (`Leader` ↔ `Member A/B/C`) so first-time users can test the full workflow in under 60 seconds.
-   * Supports **6-character alphanumeric room codes** (e.g., `AT9X2K`) for lightweight team sync.
+1. **Zero-Login Demo Entry & 6-Char Room Sync**
+   * Instant demo launch from the landing page (`/`) into the interactive workspace (`/dashboard`), plus `/onboarding` and `/login` flows.
+   * Supports **6-character alphanumeric room codes** (`src/lib/room-sync.ts`) persisted via `localStorage` and synced across tabs via `BroadcastChannel`.
 2. **AI Voice-to-Onboarding (with Fallbacks)**
-   * Speak your project brief, deadline, team designations, and weekly free hours aloud; AI parses the speech and auto-fills the onboarding form.
-   * Includes full manual form input and a **"Try Sample Voice Script"** button for environments without microphone access.
+   * Browser Web Speech API (`SpeechRecognition`) paired with manual form inputs and a **"Try Sample Voice Script"** fallback (`src/components/VoiceOnboarding.tsx`, `/api/parse-voice`).
 3. **AI Task Decomposition & Fairness Engine**
-   * Breaks briefs into effort-weighted subtasks matched to skills and **Weekly Free Hours**.
-   * Computes per-member utilization ($U_i = \text{Assigned Hours}_i / \text{Free Hours}_i$), **Overload Flags**, and a live **Fairness Score (%)**.
-4. **Focus Mode ("One Task at a Time") vs. Project View**
-   * **Focus Mode:** Surfaces only the single highest-priority active task per member to prevent overwhelm.
-   * **Leader Project View:** Full overview of timelines, member utilization bars, overload alerts, and task statuses.
+   * Breaks briefs into effort-weighted subtasks matched to skills and **Weekly Free Hours** (`/api/decompose-plan`, `src/lib/fairness.ts`).
+   * Computes per-member utilization ($U_i = \text{Assigned Hours}_i / \text{Free Hours}_i$), **Overload Flags** ($U_i > 1.0$), and a live **Fairness Score (%)**.
+4. **Focus Mode & Multi-View Dashboard**
+   * Dedicated views under `/dashboard`, `/dashboard/tasks`, `/dashboard/projects`, `/dashboard/projects/[id]`, `/dashboard/team`, `/dashboard/files`, and `/dashboard/billing`.
 5. **Blocker Flow & Before/After AI Rebalancer**
-   * Every active task card includes a **"Request Help / Swap Task"** button.
-   * AI proposes a **Before → After Rebalance Diff** across remaining uncompleted tasks, which the Leader can **Approve** or **Reject** in one click.
-6. **Room Chat & Admin-Verified MVP Leaderboard**
-   * Built-in room chat surfaces AI blocker alerts and rebalance updates inline.
-   * Points/scores are awarded **only after Leader verification**, driving a fair MVP Leaderboard.
+   * **Request Help / Swap Task** triggers `/api/rebalance` (with deterministic greedy fallback in `src/lib/fairness.ts`) to reassign only uncompleted, unlocked tasks and show a Before → After Fairness Score diff.
+6. **Room Chat & Leader-Verified MVP Scoring**
+   * Inline AI blocker alerts and team chat, with MVP points awarded after Leader verification.
 
 ---
 
-## Planned Tech Stack
+## Tech Stack
 
-* **Framework:** Next.js (App Router), TypeScript, Tailwind CSS
-* **AI Engine:** Server-side Gemini 2.5 Flash (`responseMimeType: "application/json"`) paired with deterministic algorithmic fallbacks
+* **Framework:** Next.js 15 (App Router), React 19, TypeScript 5.8, Tailwind CSS 4
+* **UI & Motion:** `lucide-react`, `motion`, `Plus Jakarta Sans` + `Inter` + `JetBrains Mono`
+* **AI Engine:** Server-side Gemini (`src/lib/gemini.ts` + `/api/parse-voice`, `/api/decompose-plan`, `/api/rebalance`) with deterministic algorithmic fallbacks
 * **Voice Input:** Browser Web Speech API with text & sample-script fallbacks
-* **Sync:** Lightweight 6-character room state (`localStorage` + `BroadcastChannel`)
+* **Sync:** 6-character room state (`localStorage` + `BroadcastChannel`)
+
+---
+
+## Getting Started
+
+```bash
+npm install
+npm run dev        # Start local dev server
+npm run typecheck  # Run tsc --noEmit
+npm test           # Run Node test suite (tests/*.test.ts)
+npm run build      # Production Next.js build
+```
 
 ---
 
@@ -56,12 +65,7 @@ Passive Kanban boards (Trello, Notion, Jira) assume someone already knows how to
 
 * [PROJECT_SPEC.md](./PROJECT_SPEC.md) — Problem statement, core flows, 48-hour scope guardrails, and rubric mapping
 * [RESEARCH.md](./RESEARCH.md) — Academic evidence, competitor gap analysis, and fairness math model
+* [DESIGN.md](./DESIGN.md) — Visual design system, semantic tokens, and multi-page layout architecture
 * [PLAN.md](./PLAN.md) — Timed 4-sprint execution roadmap and verification gates
 * [ROLE_&_SKILL.md](./ROLE_&_SKILL.md) — Execution roles, skills, and engineering rules
 * [AI_DEV_LOG.md](./AI_DEV_LOG.md) — Live log of prompts, decisions, iterations, and verification checks
-
----
-
-## Status
-
-Initial planning, research, and repository setup complete. Implementation begins in **Sprint 1: Foundation & Fairness Math**.

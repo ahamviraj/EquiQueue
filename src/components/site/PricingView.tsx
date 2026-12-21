@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { Check, Crown, Minus, Rocket, Sparkles, X } from 'lucide-react';
+import { Check, Crown, GraduationCap, Minus, Rocket, Sparkles, X } from 'lucide-react';
 import { PLANS, updateUser, useUser } from '@/lib/session';
 import SuccessBurst from '@/components/ui/SuccessBurst';
 
@@ -62,6 +62,40 @@ export default function PricingView({ embedded = false }: { embedded?: boolean }
 
   return (
     <div className={embedded ? '' : 'mx-auto max-w-6xl px-4 pb-20 sm:px-6'}>
+      <section
+        aria-label="Free student access"
+        className="mb-8 rounded-3xl border border-emerald-400/35 bg-gradient-to-r from-emerald-500/15 via-[var(--card)] to-[var(--accent-soft)] p-5 sm:p-6"
+      >
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-start gap-3.5">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-emerald-400/20 text-emerald-300">
+              <GraduationCap className="h-6 w-6" aria-hidden="true" />
+            </span>
+            <div>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="rounded-full bg-emerald-400/20 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-emerald-300">
+                  Student Access
+                </span>
+                <span className="text-xs font-medium text-[var(--muted)]">
+                  Grade 11–12 &amp; University
+                </span>
+              </div>
+              <h2 className="mt-1.5 font-display text-xl font-extrabold tracking-[-0.03em] text-[var(--fg)] sm:text-2xl">
+                100% Free for Students (Show Your Student ID)
+              </h2>
+              <p className="mt-1 max-w-2xl text-sm text-[var(--muted)]">
+                EquiTask is completely free for Grade 11–12 and university students upon showing a valid student ID — giving every student team full capacity balancing without paywalled tools or credit cards.
+              </p>
+            </div>
+          </div>
+          <div className="shrink-0 sm:text-right">
+            <span className="inline-flex min-h-[40px] items-center rounded-full border border-emerald-400/40 bg-emerald-400/15 px-4 text-sm font-bold text-emerald-300">
+              $0 / forever with Student ID
+            </span>
+          </div>
+        </div>
+      </section>
+
       <div className="flex justify-center">
         <div role="group" aria-label="Billing period" className="inline-flex rounded-full border border-[var(--border-hairline)] bg-[var(--card)] p-1">
           {[{ k: false, l: 'Monthly' }, { k: true, l: 'Annual' }].map((o) => (

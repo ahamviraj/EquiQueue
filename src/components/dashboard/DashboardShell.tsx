@@ -6,7 +6,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { CheckSquare, CreditCard, Crown, FolderKanban, HardDrive, LayoutDashboard, LogOut, Moon, Scale, Search, Sun } from 'lucide-react';
 import Logo from '@/components/ui/Logo';
-import { saveUser, useUser } from '@/lib/session';
+import { demoLogin, saveUser, updateUser, useUser } from '@/lib/session';
 import { setPrefs, usePrefs } from '@/lib/prefs';
 import { useRoom } from '@/lib/useRoom';
 
@@ -32,9 +32,13 @@ export default function DashboardShell({ children }: { children: ReactNode }) {
   const [menu, setMenu] = useState(false);
 
   useEffect(() => {
-    if (user === null) router.replace('/login');
-    else if (user && !user.onboarded) router.replace('/onboarding');
-  }, [user, router]);
+    if (user === null) {
+      const demo = demoLogin();
+      saveUser({ ...demo, onboarded: true });
+    } else if (user && !user.onboarded) {
+      updateUser({ onboarded: true });
+    }
+  }, [user]);
 
   if (!user || !user.onboarded) {
     return <div className="grid min-h-dvh place-items-center text-sm text-[var(--muted)]">Loading your workspace…</div>;
