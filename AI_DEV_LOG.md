@@ -270,6 +270,23 @@
   * **Functional Search & Coming-Soon Downloads (`DashboardShell.tsx`, `tasks/page.tsx`, `Downloads.tsx`, `team/page.tsx`):** Wired the dashboard search bar to filter `/dashboard/tasks?q=...`, updated `Downloads.tsx` with a *"native build coming soon — use EquiTask live in your browser right now"* message, and wired `onDeferTask` in `/dashboard/team`.
 * **Verification Check:** Ran `npm run typecheck`, `npm test`, and `npm run build` after all edits.
 
+---
+
+## Entry 27 — Billing Removal, Deferred Task Accounting & Final Dark-Theme Polish (`2026-12-21 07:31 IST`)
+* **User Prompt / Intent:** Dispatched 3 specialist subagents (`mg4-ai-architect`, `mg4-uiux-designer`, `mg4-frontend-engineer`) to fix the remaining judge-flagged micro-issues and remove SaaS billing/upgrade clutter from the student dashboard.
+* **Changes Applied:**
+  * **Deferred Task Accounting (`workload.ts`, `fairness.ts`, `useRoom.tsx`, `tasks/page.tsx`, `fairness.test.ts`):** Added `deferred?: boolean` to `TaskItem` and excluded deferred Scope-Shield tasks from `tasksDone` and `verifiedHours` in `buildContributionReceipt` and `/dashboard/tasks`.
+  * **Student-First Dashboard (`DashboardShell.tsx`, `landing-components.test.ts`):** Removed `/dashboard/billing` and *"Upgrade your plan"* CTAs from the sidebar and top bar, replacing them with a **"100% Free for Students"** card.
+  * **Dark-Theme & Copy Polish (`VoiceOnboarding.tsx`, `MvpLeaderboard.tsx`, `RoomChat.tsx`, `download/page.tsx`):** Migrated remaining hardcoded light-mode classes to dark CSS variables/semantic `/15` tints and updated `/download` copy to *"coming soon — use EquiTask live in your browser right now."*
+* **Verification Check:** Ran `npm run typecheck`, `npm test` (`22/22` passing), and `npm run build` (`20/20` routes compiled).
+
+---
+
+## Entry 28 — Timeline Update: 9:00 AM Freeze & 11:59 AM Submission (`2026-12-21 07:33 IST`)
+* **User Prompt / Intent:** Updated the project build freeze to **9:00 AM IST** and final Round 1 submission deadline to **11:59 AM IST** on `2026-12-21` across `PLAN.md` and `implementation_plan.md`.
+
+
+
 
 
 

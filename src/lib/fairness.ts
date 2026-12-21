@@ -473,7 +473,9 @@ export function buildContributionReceipt(
   tasks: TaskItem[]
 ): ContributionReceiptRow[] {
   return members.map((member) => {
-    const memberTasks = tasks.filter((task) => task.assigneeId === member.id);
+    const memberTasks = tasks.filter(
+      (task) => task.assigneeId === member.id && task.deferred !== true
+    );
     const doneTasks = memberTasks.filter((task) => task.status === 'done');
     const verifiedHours = roundToTwo(
       doneTasks.reduce((sum, task) => sum + Math.max(0, task.estimatedHours), 0)

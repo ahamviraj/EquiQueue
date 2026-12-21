@@ -35,7 +35,7 @@ function TasksContent() {
       );
     })
     .sort((a, b) => a.dueDate.localeCompare(b.dueDate));
-  const done = room.tasks.filter((t) => t.status === 'done').length;
+  const done = room.tasks.filter((t) => t.status === 'done' && !t.deferred).length;
   const pct = room.tasks.length ? Math.round((done / room.tasks.length) * 100) : 0;
 
   return (

@@ -226,7 +226,7 @@ export function RoomProvider({ children }: { children: ReactNode }) {
     persist({
       ...room,
       tasks: room.tasks.map((x) =>
-        x.id === taskId ? { ...x, status: 'done' as const, estimatedHours: 0, locked: true } : x
+        x.id === taskId ? { ...x, status: 'done' as const, estimatedHours: 0, locked: true, deferred: true } : x
       ),
       messages: [
         ...room.messages,

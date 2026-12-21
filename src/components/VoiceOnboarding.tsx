@@ -625,23 +625,23 @@ export default function VoiceOnboarding({
           className="space-y-5 lg:col-span-5"
         >
       {/* Voice Capture + Sample Script Section */}
-      <div className="rounded-3xl border border-[rgba(17,19,21,0.10)] bg-[#F7F6F2]/70 p-4 sm:p-5">
+      <div className="rounded-3xl border border-[var(--border-hairline)] bg-[var(--sunken)] p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
           <div className="flex items-center gap-2">
             {micStatus === 'listening' && (
-              <span className="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1 rounded-full bg-rose-50 text-rose-800 border border-rose-200">
+              <span className="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/30">
                 <span className="w-2 h-2 rounded-full bg-rose-500 animate-pulse" />
                 Listening...
               </span>
             )}
             {micStatus === 'ready' && (
-              <span className="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
+              <span className="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
                 <span className="w-2 h-2 rounded-full bg-emerald-500" />
                 Mic ready
               </span>
             )}
             {(micStatus === 'unavailable' || micStatus === 'checking') && (
-              <span className="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
+              <span className="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">
                 <span className="w-2 h-2 rounded-full bg-amber-500" />
                 Mic unavailable — use sample script or type below
               </span>
@@ -653,7 +653,7 @@ export default function VoiceOnboarding({
               type="button"
               onClick={handleTrySampleScript}
               disabled={isParsing || isGenerating}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-semibold rounded-xl bg-[#111315] hover:bg-[#111315] text-[#D4F25A] shadow-sm disabled:opacity-60 transition-colors"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-semibold rounded-xl bg-[var(--btn)] hover:bg-[var(--btn-hover)] text-white shadow-sm disabled:opacity-60 transition-colors"
             >
               {isParsing ? (
                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -670,7 +670,7 @@ export default function VoiceOnboarding({
               className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-semibold rounded-xl border transition-colors ${
                 micStatus === 'listening'
                   ? 'bg-rose-600 text-white border-rose-600 hover:bg-rose-700'
-                  : 'bg-white text-[#111315] border-[rgba(17,19,21,0.10)] hover:bg-[#F7F6F2] disabled:opacity-50 disabled:cursor-not-allowed'
+                  : 'bg-[var(--card)] text-[var(--fg)] border-[var(--border-hairline)] hover:bg-[var(--sunken)] disabled:opacity-50 disabled:cursor-not-allowed'
               }`}
             >
               {micStatus === 'listening' ? (
@@ -700,7 +700,7 @@ export default function VoiceOnboarding({
             setTranscript(e.target.value);
           }}
           placeholder="Click 'Try Sample Voice Script' for a 1-click demo, use your mic, or type your team & project brief here..."
-          className="w-full rounded-xl border border-[rgba(17,19,21,0.10)] bg-white px-3.5 py-2.5 text-sm text-[#111315] placeholder:text-[#52525B] focus:outline-none focus:ring-2 focus:ring-[#9DBE16]/40"
+          className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--card)] px-3.5 py-2.5 text-sm text-[var(--fg)] placeholder:text-[var(--muted)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/40"
         />
 
         <div className="mt-3 flex justify-end">
@@ -708,7 +708,7 @@ export default function VoiceOnboarding({
             type="button"
             onClick={() => runParseVoice(transcript)}
             disabled={isParsing || isGenerating || !transcript.trim()}
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold rounded-xl bg-[#F0FAC8] text-[#4A5E00] border border-[#9DBE16]/25 hover:bg-[#F0FAC8]/80 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold rounded-xl bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/25 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
           >
             {isParsing ? (
               <Loader2 className="w-4 h-4 animate-spin" />
@@ -728,9 +728,9 @@ export default function VoiceOnboarding({
           animate={{ opacity: 1, y: 0, height: 'auto' }}
           exit={{ opacity: 0, y: -10, height: 0 }}
           role="alert"
-          className="overflow-hidden mt-4 flex items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800"
+          className="overflow-hidden mt-4 flex items-start gap-2.5 rounded-xl border border-rose-500/30 bg-rose-500/15 px-4 py-3 text-sm text-rose-300"
         >
-          <AlertCircle className="w-4 h-4 mt-0.5 shrink-0 text-rose-600" />
+          <AlertCircle className="w-4 h-4 mt-0.5 shrink-0 text-rose-300" />
           <span>{errorMessage}</span>
         </motion.div>
       )}
@@ -742,7 +742,7 @@ export default function VoiceOnboarding({
           <div className="sm:col-span-2">
             <label
               htmlFor="project-title"
-              className="block text-xs font-semibold uppercase tracking-wider text-[#52525B] mb-1.5"
+              className="block text-xs font-semibold uppercase tracking-wider text-[var(--muted)] mb-1.5"
             >
               Project Title
             </label>
@@ -753,14 +753,14 @@ export default function VoiceOnboarding({
               value={projectTitle}
               onChange={(e) => setProjectTitle(e.target.value)}
               placeholder="e.g. EcoTrack — Campus Recycling & Smart Bin Finder"
-              className="w-full rounded-xl border border-[rgba(17,19,21,0.10)] bg-white px-3.5 py-2.5 text-sm text-[#111315] placeholder:text-[#52525B] focus:outline-none focus:ring-2 focus:ring-[#9DBE16]/40"
+              className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--sunken)] px-3.5 py-2.5 text-sm text-[var(--fg)] placeholder:text-[var(--muted)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/40"
             />
           </div>
 
           <div className="sm:col-span-2">
             <label
               htmlFor="project-brief"
-              className="block text-xs font-semibold uppercase tracking-wider text-[#52525B] mb-1.5"
+              className="block text-xs font-semibold uppercase tracking-wider text-[var(--muted)] mb-1.5"
             >
               Project Brief
             </label>
@@ -770,14 +770,14 @@ export default function VoiceOnboarding({
               value={projectBrief}
               onChange={(e) => setProjectBrief(e.target.value)}
               placeholder="Summarize core features, target users, and hackathon deliverables..."
-              className="w-full rounded-xl border border-[rgba(17,19,21,0.10)] bg-white px-3.5 py-2.5 text-sm text-[#111315] placeholder:text-[#52525B] focus:outline-none focus:ring-2 focus:ring-[#9DBE16]/40"
+              className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--sunken)] px-3.5 py-2.5 text-sm text-[var(--fg)] placeholder:text-[var(--muted)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/40"
             />
           </div>
 
           <div>
             <label
               htmlFor="begin-date"
-              className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#52525B] mb-1.5"
+              className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--muted)] mb-1.5"
             >
               <Calendar className="w-3.5 h-3.5" />
               Begin Date
@@ -787,14 +787,14 @@ export default function VoiceOnboarding({
               type="date"
               value={beginDate}
               onChange={(e) => setBeginDate(e.target.value)}
-              className="w-full rounded-xl border border-[rgba(17,19,21,0.10)] bg-white px-3.5 py-2.5 text-sm tabular-nums text-[#111315] focus:outline-none focus:ring-2 focus:ring-[#9DBE16]/40"
+              className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--sunken)] px-3.5 py-2.5 text-sm tabular-nums text-[var(--fg)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/40"
             />
           </div>
 
           <div>
             <label
               htmlFor="deadline-date"
-              className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#52525B] mb-1.5"
+              className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--muted)] mb-1.5"
             >
               <Calendar className="w-3.5 h-3.5" />
               Deadline
@@ -804,7 +804,7 @@ export default function VoiceOnboarding({
               type="date"
               value={deadline}
               onChange={(e) => setDeadline(e.target.value)}
-              className="w-full rounded-xl border border-[rgba(17,19,21,0.10)] bg-white px-3.5 py-2.5 text-sm tabular-nums text-[#111315] focus:outline-none focus:ring-2 focus:ring-[#9DBE16]/40"
+              className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--sunken)] px-3.5 py-2.5 text-sm tabular-nums text-[var(--fg)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/40"
             />
           </div>
         </div>
@@ -822,15 +822,15 @@ export default function VoiceOnboarding({
         <div>
           <div className="flex items-center justify-between gap-2 mb-3">
             <div className="flex items-center gap-2">
-              <Users className="w-4 h-4 text-[#4A5E00]" />
-              <h3 className="font-display text-sm font-bold text-[#111315]">
+              <Users className="w-4 h-4 text-[var(--accent-text)]" />
+              <h3 className="font-display text-sm font-bold text-[var(--fg)]">
                 Team Capacity ({members.length} members)
               </h3>
             </div>
             <button
               type="button"
               onClick={handleAddMember}
-              className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold rounded-xl border border-[rgba(17,19,21,0.10)] bg-white text-[#111315] hover:bg-[#F7F6F2] transition-colors"
+              className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold rounded-xl border border-[var(--border-hairline)] bg-[var(--card)] text-[var(--fg)] hover:bg-[var(--sunken)] transition-colors"
             >
               <Plus className="w-3.5 h-3.5" />
               Add Member
@@ -847,11 +847,11 @@ export default function VoiceOnboarding({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, x: -24, scale: 0.97 }}
                 transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                className="rounded-3xl border border-[rgba(17,19,21,0.10)] bg-[#F7F6F2]/60 p-3.5 space-y-3"
+                className="rounded-3xl border border-[var(--border-hairline)] bg-[var(--sunken)] p-3.5 space-y-3"
               >
                 <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
                   <div className="sm:col-span-3">
-                    <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#52525B] mb-1">
+                    <label className="block text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)] mb-1">
                       Name
                     </label>
                     <input
@@ -860,12 +860,12 @@ export default function VoiceOnboarding({
                       value={member.name}
                       onChange={(e) => updateMember(member.id, 'name', e.target.value)}
                       placeholder={`Member ${index + 1}`}
-                      className="w-full rounded-xl border border-[rgba(17,19,21,0.10)] bg-white px-3 py-2 text-sm text-[#111315] focus:outline-none focus:ring-2 focus:ring-[#9DBE16]/40"
+                      className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--card)] px-3 py-2 text-sm text-[var(--fg)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/40"
                     />
                   </div>
 
                   <div className="sm:col-span-3">
-                    <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#52525B] mb-1">
+                    <label className="block text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)] mb-1">
                       Role
                     </label>
                     <select
@@ -877,7 +877,7 @@ export default function VoiceOnboarding({
                           e.target.value === 'leader' ? 'leader' : 'member'
                         )
                       }
-                      className="w-full rounded-xl border border-[rgba(17,19,21,0.10)] bg-white px-2.5 py-2 text-sm text-[#111315] focus:outline-none focus:ring-2 focus:ring-[#9DBE16]/40"
+                      className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--card)] px-2.5 py-2 text-sm text-[var(--fg)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/40"
                     >
                       <option value="leader">Leader</option>
                       <option value="member">Member</option>
@@ -885,7 +885,7 @@ export default function VoiceOnboarding({
                   </div>
 
                   <div className="sm:col-span-3">
-                    <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#52525B] mb-1">
+                    <label className="block text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)] mb-1">
                       Skill / Focus
                     </label>
                     <input
@@ -893,12 +893,12 @@ export default function VoiceOnboarding({
                       value={member.designation}
                       onChange={(e) => updateMember(member.id, 'designation', e.target.value)}
                       placeholder="e.g. Frontend & UI"
-                      className="w-full rounded-xl border border-[rgba(17,19,21,0.10)] bg-white px-3 py-2 text-sm text-[#111315] focus:outline-none focus:ring-2 focus:ring-[#9DBE16]/40"
+                      className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--card)] px-3 py-2 text-sm text-[var(--fg)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/40"
                     />
                   </div>
 
                   <div className="sm:col-span-2">
-                    <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#52525B] mb-1">
+                    <label className="block text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)] mb-1">
                       Free Hrs/Wk
                     </label>
                     <input
@@ -915,7 +915,7 @@ export default function VoiceOnboarding({
                           Number.isFinite(parsed) && parsed >= 0 ? parsed : 0
                         );
                       }}
-                      className="w-full rounded-xl border border-[rgba(17,19,21,0.10)] bg-white px-3 py-2 text-sm tabular-nums text-[#111315] focus:outline-none focus:ring-2 focus:ring-[#9DBE16]/40"
+                      className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--card)] px-3 py-2 text-sm tabular-nums text-[var(--fg)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/40"
                     />
                   </div>
 
@@ -925,7 +925,7 @@ export default function VoiceOnboarding({
                       onClick={() => handleRemoveMember(member.id)}
                       disabled={members.length <= 1}
                       aria-label={`Remove ${member.name}`}
-                      className="inline-flex items-center justify-center w-9 h-9 rounded-xl border border-[rgba(17,19,21,0.10)] bg-white text-[#52525B] hover:text-rose-600 hover:border-rose-200 hover:bg-rose-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                      className="inline-flex items-center justify-center w-9 h-9 rounded-xl border border-[var(--border-hairline)] bg-[var(--card)] text-[var(--muted)] hover:text-rose-300 hover:border-rose-500/30 hover:bg-rose-500/15 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -934,7 +934,7 @@ export default function VoiceOnboarding({
 
                 {/* Busy Days */}
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[#52525B] mr-1">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)] mr-1">
                     Busy Days:
                   </span>
                   {WEEKDAYS.map((day) => {
@@ -946,8 +946,8 @@ export default function VoiceOnboarding({
                         onClick={() => toggleBusyDay(member.id, day)}
                         className={`px-2.5 py-1 text-xs font-medium rounded-md border transition-colors ${
                           isBusy
-                            ? 'bg-rose-50 text-rose-800 border-rose-200'
-                            : 'bg-white text-[#52525B] border-[rgba(17,19,21,0.10)] hover:bg-[#F7F6F2]'
+                            ? 'bg-rose-500/15 text-rose-300 border-rose-500/30'
+                            : 'bg-[var(--card)] text-[var(--muted)] border-[var(--border-hairline)] hover:bg-[var(--sunken)] hover:text-[var(--fg)]'
                         }`}
                       >
                         {day}
@@ -963,17 +963,17 @@ export default function VoiceOnboarding({
 
 
         {/* Footer CTA */}
-        <div className="pt-4 border-t border-[rgba(17,19,21,0.08)] flex flex-wrap items-center justify-between gap-3">
+        <div className="pt-4 border-t border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-3">
           {onCancel ? (
             <button
               type="button"
               onClick={onCancel}
-              className="px-4 py-2.5 text-sm font-semibold rounded-xl border border-[rgba(17,19,21,0.10)] bg-white text-[#111315] hover:bg-[#F7F6F2] transition-colors"
+              className="px-4 py-2.5 text-sm font-semibold rounded-xl border border-[var(--border-hairline)] bg-[var(--card)] text-[var(--fg)] hover:bg-[var(--sunken)] transition-colors"
             >
               Cancel
             </button>
           ) : (
-            <span className="text-xs text-[#52525B]">
+            <span className="text-xs text-[var(--muted)]">
               Saves locally & syncs across tabs via 6-char Room Code.
             </span>
           )}
@@ -981,7 +981,7 @@ export default function VoiceOnboarding({
           <button
             type="submit"
             disabled={isGenerating || isParsing}
-            className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold bg-[#111315] hover:bg-[#2B2F33] text-[#D4F25A] rounded-xl shadow-sm disabled:opacity-60 transition-colors"
+            className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold bg-[var(--btn)] hover:bg-[var(--btn-hover)] text-white rounded-xl shadow-sm disabled:opacity-60 transition-colors"
           >
             {isGenerating ? (
               <>

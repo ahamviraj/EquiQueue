@@ -24,11 +24,11 @@ describe('Landing & Dashboard components (EquiTaskMark, Hero, DashboardShell)', 
     assert.ok(source.includes('Rebalance: 66% → 95%'), 'Must preview Fairness Score rebalance');
   });
 
-  it('DashboardShell wires all 6 dashboard navigation routes and useRoom', () => {
+  it('DashboardShell wires all 5 core dashboard navigation routes and useRoom', () => {
     const source = readComponent('../src/components/dashboard/DashboardShell.tsx');
     assert.ok(source.includes("'use client'"), "Must start with 'use client'");
     assert.ok(source.includes('useRoom'), 'Must connect to useRoom');
-    for (const route of ['/dashboard', '/dashboard/tasks', '/dashboard/projects', '/dashboard/team', '/dashboard/files', '/dashboard/billing']) {
+    for (const route of ['/dashboard', '/dashboard/tasks', '/dashboard/projects', '/dashboard/team', '/dashboard/files']) {
       assert.ok(source.includes(route), `Must include ${route} in dashboard navigation`);
     }
   });

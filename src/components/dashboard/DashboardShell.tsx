@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { CheckSquare, CreditCard, Crown, FolderKanban, HardDrive, LayoutDashboard, LogOut, Moon, Scale, Search, Sun } from 'lucide-react';
+import { CheckSquare, FolderKanban, GraduationCap, HardDrive, LayoutDashboard, LogOut, Moon, Scale, Search, Sun } from 'lucide-react';
 import Logo from '@/components/ui/Logo';
 import { demoLogin, saveUser, updateUser, useUser } from '@/lib/session';
 import { setPrefs, usePrefs } from '@/lib/prefs';
@@ -16,7 +16,6 @@ const NAV = [
   { href: '/dashboard/projects', label: 'Projects', short: 'Projects', icon: FolderKanban },
   { href: '/dashboard/team', label: 'Team balance', short: 'Team', icon: Scale },
   { href: '/dashboard/files', label: 'Files & sync', short: 'Files', icon: HardDrive },
-  { href: '/dashboard/billing', label: 'Plans & billing', short: 'Plan', icon: CreditCard },
 ] as const;
 
 function isActive(path: string, href: string) {
@@ -67,16 +66,11 @@ export default function DashboardShell({ children }: { children: ReactNode }) {
             </Link>
           ))}
         </nav>
-        {user.plan === 'free' ? (
-          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-600 to-violet-700 p-4 text-white">
-            <Crown className="h-6 w-6 text-amber-300" aria-hidden="true" />
-            <p className="mt-2 font-display text-lg font-extrabold tracking-[-0.03em]">Upgrade your plan</p>
-            <p className="mt-1 text-xs text-white/80">More rooms, members and unlimited AI rebalances.</p>
-            <Link href="/dashboard/billing" className="mt-3 inline-flex min-h-[40px] items-center rounded-full bg-white px-4 text-xs font-bold text-indigo-700 hover:bg-indigo-50">Upgrade now</Link>
-          </div>
-        ) : (
-          <div className="rounded-3xl border border-[var(--border-hairline)] bg-[var(--sunken)] p-4 text-sm"><p className="font-bold text-[var(--fg)]">{planLabel} plan</p><p className="text-xs text-[var(--muted)]">Thanks for upgrading (demo).</p></div>
-        )}
+        <div className="rounded-3xl border border-emerald-400/30 bg-gradient-to-br from-emerald-500/15 to-[var(--sunken)] p-4">
+          <GraduationCap className="h-6 w-6 text-emerald-300" aria-hidden="true" />
+          <p className="mt-2 font-display text-base font-extrabold tracking-[-0.03em] text-[var(--fg)]">100% Free for Students</p>
+          <p className="mt-1 text-xs text-[var(--muted)]">Free for Grade 11–12 &amp; university teams — just verify with your Student ID.</p>
+        </div>
       </aside>
 
       <div className="min-w-0 pb-20 lg:pb-0">
@@ -106,7 +100,6 @@ export default function DashboardShell({ children }: { children: ReactNode }) {
             <div className="flex-1 sm:hidden" />
             {fairness ? <span className={`hidden rounded-full px-3 py-1.5 text-xs font-bold tabular-nums md:inline-flex ${fairness.fairnessScore >= 85 ? 'bg-emerald-500/15 text-emerald-300' : fairness.fairnessScore >= 70 ? 'bg-amber-500/15 text-amber-300' : 'bg-rose-500/15 text-rose-300'}`}>Fairness {fairness.fairnessScore}%</span> : null}
             {room ? <span className="hidden rounded-full border border-[var(--border-hairline)] px-3 py-1.5 font-mono text-xs font-bold text-[var(--muted)] xl:inline-flex">ROOM {room.roomCode}</span> : null}
-            {user.plan === 'free' ? <Link href="/dashboard/billing" className="hidden min-h-[44px] items-center gap-1.5 rounded-full bg-[var(--btn)] px-4 text-sm font-semibold text-white hover:bg-[var(--btn-hover)] sm:inline-flex"><Crown className="h-4 w-4" aria-hidden="true" /> Upgrade plan</Link> : null}
             <div className="relative">
               <button type="button" onClick={() => setMenu((m) => !m)} aria-haspopup="menu" aria-expanded={menu} aria-label="Account menu" className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 text-sm font-bold text-white ring-2 ring-[var(--border-hairline)]">{initials}</button>
               <AnimatePresence>
@@ -125,7 +118,7 @@ export default function DashboardShell({ children }: { children: ReactNode }) {
       </div>
 
       {/* Mobile bottom tabs */}
-      <nav aria-label="Dashboard mobile" className="safe-b fixed inset-x-0 bottom-0 z-40 grid grid-cols-6 border-t border-[var(--border-hairline)] bg-[var(--card)]/95 backdrop-blur lg:hidden">
+      <nav aria-label="Dashboard mobile" className="safe-b fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-[var(--border-hairline)] bg-[var(--card)]/95 backdrop-blur lg:hidden">
         {NAV.map(({ href, short, icon: Icon }) => (
           <Link key={href} href={href} aria-current={isActive(path, href) ? 'page' : undefined} className={`flex min-h-[56px] flex-col items-center justify-center gap-0.5 text-[10px] font-semibold ${isActive(path, href) ? 'text-[var(--accent-text)]' : 'text-[var(--muted)]'}`}>
             <Icon className="h-5 w-5" aria-hidden="true" />{short}

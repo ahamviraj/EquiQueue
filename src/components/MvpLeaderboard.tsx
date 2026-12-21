@@ -43,7 +43,7 @@ export default function MvpLeaderboard({
     >
       {/* Pending Leader Review Queue */}
       <div>
-        <div className="flex items-center justify-between gap-2 pb-3 border-b border-[rgba(17,19,21,0.08)]">
+        <div className="flex items-center justify-between gap-2 pb-3 border-b border-[var(--border-hairline)]">
           <div className="flex items-center gap-2">
             <ShieldCheck className="w-4 h-4 text-[var(--accent-soft-fg)]" />
             <h3 className="font-display text-base font-bold tracking-tight text-[var(--fg)]">
@@ -53,8 +53,8 @@ export default function MvpLeaderboard({
           <span
             className={`text-xs font-semibold tabular-nums px-2.5 py-0.5 rounded-full border ${
               pendingTasks.length > 0
-                ? 'bg-amber-50 text-amber-800 border-amber-200'
-                : 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                ? 'bg-amber-500/15 text-amber-300 border-amber-500/30'
+                : 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
             }`}
           >
             {pendingTasks.length} pending
@@ -63,7 +63,7 @@ export default function MvpLeaderboard({
 
         <div className="mt-3 space-y-2.5">
           {pendingTasks.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-[rgba(17,19,21,0.14)] bg-[var(--sunken)]/70 px-4 py-4 text-center text-sm text-[var(--muted)]">
+            <div className="rounded-xl border border-dashed border-[var(--border-hairline)] bg-[var(--sunken)]/70 px-4 py-4 text-center text-sm text-[var(--muted)]">
               All submitted tasks have been verified.
             </div>
           ) : (
@@ -89,7 +89,7 @@ export default function MvpLeaderboard({
                       </p>
                     </div>
 
-                    <span className="inline-flex items-center gap-1 text-xs font-semibold tabular-nums px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold tabular-nums px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">
                       <Clock className="w-3 h-3" />
                       +{pts} pts locked until verified
                     </span>
@@ -124,7 +124,7 @@ export default function MvpLeaderboard({
       </div>
 
       {/* Verified MVP Standings */}
-      <div className="pt-4 border-t border-[rgba(17,19,21,0.08)]">
+      <div className="pt-4 border-t border-[var(--border-hairline)]">
         <div className="flex items-center justify-between gap-2 mb-3">
           <div className="flex items-center gap-2">
             <Trophy className="w-4 h-4 text-[var(--accent-soft-fg)]" />
@@ -172,8 +172,8 @@ export default function MvpLeaderboard({
                 <span
                   className={`text-sm font-bold tabular-nums shrink-0 px-2.5 py-1 rounded-full ${
                     isTop
-                      ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
-                      : 'text-emerald-700'
+                      ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
+                      : 'text-emerald-300'
                   }`}
                 >
                   {member.score} pts

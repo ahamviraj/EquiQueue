@@ -27,6 +27,7 @@ export interface TaskItem {
   status: TaskStatus;
   blockedReason?: string;
   locked?: boolean;
+  deferred?: boolean;
   points?: number;
 }
 

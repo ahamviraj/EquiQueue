@@ -354,6 +354,7 @@ describe('EquiTask Fairness Engine', () => {
       makeTask({ id: 't-2', assigneeId: 'm-1', estimatedHours: 2.5, status: 'done' }),
       makeTask({ id: 't-3', assigneeId: 'm-1', estimatedHours: 4, status: 'pending_review' }),
       makeTask({ id: 't-4', assigneeId: 'm-1', estimatedHours: 2, status: 'in_progress' }),
+      makeTask({ id: 't-deferred', assigneeId: 'm-1', estimatedHours: 0, status: 'done', deferred: true }),
       makeTask({ id: 't-5', assigneeId: 'm-2', estimatedHours: 5, status: 'todo' }),
     ];
 
