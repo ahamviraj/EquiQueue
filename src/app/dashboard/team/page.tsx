@@ -5,7 +5,6 @@ import { buildContributionReceipt, checkScopeShield } from '@/lib/fairness';
 import FocusTaskCard from '@/components/FocusTaskCard';
 import MvpLeaderboard from '@/components/MvpLeaderboard';
 import RoomChat from '@/components/RoomChat';
-import RoleSwitcher from '@/components/RoleSwitcher';
 import TeamToolkitBar from '@/components/TeamToolkitBar';
 import { RebalanceDiffCard, TaskMatrix, UtilizationPanel } from '@/components/ProjectOverview';
 import { PageTitle } from '@/components/dashboard/parts';
@@ -17,7 +16,6 @@ export default function TeamPage() {
   return (
     <>
       <PageTitle title="Team balance" sub="Utilization, AI rebalancing, verification and chat" />
-      <div className="mb-5"><RoleSwitcher members={r.room.members} activeMemberId={r.activeMember.id} onSelectMember={r.setActiveMemberId} /></div>
       <div className="mb-5">
         <TeamToolkitBar
           members={r.room.members}

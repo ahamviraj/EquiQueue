@@ -285,6 +285,14 @@
 ## Entry 28 — Timeline Update: 9:00 AM Freeze & 11:59 AM Submission (`2026-12-21 07:33 IST`)
 * **User Prompt / Intent:** Updated the project build freeze to **9:00 AM IST** and final Round 1 submission deadline to **11:59 AM IST** on `2026-12-21` across `PLAN.md` and `implementation_plan.md`.
 
+---
+
+## Entry 29 — Global Navbar Profile / Role Switcher (`2026-12-21 07:37 IST`)
+* **User Prompt / Intent:** Dispatched `mg4-frontend-engineer` to promote the Profile / Role Switcher from individual tabs into the persistent `DashboardShell.tsx` navigation bar so switching teammates updates the entire dashboard profile (avatar, name, role, Focus Mode, Check-In/Out, Chat, and Leader gates) across all routes.
+* **Files Updated:** `src/components/dashboard/DashboardShell.tsx`, `src/app/dashboard/tasks/page.tsx`, `src/app/dashboard/team/page.tsx`, `AI_DEV_LOG.md`.
+* **Verification Check:** `npx tsc --noEmit` (`0` errors), `npm test` (`22/22` passing), and `npm run build` verified.
+
+
 
 
 

@@ -4,8 +4,9 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { CheckSquare, FolderKanban, GraduationCap, HardDrive, LayoutDashboard, LogOut, Moon, Scale, Search, Sun } from 'lucide-react';
+import { CheckSquare, FolderKanban, GraduationCap, HardDrive, LayoutDashboard, LogOut, Moon, Scale, Search, ShieldCheck, Sun, User } from 'lucide-react';
 import Logo from '@/components/ui/Logo';
+import RoleSwitcher from '@/components/RoleSwitcher';
 import { demoLogin, saveUser, updateUser, useUser } from '@/lib/session';
 import { setPrefs, usePrefs } from '@/lib/prefs';
 import { useRoom } from '@/lib/useRoom';
@@ -22,12 +23,19 @@ function isActive(path: string, href: string) {
   return href === '/dashboard' ? path === href : path.startsWith(href);
 }
 
+function getInitials(name: string): string {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return 'U';
+  if (parts.length === 1) return parts[0][0].toUpperCase();
+  return `${parts[0][0]}${parts[1][0]}`.toUpperCase();
+}
+
 export default function DashboardShell({ children }: { children: ReactNode }) {
   const user = useUser();
   const router = useRouter();
   const path = usePathname();
   const prefs = usePrefs();
-  const { fairness, room } = useRoom();
+  const { fairness, room, activeMember, setActiveMemberId } = useRoom();
   const [menu, setMenu] = useState(false);
   const [query, setQuery] = useState('');
 
@@ -50,8 +58,17 @@ export default function DashboardShell({ children }: { children: ReactNode }) {
     return <div className="grid min-h-dvh place-items-center text-sm text-[var(--muted)]">Loading your workspace…</div>;
   }
 
-  const initials = `${user.firstName[0] ?? 'U'}${user.lastName[0] ?? ''}`.toUpperCase();
   const planLabel = user.plan === 'free' ? 'Free' : user.plan === 'standard' ? 'Standard' : 'Pro';
+  const displayName = activeMember ? activeMember.name : `${user.firstName} ${user.lastName}`;
+  const displaySub = activeMember ? activeMember.designation : user.email;
+  const displayRole = activeMember
+    ? activeMember.role === 'leader'
+      ? 'Leader (Admin)'
+      : 'Teammate'
+    : `${planLabel} plan${user.isDemo ? ' · demo user' : ''}`;
+  const initials = activeMember
+    ? getInitials(activeMember.name)
+    : `${user.firstName[0] ?? 'U'}${user.lastName[0] ?? ''}`.toUpperCase();
   const signOut = () => { saveUser(null); router.push('/'); };
 
   return (
@@ -78,7 +95,7 @@ export default function DashboardShell({ children }: { children: ReactNode }) {
         <header className="sticky top-0 z-30 border-b border-[var(--border-hairline)] glass" style={{ paddingTop: 'env(safe-area-inset-top)' }}>
           <div className="flex h-16 items-center gap-3 px-4 sm:px-6">
             <div className="lg:hidden"><Logo showWord={false} size={34} /></div>
-            <form onSubmit={handleSearch} role="search" className="relative hidden max-w-sm flex-1 sm:block">
+            <form onSubmit={handleSearch} role="search" className="relative hidden max-w-[220px] flex-1 sm:block xl:max-w-xs">
               <label className="block">
                 <span className="sr-only">Search</span>
                 <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--muted)]" aria-hidden="true" />
@@ -98,14 +115,56 @@ export default function DashboardShell({ children }: { children: ReactNode }) {
               </label>
             </form>
             <div className="flex-1 sm:hidden" />
+            {room && activeMember ? (
+              <div className="hidden min-w-0 lg:block">
+                <RoleSwitcher members={room.members} activeMemberId={activeMember.id} onSelectMember={setActiveMemberId} />
+              </div>
+            ) : null}
             {fairness ? <span className={`hidden rounded-full px-3 py-1.5 text-xs font-bold tabular-nums md:inline-flex ${fairness.fairnessScore >= 85 ? 'bg-emerald-500/15 text-emerald-300' : fairness.fairnessScore >= 70 ? 'bg-amber-500/15 text-amber-300' : 'bg-rose-500/15 text-rose-300'}`}>Fairness {fairness.fairnessScore}%</span> : null}
-            {room ? <span className="hidden rounded-full border border-[var(--border-hairline)] px-3 py-1.5 font-mono text-xs font-bold text-[var(--muted)] xl:inline-flex">ROOM {room.roomCode}</span> : null}
+            {room ? <span className="hidden rounded-full border border-[var(--border-hairline)] px-3 py-1.5 font-mono text-xs font-bold text-[var(--muted)] 2xl:inline-flex">ROOM {room.roomCode}</span> : null}
             <div className="relative">
-              <button type="button" onClick={() => setMenu((m) => !m)} aria-haspopup="menu" aria-expanded={menu} aria-label="Account menu" className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 text-sm font-bold text-white ring-2 ring-[var(--border-hairline)]">{initials}</button>
+              <button type="button" onClick={() => setMenu((m) => !m)} aria-haspopup="menu" aria-expanded={menu} aria-label={`Account and profile menu (${displayName})`} className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 text-sm font-bold text-white ring-2 ring-[var(--border-hairline)]">{initials}</button>
               <AnimatePresence>
                 {menu ? (
-                  <motion.div role="menu" initial={{ opacity: 0, y: -6, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0 }} className="absolute right-0 top-14 z-50 w-64 rounded-2xl border border-[var(--border-hairline)] bg-[var(--card)] p-2 shadow-2xl">
-                    <div className="px-3 py-2"><p className="truncate text-sm font-bold text-[var(--fg)]">{user.firstName} {user.lastName}</p><p className="truncate text-xs text-[var(--muted)]">{user.email}</p><p className="mt-1 text-xs font-semibold text-[var(--accent-text)]">{planLabel} plan{user.isDemo ? ' · demo user' : ''}</p></div>
+                  <motion.div role="menu" initial={{ opacity: 0, y: -6, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0 }} className="absolute right-0 top-14 z-50 w-72 rounded-2xl border border-[var(--border-hairline)] bg-[var(--card)] p-2 shadow-2xl">
+                    <div className="px-3 py-2">
+                      <p className="truncate text-sm font-bold text-[var(--fg)]">{displayName}</p>
+                      <p className="truncate text-xs text-[var(--muted)]">{displaySub}</p>
+                      <p className="mt-1 text-xs font-semibold text-[var(--accent-text)]">{displayRole}</p>
+                    </div>
+                    {room && activeMember ? (
+                      <div className="my-1 border-y border-[var(--border-hairline)] py-1.5">
+                        <p className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)]">Switch profile</p>
+                        {room.members.map((member) => {
+                          const selected = member.id === activeMember.id;
+                          return (
+                            <button
+                              key={member.id}
+                              type="button"
+                              role="menuitemradio"
+                              aria-checked={selected}
+                              onClick={() => {
+                                setActiveMemberId(member.id);
+                                setMenu(false);
+                              }}
+                              className={`flex min-h-[40px] w-full items-center justify-between gap-2 rounded-xl px-3 text-left text-xs font-semibold ${selected ? 'bg-[var(--btn)] text-white' : 'text-[var(--fg)] hover:bg-[var(--sunken)]'}`}
+                            >
+                              <span className="flex min-w-0 items-center gap-2">
+                                {member.role === 'leader' ? (
+                                  <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                                ) : (
+                                  <User className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                                )}
+                                <span className="truncate">{member.name}</span>
+                              </span>
+                              <span className={`shrink-0 text-[11px] ${selected ? 'text-white/80' : 'text-[var(--muted)]'}`}>
+                                {member.role === 'leader' ? 'Leader' : member.designation}
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    ) : null}
                     <button type="button" role="menuitem" onClick={() => setPrefs({ theme: prefs.theme === 'dark' ? 'light' : 'dark' })} className="flex min-h-[44px] w-full items-center gap-2.5 rounded-xl px-3 text-sm font-semibold text-[var(--fg)] hover:bg-[var(--sunken)]">{prefs.theme === 'dark' ? <Sun className="h-4 w-4" aria-hidden="true" /> : <Moon className="h-4 w-4" aria-hidden="true" />}{prefs.theme === 'dark' ? 'Light mode' : 'Dark mode'}</button>
                     <button type="button" role="menuitem" onClick={signOut} className="flex min-h-[44px] w-full items-center gap-2.5 rounded-xl px-3 text-sm font-semibold text-[#FDA4AF] hover:bg-[var(--sunken)]"><LogOut className="h-4 w-4" aria-hidden="true" />Sign out</button>
                   </motion.div>

@@ -5,7 +5,6 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { X } from 'lucide-react';
 import { useRoom } from '@/lib/useRoom';
 import FocusTaskCard from '@/components/FocusTaskCard';
-import RoleSwitcher from '@/components/RoleSwitcher';
 import { Progress } from '@/components/dashboard/Charts';
 import { Avatar, Card, PageTitle, StatusBadge, taskPct } from '@/components/dashboard/parts';
 import type { TaskItem } from '@/types/workload';
@@ -15,7 +14,7 @@ const FILTERS: { id: 'all' | TaskItem['status']; label: string }[] = [
 ];
 
 function TasksContent() {
-  const { room, activeMember, setActiveMemberId, isRebalancing, markDone, requestSwap } = useRoom();
+  const { room, activeMember, isRebalancing, markDone, requestSwap } = useRoom();
   const [filter, setFilter] = useState<(typeof FILTERS)[number]['id']>('all');
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -41,7 +40,6 @@ function TasksContent() {
   return (
     <>
       <PageTitle title="Tasks" sub={`${done} of ${room.tasks.length} tasks done · ${pct}% complete`} />
-      <div className="mb-5"><RoleSwitcher members={room.members} activeMemberId={activeMember.id} onSelectMember={setActiveMemberId} /></div>
       <div className="grid gap-5 lg:grid-cols-[1.1fr_1fr]">
         <div className="space-y-5">
           <FocusTaskCard member={activeMember} tasks={room.tasks} isRebalancing={isRebalancing} onMarkDone={markDone} onRequestSwap={requestSwap} />
